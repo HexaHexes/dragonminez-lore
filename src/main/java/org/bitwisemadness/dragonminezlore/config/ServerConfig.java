@@ -27,6 +27,30 @@ public final class ServerConfig {
     /** Server key: whether the embedded lore datapack is extracted (default on). */
     public static final String EXTRACT_LORE_DATAPACK_KEY = "extractLoreDatapack";
 
+    /** Server key: whether natural spawns scale with the player (default on). */
+    public static final String SCALE_NATURAL_SPAWNS_KEY = "scaleNaturalSpawns";
+
+    /** Server key: which player stat the scaling anchor reads. */
+    public static final String SCALE_ANCHOR_KEY = "scaleAnchor";
+
+    /** Server key: the anchor value that maps to a x1.0 multiplier. */
+    public static final String SCALE_BASELINE_KEY = "scaleBaseline";
+
+    /** Server key: curve step - multiplier gain per tenfold of anchor. */
+    public static final String SCALE_STEP_KEY = "scaleStep";
+
+    /** Server key: the multiplier ceiling. */
+    public static final String SCALE_CEILING_KEY = "scaleCeiling";
+
+    /** Server key: the multiplier floor (stock behaviour floor). */
+    public static final String SCALE_FLOOR_KEY = "scaleFloor";
+
+    /** Server key: how far to look for the anchoring player. */
+    public static final String SCALE_SCAN_RANGE_KEY = "scaleScanRange";
+
+    /** Server key: entity ids the scaling must never touch. */
+    public static final String SCALE_BLACKLIST_KEY = "scaleBlacklist";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -63,6 +87,67 @@ public final class ServerConfig {
                             + "loads from the next restart on. Off removes the "
                             + "extracted file, leaving stock datapack behaviour.")
                     .define(EXTRACT_LORE_DATAPACK_KEY, true);
+
+    /** Whether natural spawns scale with the player (default on). */
+    public static final ForgeConfigSpec.BooleanValue SCALE_NATURAL_SPAWNS =
+            SERVER.comment("Scale naturally spawned DragonMine Z and DMZ Sparking "
+                            + "mobs with the nearest player's DMZ stats, up to the "
+                            + "configured ceiling. Off = stock stats. Quest and "
+                            + "tournament fighters are never scaled (their own "
+                            + "difficulty tiers scale them).")
+                    .define(SCALE_NATURAL_SPAWNS_KEY, true);
+
+    /** Which player stat the scaling anchor reads (default battle power). */
+    public static final ForgeConfigSpec.ConfigValue<String> SCALE_ANCHOR =
+            SERVER.comment("The player stat the curve reads: BATTLE_POWER (the "
+                            + "pack's shared canonical number) or DMZ_LEVEL (to "
+                            + "match dmz_apothic_vanilla_scaling exactly).")
+                    .define(SCALE_ANCHOR_KEY, "BATTLE_POWER",
+                            value -> "BATTLE_POWER".equals(value)
+                                    || "DMZ_LEVEL".equals(value));
+
+    /** The anchor value that maps to a x1.0 multiplier (default 100). */
+    public static final ForgeConfigSpec.DoubleValue SCALE_BASELINE =
+            SERVER.comment("The anchor value at which mobs spawn at x1.0 - the "
+                            + "peak-human battle power baseline, shared with the "
+                            + "drop curve.")
+                    .defineInRange(SCALE_BASELINE_KEY, 100.0D, 1.0D, 1.0E12D);
+
+    /** Curve step - multiplier gain per tenfold of anchor (default 1.0). */
+    public static final ForgeConfigSpec.DoubleValue SCALE_STEP =
+            SERVER.comment("Multiplier gained per tenfold the anchor grows past "
+                            + "the baseline: 1.0 means x2 at 1,000 battle power, "
+                            + "x3 at 10,000, and so on.")
+                    .defineInRange(SCALE_STEP_KEY, 1.0D, 0.0D, 100.0D);
+
+    /** The multiplier ceiling (default 100x). */
+    public static final ForgeConfigSpec.DoubleValue SCALE_CEILING =
+            SERVER.comment("The highest multiplier a scaled mob can reach, no "
+                            + "matter how strong the anchoring player is.")
+                    .defineInRange(SCALE_CEILING_KEY, 100.0D, 1.0D, 1000.0D);
+
+    /** The multiplier floor (default 1.0 = stock). */
+    public static final ForgeConfigSpec.DoubleValue SCALE_FLOOR =
+            SERVER.comment("The lowest multiplier a scaled mob can reach - 1.0 "
+                            + "means weak players never make mobs weaker than "
+                            + "stock. If this exceeds the ceiling, the ceiling "
+                            + "wins.")
+                    .defineInRange(SCALE_FLOOR_KEY, 1.0D, 0.1D, 1000.0D);
+
+    /** How far to look for the anchoring player (default 96). */
+    public static final ForgeConfigSpec.DoubleValue SCALE_SCAN_RANGE =
+            SERVER.comment("How many blocks around a spawn to look for the "
+                            + "player whose stats anchor it; no player in range "
+                            + "means the mob spawns stock.")
+                    .defineInRange(SCALE_SCAN_RANGE_KEY, 96.0D, 16.0D, 512.0D);
+
+    /** Entity ids the scaling must never touch (default empty). */
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>>
+            SCALE_BLACKLIST =
+            SERVER.comment("Entity ids (e.g. dragonminez:bandit) that always "
+                            + "spawn at stock stats.")
+                    .defineList(SCALE_BLACKLIST_KEY, java.util.ArrayList::new,
+                            value -> value instanceof String);
 
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
@@ -104,6 +189,46 @@ public final class ServerConfig {
     /** Whether the lore datapack is extracted right now (live read, default on). */
     public static boolean extractLoreDatapack() {
         return EXTRACT_LORE_DATAPACK.get();
+    }
+
+    /** Whether natural spawns scale right now (live read, default on). */
+    public static boolean scaleNaturalSpawns() {
+        return SCALE_NATURAL_SPAWNS.get();
+    }
+
+    /** The scaling anchor name right now (live read, default BATTLE_POWER). */
+    public static String scaleAnchor() {
+        return SCALE_ANCHOR.get();
+    }
+
+    /** The curve baseline right now (live read, default 100). */
+    public static double scaleBaseline() {
+        return SCALE_BASELINE.get();
+    }
+
+    /** The curve step right now (live read, default 1.0). */
+    public static double scaleStep() {
+        return SCALE_STEP.get();
+    }
+
+    /** The multiplier ceiling right now (live read, default 100). */
+    public static double scaleCeiling() {
+        return SCALE_CEILING.get();
+    }
+
+    /** The multiplier floor right now (live read, default 1.0). */
+    public static double scaleFloor() {
+        return SCALE_FLOOR.get();
+    }
+
+    /** The anchoring-player scan range right now (live read, default 96). */
+    public static double scaleScanRange() {
+        return SCALE_SCAN_RANGE.get();
+    }
+
+    /** The scaling blacklist right now (live read, default empty). */
+    public static java.util.List<? extends String> scaleBlacklist() {
+        return SCALE_BLACKLIST.get();
     }
 
     /** The fighter health override right now (live read, -1 = off). */
