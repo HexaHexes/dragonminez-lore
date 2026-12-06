@@ -144,7 +144,12 @@ jobs:
   gametest:
     name: gametest
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The GameTestServer occasionally enters its empty-batch loop (the test
+    # never completes, log spams status lines) - seen repeatedly on 2026-12-06
+    # where runs burned 21-26 minutes before manual cancellation. Healthy
+    # runs finish in 1-4 minutes; 15 turns a hang into a fast, rerunnable
+    # failure instead of a half-hour stall on a required check.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
