@@ -35,12 +35,12 @@ its datapacks just before extraction runs, so a first boot writes the
 file and the pack takes effect from the next restart on.
 
 **Scales natural spawns with the player.** Naturally spawned DragonMine
-Z and DMZ Sparking mobs - Apotheosis bosses included - multiply their
-health, melee and ki with the nearest player's DMZ stats through a log
-curve: one step per tenfold past a baseline battle power, clamped to a
-configurable ceiling (100x by default). The anchor is battle power by
-default (the pack's canonical number) or DMZ level, quest and tournament
-fighters are never touched, and off means stock stats.
+Z and DMZ Sparking mobs - including Apotheosis bosses on the DMZ roster -
+multiply their health, melee and ki with the nearest player's DMZ stats
+through a log curve: one step per tenfold past a baseline battle power,
+clamped to a configurable ceiling (100x by default). The anchor is battle
+power by default (the pack's canonical number) or DMZ level, quest and
+tournament fighters are never touched, and off means stock stats.
 
 ## Status
 

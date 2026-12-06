@@ -39,11 +39,15 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  * two DMZ namespaces, never blacklisted, never a monster already scaled,
  * get a pending marker. {@code EntityJoinLevelEvent} then applies at
  * {@link EventPriority#LOWEST} - after DragonMine Z's own stat applier
- * (default priority) has laid down config/quest base stats - so the
- * multiplier lands on top of the effective values. Quest fighters carry
- * {@code dmz_quest_*} NBT and are never scaled (their difficulty tiers
- * scale them - owner ruling), and a {@code lore_scaled} flag makes the
- * application once-per-entity even across dimension rejoins.</p>
+ * (default priority) and apothicdmz's HIGHEST boss pass have laid down
+ * their base stats - so the multiplier lands on top of the effective
+ * values. <strong>Admission has two tickets</strong> (issue #15): the
+ * natural-spawn marker, or Apotheosis's {@code apoth.boss} flag - bosses
+ * are built by {@code createBoss} and added directly, so they never fire
+ * {@code FinalizeSpawn} at all. Quest fighters carry {@code dmz_quest_*}
+ * NBT and are never scaled (their difficulty tiers scale them - owner
+ * ruling), and a {@code lore_scaled} flag makes the application
+ * once-per-entity even across dimension rejoins.</p>
  */
 @Mod.EventBusSubscriber(modid = DragonMineZLore.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -54,6 +58,15 @@ public final class NaturalSpawnScaler {
 
     /** Marks an entity as scaled - set once, honoured forever. */
     static final String SCALED_KEY = "lore_scaled";
+
+    /**
+     * Apotheosis's own boss flag, written by {@code ApothBoss.initBoss}.
+     * Read, never written: bosses are built by {@code createBoss} and added
+     * directly, so they never fire {@code FinalizeSpawn} and carry no
+     * natural-spawn marker of their own - this flag is their admission
+     * ticket (issue #15).
+     */
+    static final String APOTH_BOSS_KEY = "apoth.boss";
 
     /** The namespaces this mod scales (Apotheosis bosses are DMZ ids). */
     private static final List<String> NAMESPACES = List.of("dragonminez",
@@ -87,8 +100,31 @@ public final class NaturalSpawnScaler {
     }
 
     /**
-     * Phase 2: scale the marked mob once, on top of whatever base stats
-     * DragonMine Z has already applied for this join.
+     * Whether a joining mob may be scaled: never twice, never a quest
+     * fighter (their difficulty tiers scale them - owner ruling), and
+     * admitted by either ticket - the natural-spawn marker from phase 1,
+     * or Apotheosis's boss flag (bosses bypass {@code FinalizeSpawn}
+     * entirely, so they never carry the marker). Pure so the unit suite
+     * pins the matrix.
+     *
+     * @param scaled         the once-per-entity flag is already set
+     * @param naturalMarker  phase 1 marked this spawn as natural
+     * @param apothBoss      Apotheosis created this entity as a boss
+     * @param questFighter   carries {@code dmz_quest_*} NBT
+     * @return whether the scaling pass may proceed
+     */
+    static boolean admits(boolean scaled, boolean naturalMarker,
+            boolean apothBoss, boolean questFighter) {
+        if (scaled || questFighter) {
+            return false;
+        }
+        return naturalMarker || apothBoss;
+    }
+
+    /**
+     * Phase 2: scale the admitted mob once, on top of whatever base stats
+     * DragonMine Z (and, for bosses, apothicdmz's HIGHEST-priority pass)
+     * has already applied for this join.
      *
      * @param event the join event, at lowest priority
      */
@@ -99,11 +135,18 @@ public final class NaturalSpawnScaler {
             return;
         }
         var data = mob.getPersistentData();
-        if (!data.getBoolean(PENDING_KEY) || data.getBoolean(SCALED_KEY)) {
+        boolean questFighter = data.contains("dmz_quest_key")
+                || data.contains("dmz_quest_hp");
+        if (!admits(data.getBoolean(SCALED_KEY), data.getBoolean(PENDING_KEY),
+                data.getBoolean(APOTH_BOSS_KEY), questFighter)) {
             return;
         }
         data.remove(PENDING_KEY);
-        if (data.contains("dmz_quest_key") || data.contains("dmz_quest_hp")) {
+        // The boss path never ran phase 1, so the namespace and blacklist
+        // gates are re-checked here for both tickets.
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+        if (id == null || !NAMESPACES.contains(id.getNamespace())
+                || ServerConfig.scaleBlacklist().contains(id.toString())) {
             return;
         }
         double anchor = anchorValue(event.getLevel(), mob);
