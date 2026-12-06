@@ -1,12 +1,12 @@
-package org.bitwisemadness.examplemod;
+package org.bitwisemadness.dragonminezlore;
 
 import com.mojang.logging.LogUtils;
 //? if neoforge {
-import net.neoforged.bus.api.IEventBus;
+/*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-//?} elif forge {
-/*import net.minecraftforge.fml.common.Mod;
- *///?} else {
+*///?} elif forge {
+import net.minecraftforge.fml.common.Mod;
+ //?} else {
 /*import net.fabricmc.api.ModInitializer;
  *///?}
 import org.slf4j.Logger;
@@ -23,30 +23,30 @@ import org.slf4j.Logger;
  * as part of the rename checklist in the README.</p>
  */
 //? if neoforge {
-@Mod(ExampleMod.MOD_ID)
-public final class ExampleMod {
-//?} elif forge {
-/*@Mod(ExampleMod.MOD_ID)
-public final class ExampleMod {
-*///?} else {
-/*public final class ExampleMod implements ModInitializer {
+/*@Mod(DragonMineZLore.MOD_ID)
+public final class DragonMineZLore {
+*///?} elif forge {
+@Mod(DragonMineZLore.MOD_ID)
+public final class DragonMineZLore {
+//?} else {
+/*public final class DragonMineZLore implements ModInitializer {
  *///?}
 
-    public static final String MOD_ID = "examplemod";
+    public static final String MOD_ID = "dragonminez_lore";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     //? if neoforge {
-    public ExampleMod(IEventBus modBus) {
-        LOGGER.info("Example Mod initialized");
+    /*public DragonMineZLore(IEventBus modBus) {
+        LOGGER.info("DragonMine Z: Lore Accuracy Support initialized");
     }
-    //?} elif forge {
-    /*public ExampleMod() {
-        LOGGER.info("Example Mod initialized");
+    *///?} elif forge {
+    public DragonMineZLore() {
+        LOGGER.info("DragonMine Z: Lore Accuracy Support initialized");
     }
-     *///?} else {
+     //?} else {
     /*@Override
     public void onInitialize() {
-        LOGGER.info("Example Mod initialized");
+        LOGGER.info("DragonMine Z: Lore Accuracy Support initialized");
     }
      *///?}
 }

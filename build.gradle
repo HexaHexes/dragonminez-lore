@@ -47,6 +47,9 @@ neoForge {
         gameTestServer {
             type = "gameTestServer"
             gameDirectory = project.layout.projectDirectory.dir('run')
+            // The namespace property scopes vanilla's GameTest gate to this
+            // mod so a stray test from a staged dependency cannot fail the run.
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }
     }
 

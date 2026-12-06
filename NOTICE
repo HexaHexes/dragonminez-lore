@@ -1,4 +1,4 @@
-<project name>
+DragonMine Z: Lore Accuracy Support
 Copyright (c) 2026 Bitwise Madness
 
 This mod is licensed under the GNU Lesser General Public License v2.1 - see
@@ -11,3 +11,13 @@ without a right to do so.
 - Minecraft is a trademark of Mojang AB. This mod is not affiliated with or
   endorsed by Mojang.
 - NeoForge: https://neoforged.net/
+- DragonMine Z (com.dragonminez): config files are read and rewritten; its
+  public API classes are referenced from mixins when required.
+  https://www.curseforge.com/minecraft/mc-mods/dragonminez
+- DMZ Sparking (com.yami.dmzsparking): config files are read and rewritten.
+  https://www.curseforge.com/minecraft/mc-mods/dmzsparking
+- Lightman's Currency (io.github.lightman314): its loot tables are overridden
+  by this mod's shipped datapack (data override, not code). Values in the
+  pack's form and tournament configs were originally authored on the DBA
+  Micro server and are carried forward as this mod's starting point.
+  https://www.curseforge.com/minecraft/mc-mods/lightmans-currency
