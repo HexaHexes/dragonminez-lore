@@ -5,7 +5,6 @@ import com.dragonminez.common.init.EntityAttributes;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
-import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
@@ -36,8 +35,9 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  * <p>Two phases keep the ordering honest. {@code FinalizeSpawn} runs while
  * the spawn machinery still knows the {@link MobSpawnType}: only
  * {@code NATURAL} spawns (never eggs, spawners, commands or events) of the
- * two DMZ namespaces, never blacklisted, never a monster already scaled,
- * get a pending marker. {@code EntityJoinLevelEvent} then applies at
+ * configured namespaces (vanilla, DMZ and Sparking by default - the
+ * absorbed {@code dmzscaling} coverage), never blacklisted, never a
+ * monster already scaled, get a pending marker. {@code EntityJoinLevelEvent} then applies at
  * {@link EventPriority#LOWEST} - after DragonMine Z's own stat applier
  * (default priority) and apothicdmz's HIGHEST boss pass have laid down
  * their base stats - so the multiplier lands on top of the effective
@@ -68,10 +68,6 @@ public final class NaturalSpawnScaler {
      */
     static final String APOTH_BOSS_KEY = "apoth.boss";
 
-    /** The namespaces this mod scales (Apotheosis bosses are DMZ ids). */
-    private static final List<String> NAMESPACES = List.of("dragonminez",
-            "dmzsparking");
-
     private NaturalSpawnScaler() {
     }
 
@@ -92,7 +88,7 @@ public final class NaturalSpawnScaler {
             return;
         }
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (id == null || !NAMESPACES.contains(id.getNamespace())
+        if (id == null || !ServerConfig.scaleNamespaces().contains(id.getNamespace())
                 || ServerConfig.scaleBlacklist().contains(id.toString())) {
             return;
         }
@@ -145,7 +141,7 @@ public final class NaturalSpawnScaler {
         // The boss path never ran phase 1, so the namespace and blacklist
         // gates are re-checked here for both tickets.
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (id == null || !NAMESPACES.contains(id.getNamespace())
+        if (id == null || !ServerConfig.scaleNamespaces().contains(id.getNamespace())
                 || ServerConfig.scaleBlacklist().contains(id.toString())) {
             return;
         }
