@@ -33,6 +33,9 @@ public final class ServerConfig {
     /** Server key: which player stat the scaling anchor reads. */
     public static final String SCALE_ANCHOR_KEY = "scaleAnchor";
 
+    /** Server key: whose natural spawns the scaler covers. */
+    public static final String SCALE_NAMESPACES_KEY = "scaleNamespaces";
+
     /** Server key: the anchor value that maps to a x1.0 multiplier. */
     public static final String SCALE_BASELINE_KEY = "scaleBaseline";
 
@@ -106,6 +109,18 @@ public final class ServerConfig {
                             value -> "BATTLE_POWER".equals(value)
                                     || "DMZ_LEVEL".equals(value));
 
+    /** Whose natural spawns the scaler covers (default vanilla + DMZ + Sparking). */
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>>
+            SCALE_NAMESPACES =
+            SERVER.comment("Entity id namespaces whose natural spawns scale - "
+                            + "vanilla mobs join the DMZ/Sparking ones (the "
+                            + "absorbed dmz_apothic_vanilla_scaling coverage). "
+                            + "Empty = nothing scales.")
+                    .defineList(SCALE_NAMESPACES_KEY,
+                            java.util.List.of("minecraft", "dragonminez",
+                                    "dmzsparking"),
+                            value -> value instanceof String);
+
     /** The anchor value that maps to a x1.0 multiplier (default 100). */
     public static final ForgeConfigSpec.DoubleValue SCALE_BASELINE =
             SERVER.comment("The anchor value at which mobs spawn at x1.0 - the "
@@ -141,12 +156,15 @@ public final class ServerConfig {
                             + "means the mob spawns stock.")
                     .defineInRange(SCALE_SCAN_RANGE_KEY, 96.0D, 16.0D, 512.0D);
 
-    /** Entity ids the scaling must never touch (default empty). */
+    /** Entity ids the scaling must never touch (dmzscaling's defaults). */
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>>
             SCALE_BLACKLIST =
             SERVER.comment("Entity ids (e.g. dragonminez:bandit) that always "
-                            + "spawn at stock stats.")
-                    .defineList(SCALE_BLACKLIST_KEY, java.util.ArrayList::new,
+                            + "spawn at stock stats. Defaults to the vanilla "
+                            + "blacklist dmzscaling shipped.")
+                    .defineList(SCALE_BLACKLIST_KEY,
+                            java.util.List.of("minecraft:silverfish",
+                                    "minecraft:endermite"),
                             value -> value instanceof String);
 
     /** Fighter health override; -1 leaves the source value (default -1). */
@@ -199,6 +217,11 @@ public final class ServerConfig {
     /** The scaling anchor name right now (live read, default BATTLE_POWER). */
     public static String scaleAnchor() {
         return SCALE_ANCHOR.get();
+    }
+
+    /** The namespaces the scaler covers right now (live read). */
+    public static java.util.List<? extends String> scaleNamespaces() {
+        return SCALE_NAMESPACES.get();
     }
 
     /** The curve baseline right now (live read, default 100). */

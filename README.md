@@ -34,13 +34,17 @@ is behind its own toggle. One restart of timing to know: the world reads
 its datapacks just before extraction runs, so a first boot writes the
 file and the pack takes effect from the next restart on.
 
-**Scales natural spawns with the player.** Naturally spawned DragonMine
-Z and DMZ Sparking mobs - including Apotheosis bosses on the DMZ roster -
-multiply their health, melee and ki with the nearest player's DMZ stats
-through a log curve: one step per tenfold past a baseline battle power,
-clamped to a configurable ceiling (100x by default). The anchor is battle
-power by default (the pack's canonical number) or DMZ level, quest and
-tournament fighters are never touched, and off means stock stats.
+**Scales natural spawns with the player.** Naturally spawned mobs -
+vanilla, DragonMine Z and DMZ Sparking, including Apotheosis bosses on
+the DMZ roster - multiply their health, melee and ki with the nearest
+player's DMZ stats through a log curve: one step per tenfold past a
+baseline battle power, clamped to a configurable ceiling (100x by
+default). The anchor is battle power by default (the pack's canonical
+number) or DMZ level, quest and tournament fighters are never touched,
+and off means stock stats. This replaces `DMZ Apothic & Vanilla
+Scaling`'s vanilla-side scaling (its hits-to-kill boss model and
+per-level formula were retired in favour of the single curve - see
+issue #17).
 
 ## Status
 
@@ -86,14 +90,15 @@ Natural-spawn scaling rides the same file:
 
 | Knob | Default | Meaning |
 | --- | --- | --- |
-| `scaleNaturalSpawns` | `true` | Scale naturally spawned DMZ/Sparking mobs with the nearest player's stats. Off = stock stats. |
+| `scaleNaturalSpawns` | `true` | Scale naturally spawned mobs with the nearest player's stats. Off = stock stats. |
+| `scaleNamespaces` | `["minecraft", "dragonminez", "dmzsparking"]` | Whose natural spawns scale - vanilla joins the DMZ/Sparking mobs (absorbed from `dmz_apothic_vanilla_scaling`). Empty = nothing scales. |
 | `scaleAnchor` | `BATTLE_POWER` | Player stat the curve reads: `BATTLE_POWER` or `DMZ_LEVEL`. |
 | `scaleBaseline` | `100` | The anchor value that maps to x1.0 (peak-human battle power). |
 | `scaleStep` | `1.0` | Multiplier gained per tenfold past the baseline (x2 at 1,000 battle power, x3 at 10,000...). |
 | `scaleCeiling` | `100.0` | The highest multiplier, however strong the player is. |
 | `scaleFloor` | `1.0` | The lowest multiplier - 1.0 means weak players never make mobs weaker than stock. |
 | `scaleScanRange` | `96.0` | Blocks around a spawn to look for the anchoring player; none in range means stock. |
-| `scaleBlacklist` | `[]` | Entity ids that always spawn at stock stats. |
+| `scaleBlacklist` | `["minecraft:silverfish", "minecraft:endermite"]` | Entity ids that always spawn at stock stats (the vanilla blacklist `dmz_apothic_vanilla_scaling` shipped). |
 
 ## Credits
 
