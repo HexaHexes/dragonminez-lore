@@ -35,9 +35,30 @@ TP-to-AP reward switch, and cross-race equivalent-form viability.
 
 ## Configuration
 
-Everything lives in one file, `dragonminez_lore-server.toml`: per-group
-patch toggles plus the value knobs each patch applies. Details grow with
-the implementation and are documented here as they land.
+Everything lives in one file, `config/dragonminez_lore-server.toml` (a
+SERVER config, so it travels with the world save). It opens with the
+master switch, `patchConfigs`, which turns all patching off at once -
+off means this mod never writes to another mod's configs, and the pack
+runs stock. Below it sit one switch per correction category and the
+value knobs that category applies; every knob starts at its shipped
+stance, and no lore value is applied without a setting behind it.
+
+The patcher runs on every server start, after both source mods have
+written their configs for the boot. Before the first change to any
+file it copies the pristine bytes to a `.bak` beside it, and it never
+rewrites a file whose corrected values already stand - so a second
+boot is byte-stable, a later run never clobbers the original backup,
+and keys the corrections do not know (hand edits included) pass
+through untouched. The correction groups and their knobs grow with the
+implementation and are documented here as they land; the first group,
+tournament fighter stats, is live:
+
+| Knob | Default | Meaning |
+| --- | --- | --- |
+| `patchTournaments` | `true` | Correct fighter stats in `config/dragonminez/tournaments/*.json`. |
+| `tournamentFighterHealth` | `-1` | Health for every fighter (champion, semifinalists, finalists, contenders); `-1` keeps each file's own value. |
+| `tournamentFighterMelee` | `-1` | Melee damage for every fighter; `-1` keeps each file's own value. |
+| `tournamentFighterKi` | `-1` | Ki damage for every fighter; `-1` keeps each file's own value. |
 
 ## Credits
 
