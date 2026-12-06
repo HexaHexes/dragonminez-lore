@@ -2,6 +2,9 @@ build/
 .gradle/
 out/
 run/
+# Unit tests load ForgeConfigSpec, which boots log4j; it writes logs/
+# beside the node project dir (versions/<node>/logs) on every test run.
+logs/
 *.iml
 .idea/
 repo/
