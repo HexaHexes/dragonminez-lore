@@ -24,7 +24,7 @@ are the starting point that development reevaluates and retunes.
 
 **Pin discipline:** DMZ pins to the Modrinth version id `GTkzwpju` (1.20.1-2.2.1, the DBA pack build). Lightman's Currency pins to Curse file `9048567` (1.20.1-2.3.0.6). DMZ Sparking pins to Curse file `9657085` (1.5.1). Same pins as `dragonminez-lightmans` - change them together.
 
-**Test:** `./gradlew runGameTestServer` - `ExampleGameTests` (1 smoke test: this mod + the required graph loaded). `expectedTests = 1`
+**Test:** `./gradlew runGameTestServer` - `SmokeGameTests` (1 smoke test: this mod + the required graph loaded). `expectedTests = 1`
 in `build.gradle` must match the `@GameTest` count. The run stages the pack graph through `modRuntimeOnly` (MDG puts them on the run classpath, where FML discovers them; not transitive, so DMZ's three mandatory deps are listed explicitly) and scopes the vanilla gate with `forge.enabledGameTestNamespaces` so a stray dependency test cannot fail the run.
 
 **Gotchas**
