@@ -24,6 +24,9 @@ public final class ServerConfig {
     /** Server key: whether tournament fighter stats are corrected (default on). */
     public static final String PATCH_TOURNAMENTS_KEY = "patchTournaments";
 
+    /** Server key: whether the embedded lore datapack is extracted (default on). */
+    public static final String EXTRACT_LORE_DATAPACK_KEY = "extractLoreDatapack";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -49,6 +52,17 @@ public final class ServerConfig {
                             + "damage on champions, semifinalists, finalists and "
                             + "contenders) in config/dragonminez/tournaments/*.json.")
                     .define(PATCH_TOURNAMENTS_KEY, true);
+
+    /** Whether the embedded lore datapack is extracted (default on). */
+    public static final ForgeConfigSpec.BooleanValue EXTRACT_LORE_DATAPACK =
+            SERVER.comment("Extract this mod's lore datapack to "
+                            + "<world>/datapacks/dragonminez_lore.zip on every "
+                            + "server start, where it carries its own datapack id "
+                            + "and can be disabled on its own. The world reads its "
+                            + "datapacks just before extraction runs, so the pack "
+                            + "loads from the next restart on. Off removes the "
+                            + "extracted file, leaving stock datapack behaviour.")
+                    .define(EXTRACT_LORE_DATAPACK_KEY, true);
 
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
@@ -85,6 +99,11 @@ public final class ServerConfig {
     /** Whether tournament stats are corrected right now (live read, default on). */
     public static boolean patchTournaments() {
         return PATCH_TOURNAMENTS.get();
+    }
+
+    /** Whether the lore datapack is extracted right now (live read, default on). */
+    public static boolean extractLoreDatapack() {
+        return EXTRACT_LORE_DATAPACK.get();
     }
 
     /** The fighter health override right now (live read, -1 = off). */

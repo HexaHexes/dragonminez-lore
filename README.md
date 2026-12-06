@@ -24,7 +24,15 @@ regenerates its files.
 
 **Ships the lore datapack.** Datapack-reachable content rides in the
 mod's own data: the drop-scaling parameters Lightman's-Currency-support
-reads, adjusted coin-drop tables, and tournament roster content.
+reads and the adjusted coin-drop tables for the top tiers. Because a
+mod's resources cannot be disabled individually, the pack is built as a
+ZIP inside the jar and extracted to `<world>/datapacks/` before the
+world loads - where it carries its own datapack id, so
+`/datapack disable "file/dragonminez_lore"` takes it down alone. The
+extraction runs on every start (updated content refreshes the file) and
+is behind its own toggle. One restart of timing to know: the world reads
+its datapacks just before extraction runs, so a first boot writes the
+file and the pack takes effect from the next restart on.
 
 ## Status
 
@@ -60,9 +68,15 @@ tournament fighter stats, is live:
 | `tournamentFighterMelee` | `-1` | Melee damage for every fighter; `-1` keeps each file's own value. |
 | `tournamentFighterKi` | `-1` | Ki damage for every fighter; `-1` keeps each file's own value. |
 
+The datapack ships behind its own switch, separate from the patcher:
+
+| Knob | Default | Meaning |
+| --- | --- | --- |
+| `extractLoreDatapack` | `true` | Extract the embedded lore datapack to `<world>/datapacks/dragonminez_lore.zip` before the world loads. Off removes the extracted file, leaving stock datapack behaviour. |
+
 ## Credits
 
-- Built on [NeoForge](https://neoforged.net/).
+- Built on [Minecraft Forge](https://files.minecraftforge.net/).
 
 ## License
 
