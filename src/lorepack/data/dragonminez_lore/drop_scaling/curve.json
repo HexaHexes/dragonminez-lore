@@ -1,0 +1,7 @@
+{
+  "note": "Lore tuning for lightmanscurrency's drop curve (issue #35 reader). TOML supplies the fallback when this file is absent.",
+  "baseline": 100.0,
+  "stepPerDecade": 1.0,
+  "min": 0.25,
+  "max": 6.0
+}

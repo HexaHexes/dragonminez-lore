@@ -52,6 +52,23 @@ legacyForge {
     }
 }
 
+// The lore datapack ships as a ZIP inside the jar with its own datapack id,
+// so /datapack disable can take it down alone (mod resources cannot be
+// disabled individually). Built from src/lorepack so the JSON sources stay
+// reviewable instead of committing a binary; the extractor copies it to
+// <world>/datapacks on start.
+def lorePackZip = tasks.register('lorePackZip', Zip) {
+    from rootProject.file('src/lorepack')
+    archiveFileName = 'dragonminez_lore_datapack.zip'
+    destinationDirectory = layout.buildDirectory.dir('lorepack')
+}
+
+processResources {
+    from(lorePackZip) {
+        into 'lorepack'
+    }
+}
+
 // Expands the ${...} placeholders in src/main/templates/forge (plus the shared
 // pack.mcmeta) into the real mods.toml - the 1.20.1 forge schema.
 def modMetadataProps = [
