@@ -57,14 +57,22 @@ TP-to-AP reward switch, and cross-race equivalent-form viability.
 
 Everything lives in one file, `config/dragonminez_lore-server.toml` (a
 SERVER config, so it travels with the world save). It opens with the
-master switch, `patchConfigs`, which turns all patching off at once -
-off means this mod never writes to another mod's configs, and the pack
-runs stock. Below it sit one switch per correction category and the
-value knobs that category applies; every knob starts at its shipped
-stance, and no lore value is applied without a setting behind it.
+master switch, `patchMode`, which selects how patching runs: `always`
+(the default) re-applies the lore corrections on every server start so
+a source-mod update that regenerates its configs gets corrected again;
+`once` runs a single pass at the next server start and then rewrites
+itself to `off` - the config file is the state, and re-setting it to
+`once` doubles as an "apply now" button; `off` means this mod never
+writes to another mod's configs, and the pack runs stock. (Older
+versions shipped a `patchConfigs` boolean - `false` maps to
+`patchMode = "off"`.) Below it sit one switch per correction category
+and the value knobs that category applies; every knob starts at its
+shipped stance, and no lore value is applied without a setting behind
+it.
 
-The patcher runs on every server start, after both source mods have
-written their configs for the boot. Before the first change to any
+Under `always` the patcher runs on every server start (under `once`,
+exactly once), after both source mods have written their configs for
+the boot. Before the first change to any
 file it copies the pristine bytes to a `.bak` beside it, and it never
 rewrites a file whose corrected values already stand - so a second
 boot is byte-stable, a later run never clobbers the original backup,
