@@ -46,6 +46,8 @@ tail ≈ a constant ~4 points (speed ≈ 0.25), the BP-check column reports
   mapped id whose PL is an integer that divides cleanly — i.e. effectively all PLs ≥ 1 000.
 - `= PL +n` → the rounding rule (below) pushed BP n points over PL; n ≤ 5, and it only ever
   occurs for PLs below ~2 000. Plus the constant ~4-point tail the ruling ignores.
+- `= PL −1` → the one row family where melee rounds **down** (PL 322: 16.1 → 16), so BP lands
+  1 point under PL — the Ma Junior rows in §4 G16. Reported honestly like the +n cases.
 
 **Rounding rule (proposed, applied consistently): round-half-up on .5, minimum 1.**
 Integer forms used everywhere: `health = (PL + 1) // 2`, `melee = ki = max(1, (PL + 10) // 20)`.
@@ -61,6 +63,12 @@ Integer forms used everywhere: `health = (PL + 1) // 2`, `melee = ki = max(1, (P
   `saga_krillin`, `evil_clone_krillin`(1 770), `saga_tien_early`, `saga_tien_t23`,
   `saga_super_tien`(1 830), `saga_yajirobe`(970), `saga_cl_chiaotzu2`(610).
   Every other mapped id derives an exact integer (no rounding at all).
+- *Where it matters among the decided §4 rows* (§4 tables, this pass): `saga_babidi`(12),
+  `dinokid`(50), `mini_buu`(130), `saga_cl_cymbal`(150), `saga_cl_piano`(201), the four
+  139-tier G4 ids (`saga_masked_warrior`, `saga_cl_bacterian`, `saga_cl_king_chappa`,
+  `saga_cl_pamput`), the eight G8b Pilaf-mecha ids(210), `saga_broly_ssj_restricted`(1 750),
+  and the three Ma Junior ids(322 — the only `= PL −1` case, above). Every other decided §4
+  PL divides cleanly (no rounding at all).
 - The **minimum-1 floor never binds** in this artifact: the lowest mapped PL is 10, which
   gives melee = 1 by the formula itself (0.5 rounds to 1 anyway under half-up).
 
@@ -288,15 +296,15 @@ written once.
 | `saga_cell_imperfect` | Imperfect Cell (initial) (§4) | community | 250,000,000 | 125,000,000 | 12,500,000 | 12,500,000 | = PL | after-absorption state 400M in row note (no id) |
 | `saga_cell_semiperfect` | Semi-Perfect Cell (§4) | community | 800,000,000 | 400,000,000 | 40,000,000 | 40,000,000 | = PL | - |
 | `saga_cell_perfect` | Perfect Cell (Cell Games) (§4) | community | 3,500,000,000 | 1,750,000,000 | 175,000,000 | 175,000,000 | = PL | Confidence #4 |
-| `saga_cell_jr` | Cell Jr. (each) (§4) | community | 2,500,000,000 | 1,250,000,000 | 125,000,000 | 125,000,000 | = PL | - |
+| `saga_cell_jr` | Cell Jr. (each) (§4) | community | 2,500,000,000 | 1,250,000,000 | 125,000,000 | 125,000,000 | = PL | identity anchor for §4 G3's `bio_cell_jr` |
 | `saga_cell_superperfect` | Super Perfect Cell (§4) | community | 8,000,000,000 | 4,000,000,000 | 400,000,000 | 400,000,000 | = PL | - |
-| `saga_gohan_mid_ssj` | Gohan (Super Saiyan, post-RoSaT) (§4) | community | 4,000,000,000 | 2,000,000,000 | 200,000,000 | 200,000,000 | = PL | mid = Cell era |
+| `saga_gohan_mid_ssj` | Gohan (Super Saiyan, post-RoSaT) (§4) | community | 4,000,000,000 | 2,000,000,000 | 200,000,000 | 200,000,000 | = PL | mid = Cell era — **era confirmed** (tournament configs + tags + display `Teen Gohan (Mid)`) |
 | `saga_gohan_mid_ssj2` | Gohan (Super Saiyan 2) (§4) | community | 9,000,000,000 | 4,500,000,000 | 450,000,000 | 450,000,000 | = PL | - |
-| `saga_gohan_end_ssj` | Gohan (Super Saiyan, post-RoSaT) (§4) | community | 4,000,000,000 | 2,000,000,000 | 200,000,000 | 200,000,000 | = PL | T2 cross-era (Buu-era SSJ Gohan untabulated) |
-| `saga_gohan_end_ssj2` | Gohan (Super Saiyan 2) (§4) | community | 9,000,000,000 | 4,500,000,000 | 450,000,000 | 450,000,000 | = PL | T2 cross-era |
+| `saga_gohan_end_ssj` | Gohan (Super Saiyan, post-RoSaT) (§4) | community | 4,000,000,000 | 2,000,000,000 | 200,000,000 | 200,000,000 | = PL | T2 cross-era (Buu-era SSJ Gohan untabulated) — **era confirmed: Buu** (tournament configs + tags + display `Gohan (End)`) |
+| `saga_gohan_end_ssj2` | Gohan (Super Saiyan 2) (§4) | community | 9,000,000,000 | 4,500,000,000 | 450,000,000 | 450,000,000 | = PL | T2 cross-era (Buu-era SSJ2 Gohan untabulated) — era confirmed: Buu (same evidence as `saga_gohan_end_ssj`) |
 | `saga_goku_end_ssj` | Goku (Super Saiyan, Cell Games) (§4) | community | 3,000,000,000 | 1,500,000,000 | 150,000,000 | 150,000,000 | = PL | T2 cross-era: last tabulated SSJ1 Goku; §5 has no SSJ1 row |
-| `saga_vegeta_mid_ssj` | Vegeta (Super Saiyan, post-RoSaT) (§4) | community | 800,000,000 | 400,000,000 | 40,000,000 | 40,000,000 | = PL | - |
-| `saga_vegeta_mid_ssg2` | Vegeta (Super Saiyan Grade 2 / Ascended) (§4) | community | 1,200,000,000 | 600,000,000 | 60,000,000 | 60,000,000 | = PL | id read as "ss g2" = Grade 2 (Cell era); if SSJ2 is meant → §5 Majin Vegeta 12B |
+| `saga_vegeta_mid_ssj` | Vegeta (Super Saiyan, post-RoSaT) (§4) | community | 800,000,000 | 400,000,000 | 40,000,000 | 40,000,000 | = PL | **era confirmed: Cell** (tournament configs + tags + display `Vegeta (Mid)`) |
+| `saga_vegeta_mid_ssg2` | Vegeta (Super Saiyan Grade 2 / Ascended) (§4) | community | 1,200,000,000 | 600,000,000 | 60,000,000 | 60,000,000 | = PL | **identity confirmed: SSJ Grade 2 (Ascended), not SSJ2** — display `Super Vegeta (Mid)`; decided value = the tabulated Grade-2 row 1_200_000_000 (§4), not Majin-Vegeta SSJ2 12B |
 | `saga_vegeta_end_ssj` | Vegeta (Super Saiyan, post-RoSaT) (§4) | community | 800,000,000 | 400,000,000 | 40,000,000 | 40,000,000 | = PL | T2 cross-era (Buu-era SSJ1 Vegeta untabulated) |
 | `saga_super_vegeta` | Vegeta (Super Saiyan, post-RoSaT) (§4) | community | 800,000,000 | 400,000,000 | 40,000,000 | 40,000,000 | = PL | U6/Black-arc SSJ; T2 cross-era (quests `03_sparring`, `03_trunks_resolve`) |
 | `saga_ftrunks_ssg3` | Trunks (Super Saiyan Grade 3 / Ultra) (§4) | community | 2,100,000,000 | 1,050,000,000 | 105,000,000 | 105,000,000 | = PL | id read as "ss g3" = Grade 3 (Cell era vs Perfect Cell) |
@@ -360,8 +368,8 @@ written once.
 | `saga_hirudegarn_incomplete2` | Hirudegarn (half — upper or lower) (§7) | community | 15,000,000,000 | 7,500,000,000 | 750,000,000 | 750,000,000 | = PL | Confidence #6; the two halves are one row |
 | `saga_super_hirudegarn` | Hirudegarn (super / 2nd form) (§7) | community | 60,000,000,000 | 30,000,000,000 | 3,000,000,000 | 3,000,000,000 | = PL | Confidence #6 |
 | `saga_broly_base` | Broly (Movie 8, base) (§7) | community | 17,500,000 | 8,750,000 | 875,000 | 875,000 | = PL | quest `23_broly_base` (Movie 8 arc) |
-| `saga_broly_ssj` | Broly (Movie 8, Super Saiyan) (§7) | community | 875,000,000 | 437,500,000 | 43,750,000 | 43,750,000 | = PL | ×50 of base ✓; id also reused by Movie 10 quest `30` (row: Movie 10 SSJ 3_125_000_000) — quest override advised |
-| `saga_broly_lssj` | Broly (Movie 8, Legendary Super Saiyan) (§7) | official | 1,400,000,000 | 700,000,000 | 70,000,000 | 70,000,000 | = PL | Confidence #5; also reused by Movie 10 quest `32` (row: Movie 10 LSSJ 5_000_000_000) |
+| `saga_broly_ssj` | Broly (Movie 8, Super Saiyan) (§7) | community | 875,000,000 | 437,500,000 | 43,750,000 | 43,750,000 | = PL | ×50 of base ✓; id also reused by Movie 10 quest `30` — **ruled (W1 finalize): shared row STAYS Movie 8; Movie-10 quests override explicitly at layer 3** with §7 Movie 10 SSJ 3_125_000_000 |
+| `saga_broly_lssj` | Broly (Movie 8, Legendary Super Saiyan) (§7) | official | 1,400,000,000 | 700,000,000 | 70,000,000 | 70,000,000 | = PL | Confidence #5; also reused by Movie 10 quest `32` — **ruled (W1 finalize): shared row STAYS Movie 8; layer-3 override with Movie 10 LSSJ 5_000_000_000; the layer-4 `apothicdmz` boss uses that Movie-10 value (§5.3)** |
 | `saga_bio_broly` | Bio-Broly (§7) | community | 2,500,000,000 | 1,250,000,000 | 125,000,000 | 125,000,000 | = PL | - |
 | `saga_bio_broly_giant` | Bio-Broly (§7) | community | 3,125,000,000 | 1,562,500,000 | 156,250,000 | 156,250,000 | = PL | giant form 3_125_000_000 from row note |
 | `saga_gogeta_ssj` | Gogeta (Movie 12, Super Saiyan) (§7) | official | 2,500,000,000 | 1,250,000,000 | 125,000,000 | 125,000,000 | = PL | Confidence #2; **one bare id in both namespaces** (dragonminez + dmzsparking = 2 lines of the 618), one value for both |
@@ -401,18 +409,18 @@ written once.
 | `saga_uub` | Uub (start of GT) (§8) | community | 50,000,000,000 | 25,000,000,000 | 2,500,000,000 | 2,500,000,000 | = PL | - |
 | `saga_majuub` | Majuub (§8) | community | 2,000,000,000,000 | 1,000,000,000,000 | 100,000,000,000 | 100,000,000,000 | = PL | - |
 | `saga_pan` | Pan (GT) (§8) | community | 1,500,000,000 | 750,000,000 | 75,000,000 | 75,000,000 | = PL | - |
-| `saga_liang_xing_long` | Haze Shenron (§8) | community | 20,000,000 | 10,000,000 | 1,000,000 | 1,000,000 | = PL | identity by quest order (`saga_gt/32` vs `dmzsparking/19_haze_shenron`); star suffix does NOT match GT canon — owner confirm |
-| `saga_wu_xing_long` | Rage Shenron (§8) | community | 5,000,000 | 2,500,000 | 250,000 | 250,000 | = PL | quest `33` vs `dmzsparking/20_rage_shenron` |
+| `saga_liang_xing_long` | Haze Shenron (§8) | community | 20,000,000 | 10,000,000 | 1,000,000 | 1,000,000 | = PL | **identity confirmed: Haze (Two-Star)** — DMZ quest `32` title "The Two-Star Dragon", Sparking parity `19_haze_shenron`, Kanzenshuu star chart (values unchanged; §7 item 2 hypothesis CONFIRMED) |
+| `saga_wu_xing_long` | Rage Shenron (§8) | community | 5,000,000 | 2,500,000 | 250,000 | 250,000 | = PL | **identity confirmed: Rage (Five-Star)** — quest `33` "The Five-Star Dragon" vs `dmzsparking/20_rage_shenron`, star chart |
 | `saga_wu_xing_long_transformed` | Rage Shenron (§8) | community | 50,000,000,000,000 | 25,000,000,000,000 | 2,500,000,000,000 | 2,500,000,000,000 | = PL | note-derived: Electric Slime giant form 50_000_000_000_000 (`dmzsparking/21_rage_shenron_charged`) |
-| `saga_liu_xing_long` | Oceanus Shenron (§8) | community | 60,000,000,000 | 30,000,000,000 | 3,000,000,000 | 3,000,000,000 | = PL | quest `34` vs `dmzsparking/22_oceanus_shenron` |
+| `saga_liu_xing_long` | Oceanus Shenron (§8) | community | 60,000,000,000 | 30,000,000,000 | 3,000,000,000 | 3,000,000,000 | = PL | **identity confirmed: Oceanus (Six-Star)** — quest `34` "The Six-Star Dragon" vs `dmzsparking/22_oceanus_shenron`, star chart |
 | `saga_liu_xing_long_transformed` | Oceanus Shenron (§8) | community | 60,000,000,000 | 30,000,000,000 | 3,000,000,000 | 3,000,000,000 | = PL | true form has no separate value in §8 → same row |
-| `saga_qi_xing_long` | Naturon Shenron (§8) | community | 7,000,000 | 3,500,000 | 350,000 | 350,000 | = PL | quest `35` vs `dmzsparking/24_naturon_shenron` |
-| `saga_qi_xing_long_transformed` | Naturon Shenron (§8) | community | 70,000,000,000,000 | 35,000,000,000,000 | 3,500,000,000,000 | 3,500,000,000,000 | = PL | note-derived: Pan-absorbed 70_000_000_000_000 (alt: mole-absorbed 35_000_000_000) — owner confirm |
-| `saga_neo_shenron` | Nuova Shenron (§8) | community | 60,000,000,000 | 30,000,000,000 | 3,000,000,000 | 3,000,000,000 | = PL | "Neo" = Nuova; quest `36` vs `dmzsparking/27_nuova_shenron` |
+| `saga_qi_xing_long` | Naturon Shenron (§8) | community | 7,000,000 | 3,500,000 | 350,000 | 350,000 | = PL | **identity confirmed: Naturon (Seven-Star)** — quest `35` "The Seven-Star Dragon" vs `dmzsparking/24_naturon_shenron`, star chart |
+| `saga_qi_xing_long_transformed` | Naturon Shenron (§8) | community | 70,000,000,000,000 | 35,000,000,000,000 | 3,500,000,000,000 | 3,500,000,000,000 | = PL | note-derived: Pan-absorbed 70_000_000_000_000 — **resolved**: one `_transformed` id on this side → taken as the devourer state, matching Sparking `saga_gt_dragon7pan` (quest `25_naturon_the_devourer`); the non-Pan state (35B) exists only as `saga_gt_dragon7t` (quest 26) |
+| `saga_neo_shenron` | Nuova Shenron (§8) | community | 60,000,000,000 | 30,000,000,000 | 3,000,000,000 | 3,000,000,000 | = PL | **identity confirmed: Nuova (Four-Star)** — display "Neo Shenron" is a mangling; quest `36` "The Four-Star Dragon" vs `dmzsparking/27_nuova_shenron`, star chart |
 | `saga_neo_shenron_transformed` | Nuova Shenron (§8) | community | 60,000,000,000,000 | 30,000,000,000,000 | 3,000,000,000,000 | 3,000,000,000,000 | = PL | note-derived: true form 60_000_000_000_000 |
-| `saga_eis_shenron` | Eis Shenron (§8) | community | 30,000,000,000,000 | 15,000,000,000,000 | 1,500,000,000,000 | 1,500,000,000,000 | = PL | - |
-| `saga_syn_shenron` | Syn Shenron (§8) | community | 100,000,000,000,000 | 50,000,000,000,000 | 5,000,000,000,000 | 5,000,000,000,000 | = PL | - |
-| `saga_omega_shenron` | Omega Shenron (§8) | community | 1,000,000,000,000,000 | 500,000,000,000,000 | 50,000,000,000,000 | 50,000,000,000,000 | = PL | = 10× Syn (GT Perfect Files rule) |
+| `saga_eis_shenron` | Eis Shenron (§8) | community | 30,000,000,000,000 | 15,000,000,000,000 | 1,500,000,000,000 | 1,500,000,000,000 | = PL | **identity confirmed: Eis (Three-Star)** — quest `37` "The Three-Star Dragon", star chart (values unchanged) |
+| `saga_syn_shenron` | Syn Shenron (§8) | community | 100,000,000,000,000 | 50,000,000,000,000 | 5,000,000,000,000 | 5,000,000,000,000 | = PL | **identity confirmed: Syn (One-Star)** — quest `38` "The One-Star Dragon", star chart (values unchanged) |
+| `saga_omega_shenron` | Omega Shenron (§8) | community | 1,000,000,000,000,000 | 500,000,000,000,000 | 50,000,000,000,000 | 50,000,000,000,000 | = PL | **identity confirmed: Omega** — quest `39` "Omega Shenron"; = 10× Syn (GT Perfect Files rule) |
 | `saga_gogeta_ssj4` | Super Saiyan 4 Gogeta (§8) | community | 12,000,000,000,000,000 | 6,000,000,000,000,000 | 600,000,000,000,000 | 600,000,000,000,000 | = PL | - |
 | `saga_gt_dragon2` | Haze Shenron (§8) | community | 20,000,000 | 10,000,000 | 1,000,000 | 1,000,000 | = PL | quest `19_haze_shenron` |
 | `saga_gt_dragon3` | Eis Shenron (§8) | community | 30,000,000,000,000 | 15,000,000,000,000 | 1,500,000,000,000 | 1,500,000,000,000 | = PL | quest `29_eis_shenron` |
@@ -424,7 +432,7 @@ written once.
 | `saga_gt_dragon6t` | Oceanus Shenron (§8) | community | 60,000,000,000 | 30,000,000,000 | 3,000,000,000 | 3,000,000,000 | = PL | true form (quest `23_..._true_form`): no separate value → same row |
 | `saga_gt_dragon7` | Naturon Shenron (§8) | community | 7,000,000 | 3,500,000 | 350,000 | 350,000 | = PL | quest `24_naturon_shenron` |
 | `saga_gt_dragon7pan` | Naturon Shenron (§8) | community | 70,000,000,000,000 | 35,000,000,000,000 | 3,500,000,000,000 | 3,500,000,000,000 | = PL | note-derived Pan-absorbed (quest `25_naturon_the_devourer`) |
-| `saga_gt_dragon7t` | Naturon Shenron (§8) | community | 35,000,000,000 | 17,500,000,000 | 1,750,000,000 | 1,750,000,000 | = PL | note-derived mole-absorbed (quest `26_naturon_laid_bare`) — owner confirm which absorbed state is which |
+| `saga_gt_dragon7t` | Naturon Shenron (§8) | community | 35,000,000,000 | 17,500,000,000 | 1,750,000,000 | 1,750,000,000 | = PL | note-derived mole-absorbed (quest `26_naturon_laid_bare`) — **resolved by quest-title parity**: `25_naturon_the_devourer` = Pan-absorbed 70T (`saga_gt_dragon7pan`), `26_naturon_laid_bare` = the non-Pan absorbed state 35B (here) |
 | `saga_gt_omega` | Omega Shenron (§8) | community | 1,000,000,000,000,000 | 500,000,000,000,000 | 50,000,000,000,000 | 50,000,000,000,000 | = PL | - |
 | `saga_gt_syn` | Syn Shenron (§8) | community | 100,000,000,000,000 | 50,000,000,000,000 | 5,000,000,000,000 | 5,000,000,000,000 | = PL | - |
 
@@ -437,7 +445,7 @@ written once.
 | `saga_beerus` | Beerus (§9) | community | 10,000,000,000,000,000,000,000 | 5,000,000,000,000,000,000,000 | 500,000,000,000,000,000,000 | 500,000,000,000,000,000,000 | = PL | Confidence #1 (dbpl sextillion vs quintillion, ~1000×) |
 | `saga_whis` | Whis (§9) | community | 15,000,000,000,000,000,000,000 | 7,500,000,000,000,000,000,000 | 750,000,000,000,000,000,000 | 750,000,000,000,000,000,000 | = PL | Confidence #1 |
 | `saga_super_champa` | Champa (§9) | community | 9,600,000,000,000,000,000 | 4,800,000,000,000,000,000 | 480,000,000,000,000,000 | 480,000,000,000,000,000 | = PL | Confidence #1 (dbpl places him ~1000× below Beerus) |
-| `saga_super_vados` | Vados (§9) | community | 1,540,000,000,000,000,000 | 770,000,000,000,000,000 | 77,000,000,000,000,000 | 77,000,000,000,000,000 | = PL | Confidence #1 (same internal inconsistency vs Whis) |
+| `saga_super_vados` | Vados (§9) | community | 15,400,000,000,000,000,000 | 7,700,000,000,000,000,000 | 770,000,000,000,000,000 | 770,000,000,000,000,000 | = PL | Confidence #1 (same internal inconsistency vs Whis); **digit-count corrected to `power_levels.md` during W1 finalize** (row had 1.54e18, source is 1.54e19) |
 | `saga_super_grand_priest` | Grand Priest (§9) | community | 100,000,000,000,000,000,000,000 | 50,000,000,000,000,000,000,000 | 5,000,000,000,000,000,000,000 | 5,000,000,000,000,000,000,000 | = PL | dbpl 100 sextillion; no official value |
 | `saga_goku_black` | Goku Black (base) (§9) | community | 90,000,000 | 45,000,000 | 4,500,000 | 4,500,000 | = PL | - |
 | `saga_goku_black_rose` | Goku Black (Super Saiyan Rosé) (§9) | community | 9,500,000,000,000 | 4,750,000,000,000 | 475,000,000,000 | 475,000,000,000 | = PL | - |
@@ -471,23 +479,23 @@ written once.
 | `saga_mv_broly_base` | Broly (DBS, base) (§9) | community | 70,000,000,000,000 | 35,000,000,000,000 | 3,500,000,000,000 | 3,500,000,000,000 | = PL | PPL wiki (DBS:Broly / Super Hero scale) |
 | `saga_mv_broly_wrath` | Broly (DBS, Wrathful) (§9) | community | 112,000,000,000,000,000,000 | 56,000,000,000,000,000,000 | 5,600,000,000,000,000,000 | 5,600,000,000,000,000,000 | = PL | - |
 | `saga_mv_broly_ssj` | Broly (DBS, Super Saiyan) (§9) | community | 7,000,000,000,000,000,000,000 | 3,500,000,000,000,000,000,000 | 350,000,000,000,000,000,000 | 350,000,000,000,000,000,000 | = PL | - |
-| `saga_mv_broly_lssj` | Broly (DBS, Legendary / Full Power) (§9) | community | 11,200,000,000,000,000,000,000,000,000 | 5,600,000,000,000,000,000,000,000,000 | 560,000,000,000,000,000,000,000,000 | 560,000,000,000,000,000,000,000,000 | = PL | 11.2 septillion |
-| `saga_mv_cell_max` | Cell Max (full power) (§9) | community | 12,000,000,000,000,000,000,000,000,000 | 6,000,000,000,000,000,000,000,000,000 | 600,000,000,000,000,000,000,000,000 | 600,000,000,000,000,000,000,000,000 | = PL | initial 46e18 / self-destruct 36e19 in row note |
+| `saga_mv_broly_lssj` | Broly (DBS, Legendary / Full Power) (§9) | community | 11,200,000,000,000,000,000,000,000 | 5,600,000,000,000,000,000,000,000 | 560,000,000,000,000,000,000,000 | 560,000,000,000,000,000,000,000 | = PL | 11.2 septillion; **digit-count corrected to `power_levels.md` during W1 finalize** (row had 1.12e28, source is 1.12e25) |
+| `saga_mv_cell_max` | Cell Max (full power) (§9) | community | 12,000,000,000,000,000,000,000,000 | 6,000,000,000,000,000,000,000,000 | 600,000,000,000,000,000,000,000 | 600,000,000,000,000,000,000,000 | = PL | initial 46e18 / self-destruct 36e19 in row note; **digit-count corrected to `power_levels.md` during W1 finalize** (row had 1.2e28, source is 1.2e25) |
 | `saga_mv_gamma1` | Gamma 1 (§9) | community | 95,000,000,000,000,000,000,000 | 47,500,000,000,000,000,000,000 | 4,750,000,000,000,000,000,000 | 4,750,000,000,000,000,000,000 | = PL | peak vs Cell Max (starts at 200_000_000_000_000) |
 | `saga_mv_gamma2` | Gamma 2 (§9) | community | 95,000,000,000,000,000,000,000 | 47,500,000,000,000,000,000,000 | 4,750,000,000,000,000,000,000 | 4,750,000,000,000,000,000,000 | = PL | - |
 | `saga_super_broly` | Broly (DBS, base) (§9) | community | 70,000,000,000,000 | 35,000,000,000,000 | 3,500,000,000,000 | 3,500,000,000,000 | = PL | quest `41a_the_saiyan_from_exile` = first (base) state |
 | `saga_super_broly_ikari` | Broly (DBS, Wrathful) (§9) | community | 112,000,000,000,000,000,000 | 56,000,000,000,000,000,000 | 5,600,000,000,000,000,000 | 5,600,000,000,000,000,000 | = PL | quest `41b/c` = ikari/wrath state |
 | `saga_super_broly_ssj` | Broly (DBS, Super Saiyan) (§9) | community | 7,000,000,000,000,000,000,000 | 3,500,000,000,000,000,000,000 | 350,000,000,000,000,000,000 | 350,000,000,000,000,000,000 | = PL | quest `41d_unstoppable` |
-| `saga_super_broly_lssj` | Broly (DBS, Legendary / Full Power) (§9) | community | 11,200,000,000,000,000,000,000,000,000 | 5,600,000,000,000,000,000,000,000,000 | 560,000,000,000,000,000,000,000,000 | 560,000,000,000,000,000,000,000,000 | = PL | quest `41e_gogeta` |
-| `saga_super_cell_max` | Cell Max (full power) (§9) | community | 12,000,000,000,000,000,000,000,000,000 | 6,000,000,000,000,000,000,000,000,000 | 600,000,000,000,000,000,000,000,000 | 600,000,000,000,000,000,000,000,000 | = PL | same value as `saga_mv_cell_max` (two ids, one row) |
+| `saga_super_broly_lssj` | Broly (DBS, Legendary / Full Power) (§9) | community | 11,200,000,000,000,000,000,000,000 | 5,600,000,000,000,000,000,000,000 | 560,000,000,000,000,000,000,000 | 560,000,000,000,000,000,000,000 | = PL | quest `41e_gogeta`; **digit-count corrected to `power_levels.md` during W1 finalize** (row had 1.12e28, source is 1.12e25) |
+| `saga_super_cell_max` | Cell Max (full power) (§9) | community | 12,000,000,000,000,000,000,000,000 | 6,000,000,000,000,000,000,000,000 | 600,000,000,000,000,000,000,000 | 600,000,000,000,000,000,000,000 | = PL | same value as `saga_mv_cell_max` (two ids, one row); **digit-count corrected to `power_levels.md` during W1 finalize** |
 | `saga_super_gamma1` | Gamma 1 (§9) | community | 95,000,000,000,000,000,000,000 | 47,500,000,000,000,000,000,000 | 4,750,000,000,000,000,000,000 | 4,750,000,000,000,000,000,000 | = PL | same value as `saga_mv_gamma1` |
 | `saga_super_gamma2` | Gamma 2 (§9) | community | 95,000,000,000,000,000,000,000 | 47,500,000,000,000,000,000,000 | 4,750,000,000,000,000,000,000 | 4,750,000,000,000,000,000,000 | = PL | same value as `saga_mv_gamma2` |
-| `saga_super_gohan_beast` | Gohan (Beast) (§9) | community | 21,528,000,000,000,000,000,000,000,000 | 10,764,000,000,000,000,000,000,000,000 | 1,076,400,000,000,000,000,000,000,000 | 1,076,400,000,000,000,000,000,000,000 | = PL | PPL wiki; row note also gives Orange Piccolo 12.05e24 |
+| `saga_super_gohan_beast` | Gohan (Beast) (§9) | community | 21,528,000,000,000,000,000,000,000 | 10,764,000,000,000,000,000,000,000 | 1,076,400,000,000,000,000,000,000 | 1,076,400,000,000,000,000,000,000 | = PL | PPL wiki; row note also gives Orange Piccolo 12.05e24; **digit-count corrected to `power_levels.md` during W1 finalize** (row had 2.1528e28, source is 2.1528e25) |
 | `saga_super_gohan_ssj` | Gohan (Super Saiyan, post-RoSaT) (§9) | community | 4,000,000,000 | 2,000,000,000 | 200,000,000 | 200,000,000 | = PL | T2 cross-era (Super-era SSJ Gohan untabulated) |
 | `saga_super_gohan_top` | Gohan (Super Saiyan, post-RoSaT) (§9) | community | 4,000,000,000 | 2,000,000,000 | 200,000,000 | 200,000,000 | = PL | T2 cross-era (ToP SSJ Gohan untabulated) |
-| `saga_super_piccolo_orange` | Orange Piccolo (§9) | community | 1,205,000,000,000,000,000,000,000,000 | 602,500,000,000,000,000,000,000,000 | 60,250,000,000,000,000,000,000,000 | 60,250,000,000,000,000,000,000,000 | = PL | note-derived: value from the Gohan (Beast) row note |
+| `saga_super_piccolo_orange` | Orange Piccolo (§9) | community | 12,050,000,000,000,000,000,000,000 | 6,025,000,000,000,000,000,000,000 | 602,500,000,000,000,000,000,000 | 602,500,000,000,000,000,000,000 | = PL | note-derived: value from the Gohan (Beast) row note (12_050_000_000_000_000_000_000_000 = 12.05e24); **digit-count corrected to `power_levels.md` during W1 finalize** (row had 1.205e27) |
 | `saga_super_pan` | Pan (Super Hero, age 3) (§9) | community | 15 | 8 | 1 | 1 | = PL +3 | single weak source (Confidence addendum); quest `42a_pans_training`; half-up on 7.5 |
-| `saga_super_goku` | Goku (base, Battle of Gods) (§9) | community | 70,000,000 | 35,000,000 | 3,500,000 | 3,500,000 | = PL | plain id read as base; if SSJ is meant use §4 SSJ 3_000_000_000 |
+| `saga_super_goku` | Goku (base, Battle of Gods) (§9) | community | 70,000,000 | 35,000,000 | 3,500,000 | 3,500,000 | = PL | **identity confirmed: base form** (Battle of Gods scene figure, display "Goku"); decided 70_000_000 — the `_farmer`/`_sab`/`_whis` variants inherit it (§4 G16) |
 | `saga_super_goku_ssg` | Goku (Super Saiyan God) (§9) | community | 1,400,000,000,000 | 700,000,000,000 | 70,000,000,000 | 70,000,000,000 | = PL | BoG row (SSG = 1.4T) |
 | `saga_super_goku_ssb` | Goku (Super Saiyan Blue, U6 tournament) (§9) | community | 7,650,000,000,000 | 3,825,000,000,000 | 382,500,000,000 | 382,500,000,000 | = PL | chronologically first SSB row; ToP SSB = 11T (no ToP-variant id) |
 | `saga_super_vegeta_ssb` | Vegeta (Super Saiyan Blue) (§9) | community | 11,000,000,000,000 | 5,500,000,000,000 | 550,000,000,000 | 550,000,000,000 | = PL | - |
@@ -496,29 +504,35 @@ written once.
 
 ### 3.10 §10 Daima — 36 ids
 
-Header note: §10 tabulates only the **mini (child)** forms of Goku/Vegeta. Both id families
-(`saga_goku_daima*` / `saga_goku_mini*`, `saga_vegeta_daima*` / `saga_vegeta_mini*`) carry
-exactly the mini form set (Goku base/SSJ/SSJ2/SSJ3/SSJ4, Vegeta base/SSJ/SSJ2/SSJ3), so both
-are mapped to the mini rows. If the `*_daima_*` family is meant to be the **adult** Daima
-forms, Missing #4 applies (adult Goku SSJ4 / adult Vegeta SSJ3 have no community entries) —
-owner call.
+Header note (**identity resolved, W1 finalize**): the two id families are *different bodies*:
+
+- `saga_goku_mini*` / `saga_vegeta_mini*` = the **mini (child)** forms → §10 mini rows, unchanged.
+- `saga_goku_daima*` / `saga_vegeta_daima*` = the **ADULT** forms — pre-shrink opening +
+  restored finale (Sparking scene aliases `goku_dm_big`/`vegeta_dm_big`, `DaimaArc.class`;
+  sidequest `daima_goku_full_power` is post-finale: "With Gomah gone…"). §10 tabulates only
+  the mini forms, so **Missing #4** applies. **Decided mapping — GT-continuity** (Daima's
+  finale sets up GT): §8's GT rows where they exist, official multipliers ×50/×100/×400 (§11)
+  applied to those GT bases elsewhere. Every one of the nine rows below is labeled
+  ***proposed, derived — adult Daima → GT-continuity, Missing #4***. The previous mapping put
+  the `*_daima*` family on the mini rows — wrong body — and is corrected below (the mini
+  values it wrongly used were 90M/4.5B/9B/180B/9T for Goku and 84M/4.2B/8.4B/86B for Vegeta).
 
 | id | PL row (title, §section) | source | PL | health | melee | ki | BP check | notes |
 |---|---|---|---|---|---|---|---|---|
-| `saga_goku_daima` | Goku (mini, base) (§10) | community | 90,000,000 | 45,000,000 | 4,500,000 | 4,500,000 | = PL | quest `daima/daima_goku_full_power` |
-| `saga_goku_daima_ssj` | Goku (mini, Super Saiyan) (§10) | community | 4,500,000,000 | 2,250,000,000 | 225,000,000 | 225,000,000 | = PL | - |
-| `saga_goku_daima_ssj2` | Goku (mini, base) (§10) | community | 9,000,000,000 | 4,500,000,000 | 450,000,000 | 450,000,000 | = PL | **DERIVED ×100** (SSJ2 rule §11) — no mini-SSJ2 row; Confidence #8 (blog's own values break the rules) |
-| `saga_goku_daima_ssj3` | Goku (mini, Super Saiyan 3) (§10) | community | 180,000,000,000 | 90,000,000,000 | 9,000,000,000 | 9,000,000,000 | = PL | Confidence #8 (breaks ×400: 90M ×400 = 36B) |
-| `saga_goku_daima_ssj4` | Goku (mini, Super Saiyan 4) (§10) | community | 9,000,000,000,000 | 4,500,000,000,000 | 450,000,000,000 | 450,000,000,000 | = PL | - |
+| `saga_goku_daima` | Goku (base, start of GT) (§8) | community | 2,000,000,000 | 1,000,000,000 | 100,000,000 | 100,000,000 | = PL | ***proposed, derived — adult Daima → GT-continuity, Missing #4*** (was mini 90M — wrong body); quest `daima/daima_goku_full_power` (post-finale adult spar) |
+| `saga_goku_daima_ssj` | Goku (Super Saiyan) (§8) | community | 100,000,000,000 | 50,000,000,000 | 5,000,000,000 | 5,000,000,000 | = PL | ***proposed, derived — adult Daima → GT-continuity, Missing #4*** — §8 GT SSJ row, ×50 of the GT base ✓ (was mini 4.5B — wrong body) |
+| `saga_goku_daima_ssj2` | Goku (base, start of GT) (§8) | community | 200,000,000,000 | 100,000,000,000 | 10,000,000,000 | 10,000,000,000 | = PL | **DERIVED ×100** (SSJ2 rule §11) of the §8 GT base — ***proposed, derived — adult Daima → GT-continuity, Missing #4*** (was mini 9B — wrong body) |
+| `saga_goku_daima_ssj3` | Goku (Super Saiyan 3) (§8) | community | 800,000,000,000 | 400,000,000,000 | 40,000,000,000 | 40,000,000,000 | = PL | ***proposed, derived — adult Daima → GT-continuity, Missing #4*** — §8 GT SSJ3 row (×400 ✓; was mini 180B — wrong body) |
+| `saga_goku_daima_ssj4` | Goku (Super Saiyan 4) (§8) | community | 40,000,000,000,000 | 20,000,000,000,000 | 2,000,000,000,000 | 2,000,000,000,000 | = PL | ***proposed, derived — adult Daima → GT-continuity, Missing #4*** — Missing #4's adult SSJ4 has no community entry; value = §8 GT SSJ4 (was mini 9T — wrong body) |
 | `saga_goku_mini` | Goku (mini, base) (§10) | community | 90,000,000 | 45,000,000 | 4,500,000 | 4,500,000 | = PL | - |
 | `saga_goku_mini_ssj` | Goku (mini, Super Saiyan) (§10) | community | 4,500,000,000 | 2,250,000,000 | 225,000,000 | 225,000,000 | = PL | - |
 | `saga_goku_mini_ssj2` | Goku (mini, base) (§10) | community | 9,000,000,000 | 4,500,000,000 | 450,000,000 | 450,000,000 | = PL | **DERIVED ×100** (SSJ2 rule §11) |
 | `saga_goku_mini_ssj3` | Goku (mini, Super Saiyan 3) (§10) | community | 180,000,000,000 | 90,000,000,000 | 9,000,000,000 | 9,000,000,000 | = PL | Confidence #8 |
 | `saga_goku_mini_ssj4` | Goku (mini, Super Saiyan 4) (§10) | community | 9,000,000,000,000 | 4,500,000,000,000 | 450,000,000,000 | 450,000,000,000 | = PL | - |
-| `saga_vegeta_daima` | Vegeta (mini, base) (§10) | community | 84,000,000 | 42,000,000 | 4,200,000 | 4,200,000 | = PL | - |
-| `saga_vegeta_daima_ssj` | Vegeta (mini, Super Saiyan) (§10) | community | 4,200,000,000 | 2,100,000,000 | 210,000,000 | 210,000,000 | = PL | ×50 of base — agrees |
-| `saga_vegeta_daima_ssj2` | Vegeta (mini, Super Saiyan 2) (§10) | community | 8,400,000,000 | 4,200,000,000 | 420,000,000 | 420,000,000 | = PL | ×100 of base — agrees |
-| `saga_vegeta_daima_ssj3` | Vegeta (mini, Super Saiyan 3) (§10) | community | 86,000,000,000 | 43,000,000,000 | 4,300,000,000 | 4,300,000,000 | = PL | - |
+| `saga_vegeta_daima` | Vegeta (base, GT) (§8) | community | 1,600,000,000 | 800,000,000 | 80,000,000 | 80,000,000 | = PL | ***proposed, derived — adult Daima → GT-continuity, Missing #4*** (was mini 84M — wrong body) |
+| `saga_vegeta_daima_ssj` | Vegeta (base, GT) (§8) | community | 80,000,000,000 | 40,000,000,000 | 4,000,000,000 | 4,000,000,000 | = PL | **DERIVED ×50** (SSJ rule §11) of the GT base — ***proposed, derived — adult Daima → GT-continuity, Missing #4*** (was mini 4.2B — wrong body) |
+| `saga_vegeta_daima_ssj2` | Vegeta (base, GT) (§8) | community | 160,000,000,000 | 80,000,000,000 | 8,000,000,000 | 8,000,000,000 | = PL | **DERIVED ×100** — agrees with §3.8's `saga_vegeta_gt_ssj2` ✓ — ***proposed, derived — adult Daima → GT-continuity, Missing #4*** (was mini 8.4B — wrong body) |
+| `saga_vegeta_daima_ssj3` | Vegeta (base, GT) (§8) | community | 640,000,000,000 | 320,000,000,000 | 32,000,000,000 | 32,000,000,000 | = PL | **DERIVED ×400** (SSJ3 rule §11) — Missing #4's adult SSJ3 has no community entry — ***proposed, derived — adult Daima → GT-continuity, Missing #4*** (was mini 86B — wrong body) |
 | `saga_vegeta_mini` | Vegeta (mini, base) (§10) | community | 84,000,000 | 42,000,000 | 4,200,000 | 4,200,000 | = PL | - |
 | `saga_vegeta_mini_ssj` | Vegeta (mini, Super Saiyan) (§10) | community | 4,200,000,000 | 2,100,000,000 | 210,000,000 | 210,000,000 | = PL | - |
 | `saga_vegeta_mini_ssj2` | Vegeta (mini, Super Saiyan 2) (§10) | community | 8,400,000,000 | 4,200,000,000 | 420,000,000 | 420,000,000 | = PL | - |
@@ -563,119 +577,170 @@ These are the only T3 rows besides §8's `vegeta_gt_ssj/sj2` and §10's `goku_*_
 ## 4. Unmapped / flagged (combat bucket — no usable PL row, 182 ids)
 
 Every id below is a **combat-bucket** id for which `power_levels.md` has no row for that
-character/form (T4). Each id sits in exactly one group; the group states the why and the
-proposed handling. **All proposals are labeled: proposed, not in PL table** — owner sign-off
-decides. Where I give a derived-looking number it is either taken from a *row note* of a
-named row or arithmetically inverted from a named row, and it is marked as a proposal, never
-as canon.
+character/form (T4). Each id sits in exactly one group; the group states the why.
 
-*Parsing note:* two §4 sentences backtick `saga_super_goku` and `saga_super_vegeta` as
-**references** to §3 rows (G16's "inherit" proposals) — they are mapped ids, not flagged ids.
-Section 4 therefore holds 184 backticked id tokens but exactly **182 bucket members**, and no
-id belongs to both §3 and §4.
+**Status after the W1 finalize pass (owner ruling 1):** best-effort was granted for *all* of
+G1–G21 — every id below now carries a **decided** value (or a decided **exclude**), taken from
+the group's own suggested anchors/band and computed with the §1 mapping (`0.5·PL / 0.05·PL /
+0.05·PL`). Every decided value stays labeled ***proposed, not in PL table*** — decided, but a
+proposal until the owner signs off. Where a group offered "value or exclude" the call is made
+per id with a one-line reason in the last column; where a group says **exclude**, the id is
+excluded: it keeps whatever value its quests already set and receives no derived stats. Where a
+number is derived it comes from a *row note* of a named row, is arithmetically inverted from a
+named row, or is the group's own band/anchor — never presented as canon.
+
+*Parsing note:* four §4 sentences backtick **§3-mapped ids as references** — `saga_super_goku`
+and `saga_super_vegeta` (G16's inherit decisions), `saga_ozaru` (G6's default-ape rule) and
+`saga_super_piccolo_orange` (G16's value parity) — they are mapped ids, not flagged ids.
+Section 4 therefore holds 186 backticked id tokens but exactly **182 bucket members**, and no
+id is a member of both §3 and §4.
 
 #### G1 — DMZ-original beasts/animals (6)
 
 **Why:** dino/sabertooth/giant_fish are pack-original prehistoric fauna with no canon
 counterpart anywhere in `power_levels.md`.
-**Proposed handling (proposed, not in PL table):** nearest-canon-analog tier =
-**Giran 100 (§1)** ("prehistoric monster", the only dinosaur-class row) → health 50 /
-melee 5 / ki 5 for the whole family; `dinokid` may warrant half that — owner call.
+**Decided handling (values below are *proposed, not in PL table*):** nearest-canon-analog tier =
+**Giran 100 (§1)** ("prehistoric monster", the only dinosaur-class row) → health 50 / melee 5 /
+ki 5 for the whole family; `dinokid` = **half the family tier (50)** per the owner's spec.
 
-| id | notes |
-|---|---|
-| `dino1` | old quest 2_200/40/0 (wilderness training) |
-| `dino2` | - |
-| `dino3` | - |
-| `dinokid` | config 30/4 but id typed `Dino1Entity` (harvest digest) |
-| `giant_fish` | quest `saga_classic/01_giant_fish`, old 100/4/0 |
-| `sabertooth` | config 30/5 |
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `dino1` | 100 | 50 / 5 / 5 | = PL | G1 family tier (Giran §1); old quest 2_200/40/0 (wilderness training) |
+| `dino2` | 100 | 50 / 5 / 5 | = PL | G1 family tier (Giran §1) |
+| `dino3` | 100 | 50 / 5 / 5 | = PL | G1 family tier (Giran §1) |
+| `dinokid` | 50 | 25 / 3 / 3 | = PL +5 | owner spec: half the family tier; 2.5 → 3 (half-up, §1 rounding); config 30/4 but id typed `Dino1Entity` (harvest digest) |
+| `giant_fish` | 100 | 50 / 5 / 5 | = PL | G1 family tier (Giran §1); quest `saga_classic/01_giant_fish`, old 100/4/0 |
+| `sabertooth` | 100 | 50 / 5 / 5 | = PL | G1 family tier (Giran §1); config 30/5 |
 
 #### G2 — DMZ-original Red Ribbon / machines (6)
 
 **Why:** no rank-and-file Red Ribbon or "CC-series" number exists; the only Red Ribbon-era
 row in the table is Android 8.
-**Proposed handling (proposed, not in PL table):** nearest-canon-analog tier =
-**Android 8 80 (§1)** → health 40 / melee 4 / ki 4; a full rank spread (grunts 20 →
-metalls/robots 80) would need an owner set.
+**Decided handling (values below are *proposed, not in PL table*):** nearest-canon-analog tier =
+**Android 8 80 (§1)** → health 40 / melee 4 / ki 4 for all six — the group's primary suggestion
+taken uniformly (the optional rank spread grunts 20 → metalls 80 is *not* taken: it would need
+a second anchor the group does not have, and uniform 80 matches §5.1's existing layer-2
+proposals).
 
-| id | notes |
-|---|---|
-| `red_ribbon_soldier` | config 40/5; no override rows carry stats |
-| `robot1` | config 120/15; sidequest `the_three_machines` |
-| `robot2` | config 120/15; old quest 1_040_000 HP (scaled quest) |
-| `robot3` | config 120/15; old quest 80_000 HP |
-| `robotxv` | no stats anywhere in `inv\` |
-| `cc576` | named in the issue brief as a DMZ-original; no stats anywhere |
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `red_ribbon_soldier` | 80 | 40 / 4 / 4 | = PL | G2 tier (Android 8 §1); config 40/5, no override rows carry stats |
+| `robot1` | 80 | 40 / 4 / 4 | = PL | G2 tier (Android 8 §1); config 120/15, sidequest `the_three_machines` |
+| `robot2` | 80 | 40 / 4 / 4 | = PL | G2 tier; config 120/15; old quest 1_040_000 HP (scaled quest) |
+| `robot3` | 80 | 40 / 4 / 4 | = PL | G2 tier; config 120/15; old quest 80_000 HP |
+| `robotxv` | 80 | 40 / 4 / 4 | = PL | G2 tier; "Xenoverse Robot" display, no stats anywhere in `inv\` |
+| `cc576` | 80 | 40 / 4 / 4 | = PL | G2 tier; named in the issue brief as a DMZ-original ("Capsule Corp. 576"), no stats anywhere |
 
 #### G3 — identity-critical one-offs (4)
 
-| id | why no row | proposed handling (**proposed, not in PL table**) |
+| id | why no row | decided handling (**proposed, not in PL table**) |
 |---|---|---|
-| `bandit` | DMZ-original desert bandit | nearest-canon-analog = **Yamcha (teen — 21st Budokai) 20 (§1)** → 10/1/1 ("mundane armed human"); note current config 75/10 implies BP ≈125 (between Nam 100 and Tambourine 150) — owner picks the tier |
-| `bio_cell_jr` | "bio" prefix unexplained (Bio-Broly-movie android? DMZ-original?) | if it is a Cell Jr.: **Cell Jr. (each) 2_500_000_000 (§4)** → 1.25B/125M/125M; else **needs owner value** — identity first |
-| `mini_buu` | no "mini Buu" row (Daima table has no Buu row; Fat Buu 16B is absurd here) | **needs owner value**; if a real Buu spawn → Majin Buu (Fat, initial) 16_000_000_000 (§5); current config 60/8/6 |
-| `namek_frog_ginyu` | Ginyu-in-frog-body has no row | **needs owner value**: identity option **Captain Ginyu 120_000 (§3)** vs body option animal tier — owner picks |
+| `bandit` | DMZ-original desert bandit | **ruled PL 20** (owner): nearest-canon-analog = **Yamcha (teen — 21st Budokai) 20 (§1)** → 10/1/1 ("mundane armed human"); note current config 75/10 implies BP ≈125 (between Nam 100 and Tambourine 150) — the 20 tier wins per ruling |
+| `bio_cell_jr` | "bio" prefix unexplained (Bio-Broly-movie android? DMZ-original?) | **ruled: Cell Jr.** — display "Cell Jr" confirms the identity → **Cell Jr. (each) 2_500_000_000 (§4)** → 1.25B/125M/125M |
+| `mini_buu` | no "mini Buu" row (Daima table has no Buu row; Fat Buu 16B is absurd here) | **decided PL 130** → 65/7/7 (BP = PL +5): no canon anchor exists and Fat Buu 16B is rejected by the group's own note — so the shipped config's implied battle power is kept (60 + 5·8 + 5·6 = 130, between Nam 100 and Tambourine 150); it is a common Sacred-Kai biome spawn (`sacredkai_monsters.json`) and a daily-quest target, not a real Buu |
+| `namek_frog_ginyu` | Ginyu-in-frog-body has no row | **decided: body option, animal tier PL 100** → 50/5/5 — the mod itself classifies it as fauna (tag `entities_animal`, spawns via the `namek_fauna` biome modifier) and canon gives the frog body no power (Body Change takes the *new* body's power; the Ginyu-frog is helpless), so the identity option (Captain Ginyu 120_000 §3) is rejected |
 
 #### G4 — classic tournament / Baba's monster fillers (14)
 
 **Why:** 21st–23rd Budokai and Fortuneteller Baba filler fighters; `power_levels.md`
 tabulates only the named participants (Yamcha/Krillin/Tien/Chiaotzu/Giran/Nam/Jackie Chun/
 Tao/King Piccolo).
-**Proposed handling (proposed, not in PL table):** **needs owner value**; suggested
-tournament-tier band anchored on the tabulated rows: 100 (Giran/Nam/Chiaotzu §1) →
-139 (Jackie Chun §1) → 180 (young Tien §1); pure innocents (`cl_fortuneteller_baba`,
-`cl_grandpa_gohan`) may be **exclude** instead.
+**Decided handling (values below are *proposed, not in PL table*):** the group's tournament
+band, anchored on the tabulated rows — Baba's monster filler **100** (Giran/Nam/Chiaotzu §1),
+round-winning Budokai humans and Baba's final champion **139** (Jackie Chun §1; the 180
+young-Tien top of the band is deliberately *not* used — every G4 fighter loses to a named
+participant who sits at or below 180), pure innocents **exclude**.
 
-`saga_akkuman`, `saga_dracula`, `saga_invisible_man`, `saga_mummy`, `saga_masked_warrior`,
-`saga_cl_vampire`, `saga_cl_mummy`, `saga_cl_devil`, `saga_cl_man_wolf`,
-`saga_cl_king_chappa`, `saga_cl_pamput`, `saga_cl_bacterian`, `saga_cl_grandpa_gohan`,
-`saga_cl_fortuneteller_baba`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_akkuman` | 100 | 50 / 5 / 5 | = PL | Baba's monster roster tier (Giran/Nam §1); display "Akkuman" (Devil Man) |
+| `saga_dracula` | 100 | 50 / 5 / 5 | = PL | Baba's monster roster tier; display "Fangs the Vampire" |
+| `saga_invisible_man` | 100 | 50 / 5 / 5 | = PL | Baba's monster roster tier |
+| `saga_mummy` | 100 | 50 / 5 / 5 | = PL | Baba's monster roster tier; display "Mummy" |
+| `saga_masked_warrior` | 139 | 70 / 7 / 7 | = PL +1 | Baba's **final champion** (quest `28_baba_masked_warrior`) — top of her roster → Jackie Chun tier §1; 69.5/6.95 → half-up |
+| `saga_cl_vampire` | 100 | 50 / 5 / 5 | = PL | Baba's monster roster tier; display "Fangs the Vampire" |
+| `saga_cl_mummy` | 100 | 50 / 5 / 5 | = PL | Baba's monster roster tier; display "Bandages the Mummy" |
+| `saga_cl_devil` | 100 | 50 / 5 / 5 | = PL | Baba's monster roster tier; display "Spike the Devil Man" |
+| `saga_cl_man_wolf` | 100 | 50 / 5 / 5 | = PL | Baba's monster roster tier; display "Man-Wolf" |
+| `saga_cl_king_chappa` | 139 | 70 / 7 / 7 | = PL +1 | 22nd Budokai round-winner who loses to young Tien (180) → Jackie tier §1 (below the band's 180 top) |
+| `saga_cl_pamput` | 139 | 70 / 7 / 7 | = PL +1 | 22nd Budokai round-winner, same reasoning as King Chappa |
+| `saga_cl_bacterian` | 139 | 70 / 7 / 7 | = PL +1 | 21st Budokai semi-finalist (lost to Jackie Chun) → Jackie tier §1 |
+| `saga_cl_grandpa_gohan` | **EXCLUDE** | — | — | pure innocent per the group (story actor; quest actors keep quest-set values; no derived stats) |
+| `saga_cl_fortuneteller_baba` | **EXCLUDE** | — | — | pure innocent per the group (quest actor; she summons the fillers above but has no combat row) |
 
 #### G5 — Red Ribbon Army characters (classic arc) (17)
 
 **Why:** the Red Ribbon arc has no numbers at all (the §1 Kid Goku note says the whole
 Red Ribbon–Korin era is officially unnumbered); Metallitron/Buyon/Officer Black are
 untabulated anime-manga villains.
-**Proposed handling (proposed, not in PL table):** **needs owner value**; suggested band
-built from the one Red Ribbon-era row — grunts/bazookamen **20** (Yamcha-teen tier §1) →
-officers 80 → metalls/battle-jackets **Android 8 80 (§1)**.
+**Decided handling (values below are *proposed, not in PL table*):** the group's band taken
+literally — rank-and-file soldiers/bazookamen **20** (Yamcha-teen tier §1) → every officer,
+robot, metall and battle-jacket **80** (Android 8 tier §1, the band's officer/metall anchor;
+the band has no mid step, so officers and machines share the 80 anchor). Buyon gets 80 as the
+band's top (no better anchor exists).
 
-`saga_colonel_silver`, `saga_general_blue`, `saga_general_red`, `saga_general_black_robot`,
-`saga_ninja_murasaki`, `saga_sergeant_metallic`, `saga_cl_colonel_violet`,
-`saga_cl_commander_red`, `saga_cl_general_blue`, `saga_cl_general_white`,
-`saga_cl_officer_black`, `saga_cl_officer_black2`, `saga_cl_major_metallitron`,
-`saga_cl_buyon`, `saga_cl_red_ribbon_soldier_bazooka`, `saga_cl_red_ribbon_soldier_gunner`,
-`saga_cl_ninja_murasaki`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_colonel_silver` | 80 | 40 / 4 / 4 | = PL | G5 officer tier (Android 8 §1) |
+| `saga_general_blue` | 80 | 40 / 4 / 4 | = PL | G5 officer tier |
+| `saga_general_red` | 80 | 40 / 4 / 4 | = PL | G5 officer tier (display "General Red") |
+| `saga_general_black_robot` | 80 | 40 / 4 / 4 | = PL | G5 metall/machine tier (Android 8 §1); display "General Black's Robot" |
+| `saga_ninja_murasaki` | 80 | 40 / 4 / 4 | = PL | G5 officer tier (Muscle Tower guardian) |
+| `saga_sergeant_metallic` | 80 | 40 / 4 / 4 | = PL | G5 metall/machine tier (Android 8 §1) |
+| `saga_cl_colonel_violet` | 80 | 40 / 4 / 4 | = PL | G5 officer tier |
+| `saga_cl_commander_red` | 80 | 40 / 4 / 4 | = PL | G5 officer tier (band has no lower officer step) |
+| `saga_cl_general_blue` | 80 | 40 / 4 / 4 | = PL | G5 officer tier |
+| `saga_cl_general_white` | 80 | 40 / 4 / 4 | = PL | G5 officer tier (Muscle Tower commander) |
+| `saga_cl_officer_black` | 80 | 40 / 4 / 4 | = PL | G5 officer tier |
+| `saga_cl_officer_black2` | 80 | 40 / 4 / 4 | = PL | G5 battle-jacket/machine tier (Android 8 §1); display "Staff Officer Black (Battle Jacket)" |
+| `saga_cl_major_metallitron` | 80 | 40 / 4 / 4 | = PL | G5 metall/machine tier (Android 8 §1) |
+| `saga_cl_buyon` | 80 | 40 / 4 / 4 | = PL | G5 band top (the Muscle Tower electric monster; no anchor above Android 8 exists) |
+| `saga_cl_red_ribbon_soldier_bazooka` | 20 | 10 / 1 / 1 | = PL | G5 grunt tier (Yamcha-teen §1) |
+| `saga_cl_red_ribbon_soldier_gunner` | 20 | 10 / 1 / 1 | = PL | G5 grunt tier (Yamcha-teen §1) |
+| `saga_cl_ninja_murasaki` | 80 | 40 / 4 / 4 | = PL | G5 officer tier (dmzsparking copy of Ninja Murasaki) |
 
 #### G6 — generic Saiyan warriors (5)
 
 **Why:** no row for rank-and-file/elite Saiyans (only Raditz/Nappa/Vegeta/Saibamen are
 numbered); the `cl_saiyan1/2` pendulum-room warriors are likewise unnamed.
-**Proposed handling (proposed, not in PL table):** **needs owner value**; suggested:
-grunts ≈ **Saibamen 1_200 (§2)**, elites ≈ **Raditz 1_500 (§2)**; the `saga_saiyan_oozaru`
-ape would then be the chosen base ×10 (§11 Ōzaru rule) — e.g. 12_000/15_000.
+**Decided handling (values below are *proposed, not in PL table*):** the group's own suggestions
+taken as given — grunts **Saibamen 1_200 (§2)**, elite **Raditz 1_500 (§2)**, and the ape =
+the *grunt* base ×10 (§11 Ōzaru rule) = **12_000** (generic ape → generic soldier, mirroring
+§3's rule that the generic `saga_ozaru` entity defaults to the generic user's ape).
 
-`saga_saiyan_soldier`, `saga_saiyan_elite`, `saga_saiyan_oozaru`, `saga_cl_saiyan1`,
-`saga_cl_saiyan2`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_saiyan_soldier` | 1,200 | 600 / 60 / 60 | = PL | G6 grunt anchor (Saibamen §2) |
+| `saga_saiyan_elite` | 1,500 | 750 / 75 / 75 | = PL | G6 elite anchor (Raditz §2) |
+| `saga_saiyan_oozaru` | 12,000 | 6,000 / 600 / 600 | = PL | grunt base 1_200 ×10 (Ōzaru rule §11) per the group's "12_000/15_000" — 12_000 taken because the id is generic (soldier-tier ape) |
+| `saga_cl_saiyan1` | 1,200 | 600 / 60 / 60 | = PL | G6 grunt anchor (Saibamen §2); display "Saiyan Raider" |
+| `saga_cl_saiyan2` | 1,200 | 600 / 60 / 60 | = PL | G6 grunt anchor (Saibamen §2); display "Saiyan Raider" |
 
 #### G7 — King Piccolo's sons (2)
 
 **Why:** only Tambourine and Drum of KP's sons are numbered.
-**Proposed handling (proposed, not in PL table):** **needs owner value**; suggested band
-below Drum: **Piano** ≈ King Piccolo (old) 201 (§1) floor, **Cymbal** ≈ Tambourine 150 (§1).
+**Decided handling (values below are *proposed, not in PL table*):** the group's two anchors
+taken literally — **Piano ≈ King Piccolo (old) 201 (§1)** (the KP-family anchor the group
+names; within a point of Drum 200, i.e. top of the sons band), **Cymbal ≈ Tambourine 150
+(§1)** (mid band).
 
-`saga_cl_piano`, `saga_cl_cymbal`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_cl_piano` | 201 | 101 / 10 / 10 | = PL | G7 anchor: KP (old) 201 §1 — the sons-band floor the group names; 100.5 → 101 (half-up), melee 10.05 → 10 keeps BP exact |
+| `saga_cl_cymbal` | 150 | 75 / 8 / 8 | = PL +5 | G7 anchor: Tambourine 150 §1; 7.5 → 8 (half-up) |
 
 #### G8 — civilians / non-combat story actors (23)
 
 **Why:** no rows exist for Bulma/Chi-Chi/Videl/Gine/Pilaf's gang/Launch/Mai/Puar/announcers/
 Paragus; the owner's prefix rule puts `saga_*` in the combat bucket, but there is nothing to
 derive.
-**Proposed handling (proposed, not in PL table):** **exclude** (keep them as quest actors
-with whatever values quests already set — several are KILL targets purely as spars, e.g.
-`saga_videl` in `saga_buu/08~a_tournament_videl`); if any must be killable, **needs owner
-value** (nearest anchors: Mr. Satan 12 §1 as the "powerless human" floor).
+**Decided handling: EXCLUDE — all 23 ids below** (owner ruling 1: where a group says
+"exclude", decide exclude). They stay quest actors with whatever values quests already set —
+several are KILL targets purely as spars, e.g. `saga_videl` in `saga_buu/08~a_tournament_videl`
+— and receive no derived stats and no layer-2/3 rewrite. The Mr. Satan 12 (§1) floor was the
+group's fallback "if any must be killable"; none do. Note `saga_paragus`/`saga_mv_paragus` are
+combat-capable Saiyan elites in canon but are story actors here (he never fights on screen) —
+excluded on the same rule.
 
 `saga_bulma`, `saga_chichi`, `saga_videl`, `saga_world_tournament_announcer`, `saga_gine`,
 `saga_paragus`, `saga_mv_paragus`, `saga_cl_launch`, `saga_cl_mai`, `saga_cl_pilaf`,
@@ -688,121 +753,170 @@ value** (nearest anchors: Mr. Satan 12 §1 as the "powerless human" floor).
 
 **Why:** the Pilaf mecha is untabulated (it predates every numbered tech in §1 except
 Cyborg Tao, a different character).
-**Proposed handling (proposed, not in PL table):** **needs owner value**; suggested anchor
-= Cyborg Tao 210 (§1) scale for a piloted mecha, or simply **exclude** like G8.
+**Decided handling (values below are *proposed, not in PL table*):** the group's suggested
+anchor taken — **Cyborg Tao 210 (§1)** "scale for a piloted mecha" for all eight (the
+exclude-like-G8 alternative is *not* taken: four of these are live quest KILL targets —
+`saga_pilaf_robot`/`saga_shu_robot`/`saga_mai_robot` in `saga_classic/42_pilaf_gang_robots`
+and `saga_pilaf_robot_fused` in `43_fused_pilaf_robot` — so they need rows). The fused
+machine shares the row (one anchor only, no fusion premium is sanctioned).
 
-`saga_shu_robot`, `saga_pilaf_robot`, `saga_mai_robot`, `saga_pilaf_robot_fused`,
-`saga_cl_pilaf_mecha`, `saga_cl_pilaf_mecha_combined`, `saga_cl_shu_mecha`,
-`saga_cl_mai_mecha`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_shu_robot` | 210 | 105 / 11 / 11 | = PL +5 | G8b anchor (Cyborg Tao §1); 10.5 → 11 (half-up); quest 42 target |
+| `saga_pilaf_robot` | 210 | 105 / 11 / 11 | = PL +5 | G8b anchor; quest 42 target |
+| `saga_mai_robot` | 210 | 105 / 11 / 11 | = PL +5 | G8b anchor; quest 42 target |
+| `saga_pilaf_robot_fused` | 210 | 105 / 11 / 11 | = PL +5 | G8b anchor; fused machine shares the row; quest 43 target |
+| `saga_cl_pilaf_mecha` | 210 | 105 / 11 / 11 | = PL +5 | G8b anchor (dmzsparking copy) |
+| `saga_cl_pilaf_mecha_combined` | 210 | 105 / 11 / 11 | = PL +5 | G8b anchor; combined machine shares the row |
+| `saga_cl_shu_mecha` | 210 | 105 / 11 / 11 | = PL +5 | G8b anchor (dmzsparking copy) |
+| `saga_cl_mai_mecha` | 210 | 105 / 11 / 11 | = PL +5 | G8b anchor (dmzsparking copy) |
 
 #### G9 — untabulated special/one-off characters (16)
 
 **Why:** none of these has a row; two of them (`saga_super_zeno`, `saga_super_future_zeno`)
 are explicitly **Missing #2** (no finite value anywhere — dbpl marks Zeno "∞").
-**Proposed handling (proposed, not in PL table):** per-id:
+**Decided handling (per id below; every value is *proposed, not in PL table*):**
 
-| id | proposed handling |
-|---|---|
-| `saga_babidi` | **needs owner value**; anchors: feeble-caster floor Mr. Satan 12 (§1/§5) vs his minion Pui Pui 2_000_000 (§5) |
-| `saga_kibito` | **needs owner value**; anchor Supreme Kai (Shin) 2_500_000_000 (§5) is his master (likely far above him) |
-| `saga_ogre_blue`, `saga_ogre_red` | **needs owner value** (Yemma's Otherworld ogres; config 200/20 today) |
-| `saga_spopovitch` | **proposed: Pui Pui 2_000_000 (§5)** — the only other numbered Babidi-attendant row |
-| `saga_bubbles`, `saga_gregory` | **exclude** (King Kai's pets, comic relief) |
-| `saga_cl_kami` | **needs owner value** (Guardian of Earth; his power is untabulated — nearest lineage row Piccolo (battle point) 3_500 §2 is a fusion, not him) |
-| `saga_king_vegeta` | **needs owner value**; lineage anchor only: Vegeta (base) 18_000 (§2) |
-| `saga_super_gowasu` | **proposed: Supreme Kai (Shin) 2_500_000_000 (§5)** as the nearest Kai row — owner confirm |
-| `saga_super_zuno`, `saga_super_monaka`, `saga_super_jaco` | **needs owner value** (no row; Zuno is a non-combat librarian → likely exclude) |
-| `saga_super_zeno`, `saga_super_future_zeno` | **exclude** — Missing #2 (no finite number exists) |
-| `saga_super_zeno_guard` | **needs owner value** or exclude |
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_babidi` | 12 | 6 / 1 / 1 | = PL +4 | feeble-caster **floor** anchor (G9): Mr. Satan 12 §1 — Babidi has no physical battle power (his magic is not measurable as PL); 0.6 → 1 (half-up) |
+| `saga_kibito` | 2,000,000 | 1,000,000 / 100,000 / 100,000 | = PL | Buu-arc attendant tier = **Pui Pui 2,000,000 (§5)** — the only other numbered Buu-arc attendant row; G9 itself flags Shin's 2.5B as "likely far above him", so the attendant-to-attendant anchor wins over the master row |
+| `saga_ogre_blue` | 300 | 150 / 15 / 15 | = PL | no canon number exists for Yemma's ogres; the shipped config's implied battle power is kept as the decided PL (200 + 5·20 + 5·0 = 300, ≈ KP-young 260 tier) and is now formula-consistent |
+| `saga_ogre_red` | 300 | 150 / 15 / 15 | = PL | same as `saga_ogre_blue` (config-implied BP 300 kept) |
+| `saga_spopovitch` | 2,000,000 | 1,000,000 / 100,000 / 100,000 | = PL | the group's own proposal decided: **Pui Pui 2,000,000 (§5)** — the only other numbered Babidi-attendant row |
+| `saga_bubbles` | **EXCLUDE** | — | — | King Kai's pet, comic relief — the group's exclude call (quest actor keeps quest-set values) |
+| `saga_gregory` | **EXCLUDE** | — | — | King Kai's pet, comic relief — the group's exclude call |
+| `saga_cl_kami` | 420 | 210 / 21 / 21 | = PL | Guardian-of-Earth lineage = **Dende 420 (§3)** — the only other Guardian row in the table; G9 rejects the fused Piccolo 3_500 row ("a fusion, not him") and the split-half KP 260 was the alternative anchor |
+| `saga_king_vegeta` | 18,000 | 9,000 / 900 / 900 | = PL | the group's stated lineage anchor taken as-is: **Vegeta (base) 18,000 (§2)** (royal Saiyan base tier; no sub-value exists anywhere, so the anchor is used directly) |
+| `saga_super_gowasu` | 2,500,000,000 | 1,250,000,000 / 125,000,000 / 125,000,000 | = PL | the group's own proposal decided: **Supreme Kai (Shin) 2,500,000,000 (§5)** — nearest Kai row; Gowasu is a Kai of the same order |
+| `saga_super_zuno` | **EXCLUDE** | — | — | non-combat librarian — the group's own "likely exclude" call |
+| `saga_super_monaka` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | ToP-adjacent novice civilian → the G15 tabulated-minor band **floor** (Tupper/Zoire/Cocotte 42,000 §9) |
+| `saga_super_jaco` | 120,000 | 60,000 / 6,000 / 6,000 | = PL | trained Galactic Patrolman → the G15 tabulated-minor band **top** (Kahseral 120,000 §9) |
+| `saga_super_zeno` | **EXCLUDE** | — | — | **Missing #2** — no finite value exists anywhere (dbpl "∞"); the group's exclude call |
+| `saga_super_future_zeno` | **EXCLUDE** | — | — | **Missing #2** — same |
+| `saga_super_zeno_guard` | **EXCLUDE** | — | — | scene attendants of an unnumbered master — no finite value exists; exclude with their master (quest actors keep quest-set values) |
 
 #### G10 — Namek/Frieza untabulated (2)
 
-| id | proposed handling |
-|---|---|
-| `saga_mecha_frieza` | **needs owner value**; anchors: Frieza (final form, 50%) 60_000_000 or (100%) 120_000_000 (§3) — community lists usually put Mecha Frieza ≈ 140M, which is **not** in the table |
-| `saga_king_cold` | **needs owner value**; the table has no King Cold row at all (anchor: Frieza's forms §3 only) |
+| id | decided PL | health / melee / ki | BP check | reasoning (***proposed, not in PL table***) |
+|---|---|---|---|---|
+| `saga_mecha_frieza` | 140,000,000 | 70,000,000 / 7,000,000 / 7,000,000 | = PL | **better anchor than the group's**: 140,000,000 is *in the table* — the §6 Future Trunks (SSJ, debut) row note ("he kills Mecha Frieza at 140_000_000 ✓") — note-derived, so no off-table invention is needed; the group's 60M/120M Frieza-form anchors are fallbacks |
+| `saga_king_cold` | 120,000,000 | 60,000,000 / 6,000,000 / 6,000,000 | = PL | the group's stated anchor set (Frieza's forms §3) taken at its top: **Frieza (final form, 100%) 120,000,000** — father at his daughter's peak tier; no King Cold row exists (killed alongside Mecha Frieza by Trunks) |
 
 #### G11 — movies & variants untabulated (16)
 
-**Why / proposed handling (proposed, not in PL table), per sub-group:**
+**Why / decided handling (per id; every value is *proposed, not in PL table*):**
 
-| ids | why | proposed |
-|---|---|---|
-| `saga_a13`, `saga_a14`, `saga_a15`, `saga_super_a13` | movie Androids 13/14/15 (+ fused Super 13) untabulated — exactly the case named in the issue brief | **needs owner value**; nearest untabulated-Android anchor **Android 16 400_000_000 (§4)** |
-| `saga_garlick_jr`, `saga_garlick_jr_transformed` | Dead Zone has no numbers | **needs owner value** (no plausible row: nothing in §3 bounds him) |
-| `saga_paikuhan` | Otherworld fighter, untabulated | **needs owner value**; anchor Pui Pui 2_000_000 (§5) is weaker than him in story |
-| `saga_slug_soldier` | Slug's minions untabulated | **needs owner value**; if they are his Namekian crew: Namekian warriors (suppressed) 1_000 (§3) |
-| `saga_gete_robot` | Big Gete Star units untabulated | **needs owner value**; anchor Android 8 tier 80 (§1) |
-| `saga_metal_cooler`, `saga_metal_cooler_core`, `worldboss_metal_cooler`, `worldboss_metal_cooler_copy`, `worldboss_metal_cooler_core` | **Missing #6** — only single-fan-list values exist (dbzeta Meta-Cooler 1_000_000_000 / Core 13_000_000), no official or cross-checked number | **needs owner value**; if the owner accepts the single-list values as a stopgap: Meta-Cooler 1_000_000_000 / Core 13_000_000 — labeled proposal |
-| `worldboss_mini_janemba` | no "mini Janemba" row | **needs owner value**; anchors Janemba (fat) 15B / (Super) 75B (§7) |
-| `saga_broly_ssj_restricted` | a *restricted/controlled* state has no number; §7's note gives the controlled **base** state 1_750 only | **proposed: same row as the form (Broly Movie 8 SSJ 875_000_000 §7) at reduced power**, or the note's controlled-base 1_750 (§7) — owner picks |
-
-`saga_a13`, `saga_a14`, `saga_a15`, `saga_super_a13`, `saga_garlick_jr`,
-`saga_garlick_jr_transformed`, `saga_paikuhan`, `saga_slug_soldier`, `saga_gete_robot`,
-`saga_metal_cooler`, `saga_metal_cooler_core`, `worldboss_metal_cooler`,
-`worldboss_metal_cooler_copy`, `worldboss_metal_cooler_core`, `worldboss_mini_janemba`,
-`saga_broly_ssj_restricted`
+| id | decided PL | health / melee / ki | BP check | why no row / reasoning |
+|---|---|---|---|---|
+| `saga_a13` | 400,000,000 | 200,000,000 / 20,000,000 / 20,000,000 | = PL | movie Androids 13/14/15 untabulated — the group's anchor taken: **Android 16 400,000,000 (§4)** |
+| `saga_a14` | 400,000,000 | 200,000,000 / 20,000,000 / 20,000,000 | = PL | same anchor (Android 16 §4); no in-table spread exists for the trio |
+| `saga_a15` | 400,000,000 | 200,000,000 / 20,000,000 / 20,000,000 | = PL | same anchor |
+| `saga_super_a13` | 400,000,000 | 200,000,000 / 20,000,000 / 20,000,000 | = PL | fused Super 13 shares the Android-16 anchor — the fusion premium has no number anywhere |
+| `saga_garlick_jr` | 1,000,000 | 500,000 / 50,000 / 50,000 | = PL | Dead Zone has no numbers → nearest-era anchor **Piccolo (fused with Nail) 1,000,000 (§3)**: the strongest fighter Garlic Jr. overpowers on screen |
+| `saga_garlick_jr_transformed` | 3,000,000 | 1,500,000 / 150,000 / 150,000 | = PL | powered-up state jumps a Namek-arc tier to **Frieza (final form, initial) 3,000,000 (§3)** — no Dead Zone number exists; both values are proposals |
+| `saga_paikuhan` | 3,500,000,000 | 1,750,000,000 / 175,000,000 / 175,000,000 | = PL | Otherworld fighter untabulated; the group's Pui Pui 2M floor is "weaker than him in story" → **Perfect Cell 3,500,000,000 (§4)**: the anime's Otherworld filler puts Pikkon above Cell (he dominates Cell in Hell) |
+| `saga_slug_soldier` | 1,000 | 500 / 50 / 50 | = PL | the group's conditional anchor decided: Slug's minions are his Namekian crew (display "Slug's Soldier") → **Namekian warriors (suppressed) 1,000 (§3)** (full power 3,000 in the row note) |
+| `saga_gete_robot` | 80 | 40 / 4 / 4 | = PL | Big Gete Star units untabulated → the group's anchor **Android 8 tier 80 (§1)** (machine-grunt tier) |
+| `saga_metal_cooler` | 1,000,000,000 | 500,000,000 / 50,000,000 / 50,000,000 | = PL | **Missing #6** (only single-fan-list values exist) → the group's own stopgap accepted: dbzeta Meta-Cooler 1,000,000,000, labeled proposal |
+| `saga_metal_cooler_core` | 13,000,000 | 6,500,000 / 650,000 / 650,000 | = PL | **Missing #6** → the group's stopgap: dbzeta Core 13,000,000, labeled proposal |
+| `worldboss_metal_cooler` | 1,000,000,000 | 500,000,000 / 50,000,000 / 50,000,000 | = PL | same stopgap (world boss = Meta-Cooler) |
+| `worldboss_metal_cooler_copy` | 1,000,000,000 | 500,000,000 / 50,000,000 / 50,000,000 | = PL | same stopgap (copies share the row) |
+| `worldboss_metal_cooler_core` | 13,000,000 | 6,500,000 / 650,000 / 650,000 | = PL | same stopgap |
+| `worldboss_mini_janemba` | 15,000,000,000 | 7,500,000,000 / 750,000,000 / 750,000,000 | = PL | no "mini Janemba" row → the group's nearer anchor **Janemba (fat) 15,000,000,000 (§7)** (the other offered anchor, Super Janemba 75B, is a strictly stronger state) |
+| `saga_broly_ssj_restricted` | 1,750 | 875 / 88 / 88 | = PL +5 | **ruled PL 1,750** (owner): the §7 row note's controlled-state figure — the only tabulated restricted-state number (Broly Movie 8 base note, "controlled state 1_750"); 87.5 → 88 (half-up) |
 
 #### G12 — base-form gaps (3)
 
 **Why:** these characters' *base* forms in that era were never tabulated (only their SSJ
 forms are), and the tier rules only allow multiplying a tabulated **base** row upward —
 dividing an SSJ row down is not sanctioned, so it is offered as a proposal.
-**Proposed handling (proposed, not in PL table), per id:**
+**Decided handling — owner-ruled values (ruled in W1 finalize; still *proposed, not in PL
+table*):**
 
-| id | proposed |
-|---|---|
-| `saga_gohan_end_base` (Buu-era) | **needs owner value**; options: (a) analog **Future Gohan (base) 2_300_000 (§6)** (same character, other timeline), (b) proposal-by-inversion: Gohan SSJ 4_000_000_000 (§4) ÷50 = 80_000_000 |
-| `saga_gohan_mid_base` (Cell-era) | **needs owner value**; proposal-by-inversion: 4_000_000_000 (§4) ÷50 = 80_000_000 |
-| `saga_vegeta_mid_base` (Cell-era) | **needs owner value**; proposal-by-inversion: Vegeta SSJ 800_000_000 (§4) ÷50 = 16_000_000 |
+| id | decided PL | health / melee / ki | BP check | ruling |
+|---|---|---|---|---|
+| `saga_gohan_end_base` (Buu-era) | 80,000,000 | 40,000,000 / 4,000,000 / 4,000,000 | = PL | **owner-fixed**: Cell-era base carried into the Buu era — no dividable Buu-era SSJ row exists (option (b) of the group's pair, applied here with the era caveat); era confirmed: Buu (tournament configs + tags + display `Gohan (End)`) |
+| `saga_gohan_mid_base` (Cell-era) | 80,000,000 | 40,000,000 / 4,000,000 / 4,000,000 | = PL | **owner-fixed**: Gohan SSJ 4,000,000,000 (§4) ÷50 = 80,000,000; era confirmed: Cell (tournament configs + tags + display `Teen Gohan (Mid)`) |
+| `saga_vegeta_mid_base` (Cell-era) | 16,000,000 | 8,000,000 / 800,000 / 800,000 | = PL | **owner-fixed**: Vegeta SSJ 800,000,000 (§4) ÷50 = 16,000,000; era confirmed: Cell (tournament configs + tags + display `Vegeta (Mid)`) |
 
 #### G13 — GT children (9)
 
 **Why:** §8 tabulates GT Goku/Vegeta/Pan/Uub but no GT-era Gohan/Goten/Trunks row.
-**Proposed handling (proposed, not in PL table):** **needs owner value**; bracket anchors =
-Pan (GT) 1_500_000_000 (§8) … Goku (base, start of GT) 2_000_000_000 (§8); once a base
-value is chosen the `_ssj` variants derive ×50 (§11) and `_baby` variants ≈ Baby's host tier.
+**Decided handling (values below are *proposed, not in PL table*):** the group's own recipe —
+pick bases inside the bracket **Pan (GT) 1,500,000,000 (§8) … Goku (base, start of GT)
+2,000,000,000 (§8)**, derive `_ssj` ×50 (§11), and put `_baby` at Baby's host tier
+(**Baby Vegeta (base) 250,000,000,000 (§8)**). Base spread: Gohan (the adult ace) at the
+bracket top, Goten/Trunks (GT teenagers who stopped training) at the bracket midpoint.
 
-`saga_gohan_gt`, `saga_gohan_gt_ssj`, `saga_gohan_gt_baby`, `saga_goten_gt`,
-`saga_goten_gt_ssj`, `saga_goten_gt_baby`, `saga_trunks_gt`, `saga_trunks_gt_ssj`,
-`saga_trunks_gt_baby`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_gohan_gt` | 2,000,000,000 | 1,000,000,000 / 100,000,000 / 100,000,000 | = PL | bracket top — adult ace at Goku (base, start of GT) 2B §8 |
+| `saga_gohan_gt_ssj` | 100,000,000,000 | 50,000,000,000 / 5,000,000,000 / 5,000,000,000 | = PL | **DERIVED ×50** (§11) of the decided base — equals §8's tabulated GT-SSJ Goku row ✓ |
+| `saga_gohan_gt_baby` | 250,000,000,000 | 125,000,000,000 / 12,500,000,000 / 12,500,000,000 | = PL | G13's "_baby ≈ Baby's host tier" recipe: Baby Vegeta (base) 250B §8 (display "Gohan (Possessed by Baby)") |
+| `saga_goten_gt` | 1,750,000,000 | 875,000,000 / 87,500,000 / 87,500,000 | = PL | bracket **midpoint** (Pan 1.5B … Goku 2B) — the artifact's midpoint convention |
+| `saga_goten_gt_ssj` | 87,500,000,000 | 43,750,000,000 / 4,375,000,000 / 4,375,000,000 | = PL | **DERIVED ×50** (§11) of the decided base |
+| `saga_goten_gt_baby` | 250,000,000,000 | 125,000,000,000 / 12,500,000,000 / 12,500,000,000 | = PL | G13 host-tier recipe (Baby Vegeta base §8) |
+| `saga_trunks_gt` | 1,750,000,000 | 875,000,000 / 87,500,000 / 87,500,000 | = PL | bracket midpoint, same as Goten (the pair is interchangeable in GT) |
+| `saga_trunks_gt_ssj` | 87,500,000,000 | 43,750,000,000 / 4,375,000,000 / 4,375,000,000 | = PL | **DERIVED ×50** (§11) of the decided base |
+| `saga_trunks_gt_baby` | 250,000,000,000 | 125,000,000,000 / 12,500,000,000 / 12,500,000,000 | = PL | G13 host-tier recipe (Baby Vegeta base §8) |
 
 #### G14 — no-row forms of tabulated characters (3)
 
-| id | proposed |
-|---|---|
-| `saga_superbuu_piccolo` | **needs owner value**; story position between Super Buu (base) 60B and Buutenks 130B (§5) — floor proposal 60_000_000_000 |
-| `saga_super_a17_ranger` | **needs owner value**; nearest analog Android 17 320_000_000 (§4) — but the Hell Fighter is a different unit on the GT scale |
-| `saga_super_broly_giant` | **needs owner value**; three candidates in-table: Wrathful 112_000_000_000_000_000_000 (§9), LSSJ Full Power 1.12e25 (§9), or the official infant Great Ape 100_000 (§9 note) — which state is "giant" is an owner call |
+| id | decided PL | health / melee / ki | BP check | reasoning (***proposed, not in PL table***) |
+|---|---|---|---|---|
+| `saga_superbuu_piccolo` | 95,000,000,000 | 47,500,000,000 / 4,750,000,000 / 4,750,000,000 | = PL | story position between Super Buu (base) 60B and Buutenks 130B (§5) → the group's bracket **midpoint 95B** (the artifact's midpoint convention; above the group's 60B floor proposal so the Piccolo absorption reads as a power-up) |
+| `saga_super_a17_ranger` | 320,000,000 | 160,000,000 / 16,000,000 / 16,000,000 | = PL | the group's stated nearest analog taken: **Android 17 320,000,000 (§4)** (display "Android 17" — the Hell Fighter is an Android-17 recreation); the group's GT-scale caveat stands: a GT-scale amplification has no number anywhere, so the analog is used as-is |
+| `saga_super_broly_giant` | 112,000,000,000,000,000,000 | 56,000,000,000,000,000,000 / 5,600,000,000,000,000,000 / 5,600,000,000,000,000,000 | = PL | identity resolved from the asset: display **"Broly (Wrath)"** pins the state → the group's own **Wrathful 112,000,000,000,000,000,000 (§9)** candidate (the infant Great Ape 100,000 candidate rejected — wrong body; the id is the DBS-Broly boss-kit `saga_super_broly_giant`) |
 
 #### G15 — Tournament of Power fighters with no row (22)
 
 **Why:** §9 numbers only Kahseral (120_000), the U11 trio (42_000/60_000/43_200), Kettle
 (86_400_000), Vewon (1.2B) and K'nsi (3.5T); every U2/U3/U4/U9/U10 fighter and the two
 generic `top_*` ids is untabulated.
-**Proposed handling (proposed, not in PL table):** **needs owner value**; suggested band
-from the tabulated ToP minors: fodder **42_000–120_000** (Tupper/Zoire/Cocotte/Kahseral §9),
-mid **86_400_000** (Kettle §9); team leaders (Ribrianne, Dium, Bergamo, Agnilasa) get
-owner-set values above that band.
+**Decided handling (values below are *proposed, not in PL table*):** the group's band built on
+the *tabulated* ToP-minor ladder — rank-and-file **42_000** (Tupper/Zoire/Cocotte floor §9),
+individually-fought non-leaders **86_400_000** (Kettle §9), team leaders **1_200_000_000**
+(the next rung of the same tabulated ladder: Vewon §9 — the group's "above that band" slot).
+Transformed/giant states (`_true`, `_giant`) share their character's value: no separate number
+exists anywhere (§1 state-variant rule).
 
-`saga_u2_harmira`, `saga_u2_prum`, `saga_u2_rabanra`, `saga_u2_ribrianne`,
-`saga_u2_roasie`, `saga_u2_zarbuto`, `saga_u2_zirloin`, `saga_u3_agnilasa`,
-`saga_u4_dercori`, `saga_u4_ganos`, `saga_u4_ganos_true`, `saga_u4_majora`,
-`saga_u4_monna`, `saga_u4_shosa`, `saga_u6_geppuman`, `saga_u9_basil`,
-`saga_u9_bergamo`, `saga_u9_bergamo_giant`, `saga_u9_lavender`, `saga_u10_dium`,
-`saga_top_assassin`, `saga_top_student`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_u2_harmira` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | U2 rank-and-file (band floor, Tupper §9) |
+| `saga_u2_prum` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | U2 rank-and-file |
+| `saga_u2_rabanra` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | U2 rank-and-file |
+| `saga_u2_ribrianne` | 1,200,000,000 | 600,000,000 / 60,000,000 / 60,000,000 | = PL | **team leader** (the group's "above the band" slot): Vewon 1.2B §9, the ladder rung above Kettle |
+| `saga_u2_roasie` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | U2 rank-and-file (band floor) — this id is the one the quest-correction pass fixes `dmzsparking:saga_u2_rozie` to (§5.4); `rozie` does not exist in the registry/lang/geo |
+| `saga_u2_zarbuto` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | U2 rank-and-file |
+| `saga_u2_zirloin` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | U2 rank-and-file |
+| `saga_u3_agnilasa` | 1,200,000,000 | 600,000,000 / 60,000,000 / 60,000,000 | = PL | **team leader** slot: Vewon 1.2B §9 |
+| `saga_u4_dercori` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | U4 rank-and-file |
+| `saga_u4_ganos` | 86,400,000 | 43,200,000 / 4,320,000 / 4,320,000 | = PL | individually-fought U4 fighter → Kettle tier §9 |
+| `saga_u4_ganos_true` | 86,400,000 | 43,200,000 / 4,320,000 / 4,320,000 | = PL | transformed state shares the character's value (no separate number exists) |
+| `saga_u4_majora` | 86,400,000 | 43,200,000 / 4,320,000 / 4,320,000 | = PL | individually-fought U4 fighter → Kettle tier §9 |
+| `saga_u4_monna` | 86,400,000 | 43,200,000 / 4,320,000 / 4,320,000 | = PL | individually-fought U4 fighter → Kettle tier §9 |
+| `saga_u4_shosa` | 86,400,000 | 43,200,000 / 4,320,000 / 4,320,000 | = PL | individually-fought U4 fighter → Kettle tier §9 |
+| `saga_u6_geppuman` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | U6 rank-and-file (band floor) |
+| `saga_u9_basil` | 86,400,000 | 43,200,000 / 4,320,000 / 4,320,000 | = PL | Wolf Brother with solo fights → Kettle tier §9 |
+| `saga_u9_bergamo` | 1,200,000,000 | 600,000,000 / 60,000,000 / 60,000,000 | = PL | **team leader** slot: Vewon 1.2B §9 |
+| `saga_u9_bergamo_giant` | 1,200,000,000 | 600,000,000 / 60,000,000 / 60,000,000 | = PL | giant state shares the leader's value (no separate number exists) |
+| `saga_u9_lavender` | 86,400,000 | 43,200,000 / 4,320,000 / 4,320,000 | = PL | Wolf Brother with solo fights → Kettle tier §9 |
+| `saga_u10_dium` | 1,200,000,000 | 600,000,000 / 60,000,000 / 60,000,000 | = PL | **team leader** slot (the group names Dium): Vewon 1.2B §9 |
+| `saga_top_assassin` | 86,400,000 | 43,200,000 / 4,320,000 / 4,320,000 | = PL | named U9 specialist (display "Assassin of Universe 9") → Kettle tier §9 |
+| `saga_top_student` | 42,000 | 21,000 / 2,100 / 2,100 | = PL | generic `top_*` id in the group's band floor (display "Tien's Student"; quest `09_bewitched_pupils`) |
 
 #### G16 — unresolved identity / unresolved form (14)
 
-| id | why no row | proposed handling (**proposed, not in PL table**) |
+| id | why no row | decided handling (**proposed, not in PL table**) |
 |---|---|---|
-| `saga_majunia`, `saga_majunia_giant` | identity unconfirmed — quest evidence (`50_tournament_piccolo` / `51_giant_piccolo`) implies **Ma Junior (Piccolo Jr, 23rd Budokai)**, but no row exists for him | confirm identity first; if Ma Junior: nearest anchors **Piccolo (battle point) 3_500 (§2)** or **King Piccolo (young) 260 (§1)** — owner picks |
-| `saga_cl_giant_piccolo` | 23rd-Budokai giant Piccolo Jr untabulated (same problem as above, dmzsparking side) | same anchors as `saga_majunia` |
-| `saga_super_gohan` (plain) | form unspecified (base or SSJ?) | if SSJ → **Gohan (Super Saiyan, post-RoSaT) 4_000_000_000 (§4)**; if base → Future Gohan (base) 2_300_000 (§6) or inversion 80_000_000 — owner confirms form |
-| `saga_super_goku_farmer`, `saga_super_goku_sab`, `saga_super_goku_whis` | scene/variant suffixes (`farmer`, `sab`, `whis`) don't name a form; abbreviations unresolved | **inherit `saga_super_goku` (§9, base 70_000_000) if no form change**, else owner value |
-| `saga_super_vegeta_jacke`, `saga_super_vegeta_whis` | weighted-jacket / Whis-training variants of `saga_super_vegeta` | **inherit `saga_super_vegeta` (§4, SSJ 800_000_000)** if no form change, else owner value |
-| `saga_super_piccolo_giant` | Super-Hero giant Piccolo vs Orange Piccolo unclear | **needs owner value**; candidates: Orange Piccolo 12_050_000_000_000_000_000_000_000_000 (§9 note) vs Piccolo (fused with Kami) 300_000_000 (§4) |
-| `saga_gogeta_base`, `saga_gogeta_blue`, `saga_super_gogeta`, `saga_super_gogeta_ssb` | no base or Blue Gogeta row anywhere (§7 has only Movie-12 **SSJ** Gogeta; §8 only SSJ4) | **needs owner value**; in-table anchors: Vegetto (base) 200B (§5), Vegetto (base, Black arc) 10.8T (§9), **Vegito Blue 1_080_000_000_000_000 (§9 row note)** — justified by §11's "modern material calls Gogeta and Vegito equals"; inverting §7 Gogeta 2_500_000_000 ÷50 = 50_000_000 is a proposal, not a sanctioned derivation |
+| `saga_majunia`, `saga_majunia_giant` | identity was unconfirmed — quest evidence (`50_tournament_piccolo` / `51_giant_piccolo`) implies Ma Junior | **identity confirmed: Ma Junior (Piccolo Jr., 23rd Budokai)** — quest title "Tournament: Piccolo" ("King Piccolo's reincarnation has entered the tournament"); **ruled PL 322** (owner): the official Raditz-era scouter reading (ch.199), the closest official anchor to the tournament → 161 / 16 / 16 (BP = PL −1: melee 16.1 → 16 rounds down, §1) |
+| `saga_cl_giant_piccolo` | 23rd-Budokai giant Piccolo Jr untabulated (same problem, dmzsparking side) | same as above: **Ma Junior, ruled PL 322** → 161 / 16 / 16 (BP = PL −1); display "Giant Piccolo Jr." confirms |
+| `saga_super_gohan` (plain) | form was unspecified (base or SSJ?) | **form decided: base** — the id set has explicit `_ssj`, `_beast` and `_top` siblings (geo `dmzsparking_gohan_ssj` / `_beast` / `_top`), so the plain id is the base body → **80,000,000** = Gohan SSJ 4,000,000,000 (§4) ÷50, the same inversion G12 uses → 40M / 4M / 4M |
+| `saga_super_goku_farmer`, `saga_super_goku_sab`, `saga_super_goku_whis` | scene/variant suffixes (`farmer`, `sab`, `whis`) don't name a form | **ruled: inherit 70,000,000** (owner) — `saga_super_goku` is confirmed base (Battle of Gods scene figure, display "Goku"), so all three variants take 70,000,000 → 35M / 3.5M / 3.5M each |
+| `saga_super_vegeta_jacke`, `saga_super_vegeta_whis` | weighted-jacket / Whis-training variants of `saga_super_vegeta` | **decided: inherit `saga_super_vegeta` (§4, SSJ 800,000,000)** — no form change (displays are plain "Vegeta") → 400M / 40M / 40M each |
+| `saga_super_piccolo_giant` | Super-Hero giant Piccolo vs Orange Piccolo unclear | **identity resolved from the asset: display "Orange Piccolo"** → Orange Piccolo's value from the §9 Gohan (Beast) row note **12,050,000,000,000,000,000,000,000** (same value as §3's `saga_super_piccolo_orange` row = 12.05e24; the giant form has no separate number → same row; the triple is that row's 6,025,000,000,000,000,000,000,000 / 602,500,000,000,000,000,000,000 / 602,500,000,000,000,000,000,000) |
+| `saga_gogeta_base`, `saga_gogeta_blue`, `saga_super_gogeta`, `saga_super_gogeta_ssb` | no base or Blue Gogeta row anywhere (§7 has only Movie-12 **SSJ** Gogeta; §8 only SSJ4) | **decided on §11's "modern material calls Gogeta and Vegito equals" rule**: base Gogeta = **Vegetto (base, Goku Black arc) 10,800,000,000,000 (§9)** → 5.4T / 540B / 540B; Blue Gogeta = **Vegito Blue 1,080,000,000,000,000 (§9 row note)** → 540T / 54T / 54T. `saga_super_gogeta` is the plain-id = base convention (same as `saga_super_goku`), `saga_super_gogeta_ssb` is the second Blue id — both pairs share their value. The §7 Movie-12 inversion (2.5B ÷50 = 50M) stays unused: it is not a sanctioned derivation and would contradict the equals rule |
 
 `saga_majunia`, `saga_majunia_giant`, `saga_cl_giant_piccolo`, `saga_super_gohan`,
 `saga_super_goku_farmer`, `saga_super_goku_sab`, `saga_super_goku_whis`,
@@ -812,37 +926,63 @@ owner-set values above that band.
 #### G17 — Fusion Reborn's Hell ogres (2)
 
 **Why:** Goz/Mez (Hölle) are untabulated.
-**Proposed handling (proposed, not in PL table):** **needs owner value**; nearest untabulated-Ogre anchor: the `saga_ogre_blue/red` group (G9).
+**Decided handling (values below are *proposed, not in PL table*):** the group's own anchor —
+the `saga_ogre_blue/red` group (G9) → **PL 300** (the shipped config's implied battle power
+for DMZ's ogres, now formula-consistent), applied here too.
 
-`hoelle_goz`, `hoelle_mez`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `hoelle_goz` | 300 | 150 / 15 / 15 | = PL | G17's stated anchor = the G9 ogre decision (config-implied BP 300); no canon number exists for Goz/Mez either |
+| `hoelle_mez` | 300 | 150 / 15 / 15 | = PL | same |
 
 #### G18 — Planet Vampa creatures / youth rampage (4)
 
 **Why:** Vampa wildlife has no rows; `vampa_broly_rampage` is either the child's berserk
 state or an adult Wrathful state.
-**Proposed handling (proposed, not in PL table):** **needs owner value**; if `rampage` is
-the infant/ape state, §9's Movie 20 note gives official infancy numbers (920–10_000, Great
-Ape 100_000) → 100_000; the creatures are **exclude** or owner-tier (animal tier G1).
+**Decided handling (values below are *proposed, not in PL table*):** the rampage id resolves
+to the **adult** reading (asset evidence below) → §9 Wrathful; the three creatures take the
+group's animal-tier option.
 
-`vampa_ba`, `vampa_beast`, `vampa_broly_rampage`, `vampa_goliamite`
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `vampa_broly_rampage` | 112,000,000,000,000,000,000 | 56,000,000,000,000,000,000 / 5,600,000,000,000,000,000 / 5,600,000,000,000,000,000 | = PL | the group's *adult Wrathful state* reading confirmed by assets: the entity class is `BrolyRampage` (registered MONSTER) inside the **adult** Vampa spar module (`Vampa.class`, "after 30 seconds he loses control") → **Wrathful 112,000,000,000,000,000,000 (§9)**; the infant reading (Movie 20 note 920–10_000 / Great Ape 100_000) is rejected — wrong body |
+| `vampa_ba` | 100 | 50 / 5 / 5 | = PL | the group's animal-tier option (G1 tier, Giran §1) — Vampa wildlife, not a quest KILL target |
+| `vampa_beast` | 100 | 50 / 5 / 5 | = PL | animal tier (G1, Giran §1) — Vampa wildlife (the great beast of the pits) |
+| `vampa_goliamite` | 100 | 50 / 5 / 5 | = PL | animal tier (G1, Giran §1) — the pit beasts (`VampaBeasts.class`); no Vampa creature rows exist |
 
 #### G19 — DBS-manga Moro arc (1)
 
-**Proposed handling (proposed, not in PL table):** `saga_morosoldier` → **needs owner value**
-(the Moro arc is outside every section of `power_levels.md`).
+**Decided handling (value below is *proposed, not in PL table*):** the Moro arc is outside
+every section of `power_levels.md`, so the nearest-canon-analog is by **role**: a
+rank-and-file alien soldier → **Frieza's soldiers (rank-and-file) 1,500 (§3)**.
+
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_morosoldier` | 1,500 | 750 / 75 / 75 | = PL | role anchor: rank-and-file alien soldier (display "Moro's Soldier") → Frieza's soldiers §3; tagged `entities_monster`, no quest KILL rows |
 
 #### G20 — Gomah's soldiers (2)
 
-**Proposed handling (proposed, not in PL table):** `saga_gomah_soldier_1`,
-`saga_gomah_soldier_2` → **needs owner value**; band between Panzy 2_500_000 (§10) and
-Gomah (base) 2_000_000_000 (§10).
+**Decided handling (values below are *proposed, not in PL table*):** the group's band
+**Panzy 2,500,000 (§10) … Gomah (base) 2,000,000,000 (§10)** → the artifact's midpoint
+convention gives **1,001,250,000** (both ids share it — the two soldiers are identical
+"Gomah Soldier" grunts, display-confirmed).
+
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_gomah_soldier_1` | 1,001,250,000 | 500,625,000 / 50,062,500 / 50,062,500 | = PL | G20 band midpoint (2.5M + 2B) / 2 — exact midpoint, all integers (divisible by 20) |
+| `saga_gomah_soldier_2` | 1,001,250,000 | 500,625,000 / 50,062,500 / 50,062,500 | = PL | identical soldier — same row |
 
 #### G21 — Resurrection F minor cast (3)
 
-**Proposed handling (proposed, not in PL table):** `saga_rof_shisami`, `saga_rof_sorbet`,
-`saga_rof_tagoma` → **needs owner value**; anchors: Sorbet ≈ Frieza's soldiers 1_500 (§3)
-(commander tier, but he is barely a fighter), Shisami/Tagoma have no plausible row
-(Tagoma is story-strong — owner value required).
+**Decided handling (values below are *proposed, not in PL table*):** the group's anchors —
+Sorbet at the rank-and-file commander tier, and the two named elites on the Ginyu-Force ladder
+(the only tabulated "strong soldier" rows), since RoF itself has no section.
+
+| id | decided PL | health / melee / ki | BP check | reasoning |
+|---|---|---|---|---|
+| `saga_rof_sorbet` | 1,500 | 750 / 75 / 75 | = PL | the group's anchor: ≈ Frieza's soldiers 1,500 §3 (commander tier of the rank-and-file; "barely a fighter") |
+| `saga_rof_shisami` | 40,000 | 20,000 / 2,000 / 2,000 | = PL | named elite with no plausible row → the Ginyu-Force ladder's entry rung **Recoome 40,000 (§3)** (subordinate elite) |
+| `saga_rof_tagoma` | 120,000 | 60,000 / 6,000 / 6,000 | = PL | "story-strong" per the group → the ladder's top **Captain Ginyu 120,000 (§3)**: the only tabulated strong-soldier anchor (Frieza's current right-hand) |
 
 ---
 
@@ -856,37 +996,52 @@ these 16 rows are the only nature-mob values that need changing today.
 
 | id | old health/melee/ki | new health/melee/ki | basis |
 |---|---|---|---|
-| `dragonminez:bandit` | 75 / 10 / 0 | **unchanged pending owner** (proposal 10 / 1 / 1) | G3 proposal (Yamcha teen 20, §1) — *proposed, not in PL table* |
-| `dragonminez:saga_ogre_blue` | 200 / 20 / 0 | **unchanged pending owner** | G9 — needs owner value |
-| `dragonminez:saga_ogre_red` | 200 / 20 / 0 | **unchanged pending owner** | G9 — needs owner value |
-| `dragonminez:dino1` | 100 / 8 / 0 | proposal 50 / 5 / 5 | G1 animal tier (Giran 100, §1) — *proposed* |
-| `dragonminez:dino2` | 150 / 12 / 0 | proposal 50 / 5 / 5 | G1 — *proposed* |
-| `dragonminez:dino3` | 75 / 10 / 0 | proposal 50 / 5 / 5 | G1 — *proposed* |
-| `dragonminez:dinokid` | 30 / 4 / 0 | proposal 50 / 5 / 5 (or half: 25 / 2 / 2) | G1 — *proposed* |
-| `dragonminez:sabertooth` | 30 / 5 / 0 | proposal 50 / 5 / 5 | G1 — *proposed* |
-| `dragonminez:giant_fish` | 80 / 8 / 0 | proposal 50 / 5 / 5 | G1 — *proposed* |
+| `dragonminez:bandit` | 75 / 10 / 0 | **decided 10 / 1 / 1** | G3 **ruled PL 20** (Yamcha teen 20, §1) — *proposed, not in PL table* |
+| `dragonminez:saga_ogre_blue` | 200 / 20 / 0 | **decided 150 / 15 / 15** | G9 decided PL 300 = config-implied BP (200 + 5·20 + 5·0) — *proposed, not in PL table* (no canon number exists) |
+| `dragonminez:saga_ogre_red` | 200 / 20 / 0 | **decided 150 / 15 / 15** | G9 decided PL 300 — *proposed, not in PL table* |
+| `dragonminez:dino1` | 100 / 8 / 0 | **decided 50 / 5 / 5** | G1 animal tier (Giran 100, §1) — *proposed, not in PL table* |
+| `dragonminez:dino2` | 150 / 12 / 0 | **decided 50 / 5 / 5** | G1 — *proposed, not in PL table* |
+| `dragonminez:dino3` | 75 / 10 / 0 | **decided 50 / 5 / 5** | G1 — *proposed, not in PL table* |
+| `dragonminez:dinokid` | 30 / 4 / 0 | **decided 25 / 3 / 3** | G1 half tier (PL 50, owner spec) — *proposed, not in PL table* (2.5 → 3, half-up) |
+| `dragonminez:sabertooth` | 30 / 5 / 0 | **decided 50 / 5 / 5** | G1 — *proposed, not in PL table* |
+| `dragonminez:giant_fish` | 80 / 8 / 0 | **decided 50 / 5 / 5** | G1 — *proposed, not in PL table* |
 | `dragonminez:giant_turtle` | 40 / 0 / 0 | **unchanged (excluded)** | §2.4 Uncertain — lean non-combat |
-| `dragonminez:red_ribbon_soldier` | 40 / 5 / 0 | proposal 40 / 4 / 4 | G2 tier (Android 8 80, §1) — *proposed* |
-| `dragonminez:robot1` | 120 / 15 / 0 | proposal 40 / 4 / 4 | G2 — *proposed* (current 120 HP implies BP ≈195 vs. tier 80) |
-| `dragonminez:robot2` | 120 / 15 / 0 | proposal 40 / 4 / 4 | G2 — *proposed* |
-| `dragonminez:robot3` | 120 / 15 / 0 | proposal 40 / 4 / 4 | G2 — *proposed* |
-| `dragonminez:mini_buu` | 60 / 8 / 6 | **unchanged pending owner** | G3 — needs owner value |
+| `dragonminez:red_ribbon_soldier` | 40 / 5 / 0 | **decided 40 / 4 / 4** | G2 tier (Android 8 80, §1) — *proposed, not in PL table* |
+| `dragonminez:robot1` | 120 / 15 / 0 | **decided 40 / 4 / 4** | G2 — *proposed, not in PL table* (current 120 HP implies BP ≈195 vs. tier 80) |
+| `dragonminez:robot2` | 120 / 15 / 0 | **decided 40 / 4 / 4** | G2 — *proposed, not in PL table* |
+| `dragonminez:robot3` | 120 / 15 / 0 | **decided 40 / 4 / 4** | G2 — *proposed, not in PL table* |
+| `dragonminez:mini_buu` | 60 / 8 / 6 | **decided 65 / 7 / 7** | G3 decided PL 130 = config-implied BP (60 + 5·8 + 5·6) — *proposed, not in PL table* (Fat-Buu 16B rejected: it is a common Sacred-Kai biome spawn) |
 | `dragonminez:mini_janemba_stampede` | 20 / 2 / 0 | **unchanged (excluded)** | §2.4 Uncertain — lean stamp/summon |
 
 Note on the two ogres: the digest's claim that `entities.json` holds "16 nature-mob entries"
-holds, but only 11 of the 16 are nature mobs; the other 5 are ogres, `mini_buu`, the
-stampede and the turtle (the four non-derived rows above).
+holds, but only 11 of the 16 are nature mobs; the other 5 are the two ogres, `mini_buu`, the
+stampede and the turtle. After the finalize pass only **two** rows above stay non-derived
+(the stampede and the turtle — both excluded by §2.4); the ogres and `mini_buu` now carry
+decided PLs (300 / 130, config-implied battle power), so every layer-2 row is either derived
+or explicitly excluded.
 
 ### 5.2 Layer 3 — quest KILL objectives
 
 **Rewrite rule (fixed values, W2 scaling out of scope):** *every* quest KILL objective's
 `hp` / `melee` / `ki` is replaced by the **derived fixed triple of the target id's row**
 (§3 table above), i.e. `0.5·PL / 0.05·PL / 0.05·PL`, rounded as in §1 — regardless of which
-saga the quest sits in. Quest rows whose target has no row (§4) are **left untouched** (or
-dropped to the registry default) pending owner sign-off on the proposals. Rows with empty
-hp/melee/ki (e.g. `dmzsparking/sidequests/combat/bandits_in_the_hills.json`,
+saga the quest sits in. Quest rows whose target has no §3 row are **left untouched** (or
+dropped to the registry default): §4 now carries decided values for every one of those ids
+(all *proposed, not in PL table*), but wiring §4 triples into layer 3 is deferred to the
+landing pass (W1 is values-only — whether §4 targets get rewritten too is a landing-plan
+call). Rows with empty hp/melee/ki (e.g.
+`dmzsparking/sidequests/combat/bandits_in_the_hills.json`,
 `sidequests/combat/yamcha_desert_bandit.json`) already fall through to layer 1 and stay
 untouched.
+
+**Layer-3 observation (rank oddity, note only):** in today's shipped quest rows Haze
+Shenron's KILL HP (1_571_000, `saga_gt/32`) *exceeds* the base HP of Rage / Oceanus /
+Naturon / Nuova (839k–975k) even though Haze (Two-Star) is canonically the weakest shadow
+dragon. The rewrite replaces both sides with derived triples (Haze 10M / Rage 2.5M /
+Naturon 3.5M / Oceanus 30B / Nuova 30B), which fixes the Oceanus/Nuova inversion but still
+reads Haze above Rage and Naturon — that comes straight from §8's own mixed sourcing (PPL
+gives Haze 20M while Rage is 5M and Naturon 7M; Confidence #10), so it is a PL-table issue,
+not a mapping one. Recorded here per the owner's layer-3 note request; no value changes.
 
 Ten old→new examples spanning classic → Tournament of Power (old values from
 `inv\world_kills.csv` / `inv\sparking_quests_kills.csv`):
@@ -939,15 +1094,16 @@ Apotheosis rarity modifiers apply on top. New triple = derived health/melee/ki.
 | `saga_superbuu` | 253,750 / 10,650 / 9,690 | 30,000,000,000 / 3,000,000,000 / 3,000,000,000 | 60B (§5) |
 | `saga_superbuu_gohan` | 306,250 / 12,900 / 11,730 | 75,000,000,000 / 7,500,000,000 / 7,500,000,000 | 150B (§5) |
 | `saga_kidbuu` | 385,000 / 16,200 / 14,620 | 25,000,000,000 / 2,500,000,000 / 2,500,000,000 | 50B (§5) |
-| `saga_broly_lssj` | 647,500 / 27,300 / 24,650 | **700,000,000 / 70,000,000 / 70,000,000** | 1.4B (§7, official V-Jump — **Confidence #5**) |
+| `saga_broly_lssj` | 647,500 / 27,300 / 24,650 | **2,500,000,000 / 250,000,000 / 250,000,000** | 5,000,000,000 (§7 **Movie 10** — owner-ruled layer-4 choice; old 647,500 kept as the "old" column) |
 | `saga_super_janemba` | 612,500 / 25,800 / 23,460 | 37,500,000,000 / 3,750,000,000 / 3,750,000,000 | 75B (§7) |
 
-**Boss-order consequence to review:** with Confidence #5 taken at face value,
-`saga_broly_lssj` (Movie 8, official 1.4B) ends up with **less** health than the Cell and
-Buu bosses (1.75B → 25B) — i.e. the Broly boss barely moves (647,500 → 700,000) while every
-other boss jumps 10³–10⁸×. That is what the approved mapping + the approved table produce
-together; if the owner wants Movie-10 LSSJ (5B) instead, the fix is one row choice, not a
-formula change.
+**Boss-order note (updated by the owner's W1 ruling 3):** the layer-4 Broly boss is **not**
+the Movie-8 official row — it is Movie-10 LSSJ **PL 5,000,000,000 → health 2,500,000,000**,
+which lands the boss between Perfect Cell (1.75B) and Buu-tier bosses, exactly where §7's
+Movie-10 row puts it, and clears the Confidence #5 inversion *for layer 4*. The shared entity
+rows `saga_broly_ssj`/`saga_broly_lssj` in §3 stay Movie 8 (875M / 1.4B) — only the boss
+config takes the Movie-10 value, and Movie-10 quests (`saga_movies/30`, `32`) override
+explicitly at layer 3 (§3.7 notes). Nothing about the mapping or Confidence #5 changed.
 
 ### 5.4 Layer 1 — registry defaults (code)
 
@@ -976,7 +1132,13 @@ proposed here (W1 is values-only; the registry is code and stays untouched).
      `world_kills.csv` targets `dmzsparking:saga_u2_rozie`, which does **not** exist in
      `w1_entity_ids.txt` (the list has `saga_u2_roasie`), and quest rows also carry pseudo
      targets (`#dragonminez:saibamen`, `#dragonminez:red_ribbon_robots`,
-     `#dragonminez:frieza_soldiers`).
+     `#dragonminez:frieza_soldiers`). **Resolved (W1 ruling 4):** `saga_u2_rozie` is a
+     quest-side typo of `saga_u2_roasie` — sidequest "Ribbons and Light" carries it at world
+     file line 26 (`sidequests\combat\dmzsparking_top_ribbons_and_light.json`) *and* in the
+     Sparking jar copy (`dmzsparking/sidequests/combat/top_ribbons_and_light.json`), while
+     only `roasie` exists in the registry, lang (`entity.dmzsparking.saga_u2_roasie` =
+     "Roasie") and geo. **W1's quest-correction pass fixes the id to `saga_u2_roasie`**;
+     `saga_u2_roasie` itself gets its normal G15 band decision (42,000, §4 G15).
 - **Ask for sign-off:** owner to attach the registry dump (or the harvest command) so the
   35-id delta can be closed exactly; nothing in this artifact depends on the number — all
   618 lines are classified above regardless.
@@ -1015,11 +1177,14 @@ below PL 40 — it is 0.03% and shows up honestly in the BP column instead of be
 **Example 4 — `saga_broly_lssj` (official row that conflicts with the ladder).**
 PL 1,400,000,000 — **Broly (Movie 8, Legendary Super Saiyan), §7, official** (V-Jump 2004).
 health = 700,000,000; melee = ki = 70,000,000. BP = 700M + 350M + 350M = **1.4B = PL ✓**.
-*Why it's right (and why it's flagged):* the number is official and the mapping is exact,
-but Confidence #5 says this value cannot be reconciled with community Cell/Buu scaling — so
-in layer 4 the Broly boss (700M hp) ends up *weaker* than the Perfect Cell boss (1.75B) and
-the Kid Buu boss (25B). The artifact reports that faithfully rather than silently swapping
-in Movie 10's 5B (which §7 tabulates for a *different* movie and a *different* quest reuse).
+*Why it's right (and how the layer-4 conflict was resolved):* the number is official and the
+mapping is exact, but Confidence #5 says this value cannot be reconciled with community
+Cell/Buu scaling. The artifact keeps the **shared entity row at Movie 8** (875M / 1.4B — the
+canon row, reused by Movie-10 quests that override at layer 3), and per the owner's W1
+ruling 3 the **layer-4 `apothicdmz` boss takes Movie-10 LSSJ PL 5,000,000,000 → health
+2,500,000,000** (§5.3) — one row choice, not a formula change, and it puts the boss between
+Perfect Cell (1.75B) and the Buu bosses. The restricted state is decided separately:
+`saga_broly_ssj_restricted` = 1_750 (§4 G11).
 
 **Example 5 — `saga_gt_dragon5fp` (note-derived state value).**
 Identity first: `dmzsparking/saga_gt/21_rage_shenron_charged` targets
@@ -1032,40 +1197,76 @@ the identity is pinned by a quest file name in `inv\`, and the sibling rows agre
 
 ---
 
-## 7. Top issues for owner review (in priority order)
+## 7. Top issues for owner review (in priority order) — status after the W1 finalize pass
 
-1. **Ōzaru ×40 in the brief vs ×10 in the table.** The W1 brief lists the official
-   Ōzaru rule as ×40; `power_levels.md` §11 says **×10 (official, manga ch.233)** and the
-   table's own Great Ape rows (Goku 10→100, Vegeta 18k→180k, Gohan 981→9_810) confirm ×10.
-   I used the table (only permitted source). **No number in this artifact changes either
-   way** — no Ōzaru value was derived (all ape ids map to tabulated rows) — but the brief
-   should be corrected.
-2. **GT shadow-dragon identities (9 rows).** The `*_xing_long` ids' Chinese star suffixes
-   do **not** match GT star canon (e.g. `liang` = 二星 would be Oceanus, but the id set has
-   no 三星/Rage id and duplicates `saga_eis_shenron`). I mapped them by **quest-sequence
-   parity** with dmzsparking's English-named quests (`saga_gt/32–36` ↔ `19_haze, 20_rage,
-   22_oceanus, 24_naturon, 27_nuova`) plus the alternate-form structure (exactly the four
-   dragons with forms have `_transformed` ids). Affects: `saga_liang_xing_long`,
-   `saga_wu_xing_long(_transformed)`, `saga_liu_xing_long(_transformed)`,
-   `saga_qi_xing_long(_transformed)`, `saga_neo_shenron(_transformed)`.
-3. **Movie 8 vs Movie 10 Broly reuse (4 rows) + the Confidence #5 boss inversion.**
-   `saga_broly_ssj` / `saga_broly_lssj` are used by *both* Movie-8 and Movie-10 quests; I
-   mapped the family to Movie 8 (quest 23/25 evidence, and base→SSJ stays ×50). Quests
-   30/32 should therefore override with §7's Movie-10 values (3.125B / 5B), and
-   `saga_broly_ssj_restricted` has no number at all (§4 G11). The layer-4 consequence is in
-   §5.3.
-4. **182 of 507 combat ids (36%) have no PL row.** They are grouped G1–G21 in §4 with
-   per-group proposals; the ones that *block layer 2* are just 6 (`bandit`, `dino1-3`,
-   `dinokid`, `sabertooth`, `giant_fish`, `red_ribbon_soldier`, `robot1-3` — 10 config
-   entries), because `entities.json` is the only layer they appear in. The rest can ship as
-   "unchanged pending owner".
-5. **Inventory reconciliation + identity stragglers.** (a) 618 vs 583 cannot be closed
-   without the registry dump (§5.4) — and `dmzsparking:saga_u2_rozie` (quest-only id) shows
-   the two inventories already disagree; (b) identity calls that need one-line confirmations:
-   `saga_majunia` = Ma Junior?, `saga_goku_daima*` = mini or adult forms? (Missing #4),
-   `saga_super_goku` = base?, `saga_vegeta_mid_ssg2` = Grade 2 or SSJ2?, `bio_cell_jr` =
-   Cell Jr.?; (c) base-form gaps (`gohan_end_base`, `gohan_mid_base`, `vegeta_mid_base`)
-   need owner values — I deliberately did not divide SSJ rows down.
+1. **Ōzaru ×40 in the brief vs ×10 in the table — doc-side RESOLVED; the brief itself still
+   needs a one-line correction (external, owner action).** `power_levels.md` §11 says
+   **×10 (official, manga ch.233)** and the table's own Great Ape rows (Goku 10→100, Vegeta
+   18k→180k, Gohan 981→9_810) confirm ×10; the artifact used the table (only permitted
+   source). **No number in this artifact changes either way** — every ape id maps to a
+   tabulated row, and the one new ape value (`saga_saiyan_oozaru` 12_000, §4 G6) uses the
+   table's own ×10 rule. Nothing in this document depends on the brief's ×40.
+2. **GT shadow-dragon identities (9 rows) — RESOLVED: identity confirmed.** The
+   quest-sequence-parity hypothesis is **CONFIRMED** by three independent sources: DMZ quest
+   titles 32–39 ("The Two-Star Dragon" … "Omega Shenron"), Sparking quest parity
+   (`19_haze_shenron` … `31`) and the Kanzenshuu star chart — all eight match canon exactly,
+   no contradictions (`liang` = Haze/Two-Star, `wu` = Rage/Five-Star, `liu` =
+   Oceanus/Six-Star, `qi` = Naturon/Seven-Star, `neo` = Nuova/Four-Star — display "Neo" is a
+   mangling, `eis` = Eis/Three-Star, `syn` = Syn/One-Star, `omega` = Omega). Values unchanged;
+   "identity confirmed" notes added in §3.8; the two absorbed-state questions are resolved by
+   quest-title parity (`25_naturon_the_devourer` = Pan-absorbed 70T,
+   `26_naturon_laid_bare` = 35B; the dragonminez-side single `qi_xing_long_transformed` takes
+   the devourer state).
+3. **Movie 8 vs Movie 10 Broly reuse (4 rows) + the Confidence #5 boss inversion — RESOLVED
+   by owner ruling 3.** The shared entity rows stay Movie 8 (875M / 1.4B, §3.7), Movie-10
+   quests (`saga_movies/30`, `32`) override explicitly at layer 3, the layer-4 `apothicdmz`
+   boss takes Movie-10 LSSJ **PL 5,000,000,000 → health 2,500,000,000** (§5.3; the old
+   647,500 stays in the old column), and `saga_broly_ssj_restricted` is decided **1_750**
+   (§4 G11). Confidence #5 itself (the table's official 1.4B) is unchanged and stays flagged
+   in `power_levels.md`, where it belongs.
+4. **182 of 507 combat ids (36%) have no PL row — RESOLVED: every id in §4 G1–G21 now has a
+   decided value or a decided exclude** (owner ruling 1 granted best-effort for all groups).
+   The 10 layer-2-blocking `entities.json` entries all carry decided triples (§5.1), so
+   nothing blocks layer 2; 31 ids are decided **exclude** as quest actors (G8's 23
+   civilians, G4's two innocents, G9's pets/Zenos/Zuno/guards) and keep their quest-set
+   values; the other 151 carry decided PLs. The §3/§4 coverage split is unchanged (no id
+   moved sections) — every decided value stays labeled *proposed, not in PL table* pending
+   sign-off of this pass.
+5. **Inventory reconciliation + identity stragglers.**
+   (a) **STILL OPEN (owner action) — the only genuinely open item in this document:** 618 vs
+       583 cannot be closed without the registry dump (§5.4). The `saga_u2_rozie` drift that
+       illustrated the disagreement is resolved: the quest-correction pass fixes the typo to
+       `saga_u2_roasie` (§5.4), which takes its normal G15 band value.
+   (b) **RESOLVED — identity calls:** `saga_majunia` / `saga_majunia_giant` /
+       `saga_cl_giant_piccolo` = Ma Junior (Piccolo Jr., 23rd Budokai), **ruled PL 322**;
+       `saga_goku_daima*` / `saga_vegeta_daima*` = **adult** forms (scene aliases
+       `goku_dm_big`/`vegeta_dm_big`) → GT-continuity values, Missing #4 (§3.10);
+       `saga_super_goku` = base 70M with `_farmer`/`_sab`/`_whis` inheriting; 
+       `saga_vegeta_mid_ssg2` = SSJ Grade 2 → 1.2B; `bio_cell_jr` = Cell Jr. → 2.5B.
+   (c) **RESOLVED — base-form gaps, owner-ruled:** `gohan_end_base` 80M (Cell-era base
+       carried into the Buu era), `gohan_mid_base` 80M, `vegeta_mid_base` 16M (§4 G12).
+   (d) **RESOLVED — remaining form/identity calls settled in this pass:** `saga_super_gohan`
+       = base (sibling `_ssj`/`_beast`/`_top` ids) → 80M; `saga_super_piccolo_giant` =
+       Orange Piccolo (display) → 12.05e24; the Gogeta base/Blue pairs on §11's
+       Gogeta = Vegito rule (§4 G16); era confirmations for `gohan_end` (Buu),
+       `gohan_mid` and `vegeta_mid` (Cell) added to the §3 rows (tournament configs + tags +
+       displays).
+   (e) **STILL OPEN (owner classification) — unchanged by this pass:** the 8 Uncertain-bucket
+       ids in §2.4 (`cc_namekian`, `giant_turtle`, `mini_janemba_stampede`, `fighter`,
+       `companion`, `seal_keeper`, `school_figure`, `ship_guest`) await owner
+       reclassification; none of them receives derived stats either way.
+6. **Found & fixed during re-verification — seven §3 rows carried digit-count errors vs
+   `power_levels.md`** (the only permitted source): `saga_super_vados` (1.54e18 →
+   1.54e19), `saga_mv_broly_lssj` + `saga_super_broly_lssj` (1.12e28 → 1.12e25 = the
+   "11.2 septillion" the row's own note claims), `saga_mv_cell_max` + `saga_super_cell_max`
+   (1.2e28 → 1.2e25), `saga_super_gohan_beast` (2.1528e28 → 2.1528e25) and
+   `saga_super_piccolo_orange` (1.205e27 → 1.205e25 = the 12.05e24 its own note claims).
+   Each row's health/melee/ki had been computed consistently from the *wrong* PL; all seven
+   are corrected in place with the correction marked in the row note, and §4 G16's
+   `saga_super_piccolo_giant` follows the corrected Orange row. Every other §3 row was
+   re-checked against `power_levels.md` title-for-title: 272 rows now match exactly, and the
+   remaining 52 are note-derived / split-multi-value / derived rows whose offsets are all
+   documented in their own notes (midpoints, row-note states, ×50/×100 derivations).
 
 *Method, counts and every number above are reproducible from `power_levels.md` + the
 `inv\` CSVs; proposals are labeled where they appear.*
