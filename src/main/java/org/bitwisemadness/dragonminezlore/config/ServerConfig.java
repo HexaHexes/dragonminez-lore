@@ -7,9 +7,9 @@ import net.minecraftforge.common.ForgeConfigSpec;
  * The mod's SERVER configuration - {@code dragonminez_lore-server.toml},
  * one file (issue #3: never fork a second). Every lore correction this
  * mod applies to DragonMine Z's and DMZ Sparking's configs is a knob
- * here: a master switch, one switch per correction category, and the
- * values each category applies. Values are read live at server start,
- * where the patcher runs.
+ * here: the run mode (always/once/off), one switch per correction
+ * category, and the values each category applies. Values are read live
+ * at server start, where the patcher runs.
  *
  * <p>Override knobs use -1 as "do not correct" so an unset value leaves
  * the source mod's own numbers untouched - the harvested values from the
@@ -18,11 +18,17 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public final class ServerConfig {
 
-    /** Server key: the master switch on all config patching (default on). */
-    public static final String PATCH_CONFIGS_KEY = "patchConfigs";
+    /** Server key: the patcher's run mode (default always). */
+    public static final String PATCH_MODE_KEY = "patchMode";
 
     /** Server key: whether tournament fighter stats are corrected (default on). */
     public static final String PATCH_TOURNAMENTS_KEY = "patchTournaments";
+
+    /** Server key: whether the hits-to-kill calibration is corrected (default on). */
+    public static final String PATCH_HITS_TO_KILL_KEY = "patchHitsToKill";
+
+    /** Server key: the target average hits to kill at stat parity (default 8). */
+    public static final String TARGET_HITS_TO_KILL_KEY = "targetHitsToKill";
 
     /** Server key: whether the embedded lore datapack is extracted (default on). */
     public static final String EXTRACT_LORE_DATAPACK_KEY = "extractLoreDatapack";
@@ -65,13 +71,21 @@ public final class ServerConfig {
 
     private static final ForgeConfigSpec.Builder SERVER = new ForgeConfigSpec.Builder();
 
-    /** The master switch on every config patch (default on). */
-    public static final ForgeConfigSpec.BooleanValue PATCH_CONFIGS =
-            SERVER.comment("Re-apply this mod's lore corrections to DragonMine Z and "
-                            + "DMZ Sparking's config files on every server start "
-                            + "(idempotent, backed up before the first change). Off = "
-                            + "the source mods' configs are never touched.")
-                    .define(PATCH_CONFIGS_KEY, true);
+    /** How the patcher runs: always / once / off (default always). */
+    public static final ForgeConfigSpec.ConfigValue<String> PATCH_MODE =
+            SERVER.comment("How this mod's lore corrections run: ALWAYS "
+                            + "re-applies them to DragonMine Z and DMZ Sparking's "
+                            + "config files on every server start (idempotent, "
+                            + "backed up before the first change) so a source-mod "
+                            + "update that regenerates its configs gets corrected "
+                            + "again; ONCE runs one pass at the next server start "
+                            + "and then sets this key to OFF (re-set it to ONCE "
+                            + "to run again - an apply-now button); OFF = the "
+                            + "source mods' configs are never touched. Supersedes "
+                            + "the patchConfigs boolean (patchConfigs=false -> "
+                            + "off).")
+                    .define(PATCH_MODE_KEY, PatchMode.ALWAYS,
+                            PatchMode::isValidValue);
 
     /** Whether tournament fighter stats are corrected (default on). */
     public static final ForgeConfigSpec.BooleanValue PATCH_TOURNAMENTS =
@@ -79,6 +93,26 @@ public final class ServerConfig {
                             + "damage on champions, semifinalists, finalists and "
                             + "contenders) in config/dragonminez/tournaments/*.json.")
                     .define(PATCH_TOURNAMENTS_KEY, true);
+
+    /** Whether the hits-to-kill calibration is corrected (default on). */
+    public static final ForgeConfigSpec.BooleanValue PATCH_HITS_TO_KILL =
+            SERVER.comment("Correct DragonMine Z's adaptive mitigation in "
+                            + "config/dragonminez/combat.json so an attack "
+                            + "whose damage equals the player's stats kills in "
+                            + "about targetHitsToKill hits on average. Off = "
+                            + "the combat file keeps DMZ's stock values.")
+                    .define(PATCH_HITS_TO_KILL_KEY, true);
+
+    /** The target average hits to kill at stat parity (default 8). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> TARGET_HITS_TO_KILL =
+            SERVER.comment("The average hits it takes to die at stat parity "
+                            + "(DEF/VIT/STR equal to the incoming damage). The "
+                            + "four adaptive-mitigation keys in combat.json are "
+                            + "derived from it - changing it re-calibrates on "
+                            + "the next boot under patchMode = always. Values "
+                            + "below about 3 are unreachable with mitigation "
+                            + "alone and clamp to the achievable floor.")
+                    .defineInRange(TARGET_HITS_TO_KILL_KEY, 8, 1, 100);
 
     /** Whether the embedded lore datapack is extracted (default on). */
     public static final ForgeConfigSpec.BooleanValue EXTRACT_LORE_DATAPACK =
@@ -194,14 +228,29 @@ public final class ServerConfig {
     private ServerConfig() {
     }
 
-    /** Whether config patching runs right now (live read, default on). */
-    public static boolean patchConfigs() {
-        return PATCH_CONFIGS.get();
+    /** The patcher's run mode right now (live read, default always). */
+    public static String patchMode() {
+        return PATCH_MODE.get();
+    }
+
+    /** The once-flip: rewrites the run mode to off (autosaved to disk). */
+    public static void setPatchModeOff() {
+        PATCH_MODE.set(PatchMode.OFF);
     }
 
     /** Whether tournament stats are corrected right now (live read, default on). */
     public static boolean patchTournaments() {
         return PATCH_TOURNAMENTS.get();
+    }
+
+    /** Whether the hits-to-kill calibration runs right now (live read, default on). */
+    public static boolean patchHitsToKill() {
+        return PATCH_HITS_TO_KILL.get();
+    }
+
+    /** The target average hits to kill at parity right now (live read, default 8). */
+    public static int targetHitsToKill() {
+        return TARGET_HITS_TO_KILL.get();
     }
 
     /** Whether the lore datapack is extracted right now (live read, default on). */

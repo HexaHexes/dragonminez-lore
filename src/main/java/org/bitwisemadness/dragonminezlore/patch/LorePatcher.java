@@ -6,21 +6,27 @@ import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.bitwisemadness.dragonminezlore.DragonMineZLore;
+import org.bitwisemadness.dragonminezlore.config.PatchMode;
 import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 
 /**
- * The patcher engine's hook and module registry (issue #3): one
- * {@code ServerStartedEvent} pass runs every correction category, each
- * behind its own config toggle, after both source mods have written
- * their configs for the boot. The master switch gates everything; a
- * module that finds no files (fresh install, feature unused) is a
- * no-op - corrections only ever touch files the source mods already
- * created, so materialising defaults is a per-category decision, not the
- * engine's.
+ * The patcher engine's hook and module registry (issue #3) behind its
+ * run-mode gate (issue #26): one {@code ServerStartedEvent} pass runs
+ * every correction category, each behind its own config toggle, after
+ * both source mods have written their configs for the boot.
  *
- * <p>Running on every start is the point: an update or regeneration
- * re-creates the source values, and the next boot re-applies the lore
- * corrections on top (idempotently - see {@link JsonFilePatch}).</p>
+ * <p>The {@code patchMode} master picks the stance: {@code always} runs
+ * the pass every boot - an update or regeneration re-creates the source
+ * values, and the next boot re-applies the lore corrections on top
+ * (idempotently - see {@link JsonFilePatch}); {@code once} runs the
+ * pass a single time and then rewrites the config key to {@code off},
+ * so the config file itself is the state; {@code off} runs nothing and
+ * the source mods' configs stay stock. The flip happens only after the
+ * whole pass completed without throwing - a failing module leaves
+ * {@code once} in place to retry next boot. A module that finds no
+ * files (fresh install, feature unused) is a no-op - corrections only
+ * ever touch files the source mods already created, so materialising
+ * defaults is a per-category decision, not the engine's.</p>
  */
 @Mod.EventBusSubscriber(modid = DragonMineZLore.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -28,23 +34,44 @@ public final class LorePatcher {
 
     /** Every correction category, in application order. */
     private static final List<PatchModule> MODULES = List.of(
-            new TournamentStatsPatch());
+            new TournamentStatsPatch(), new HitsToKillPatch());
 
     private LorePatcher() {
     }
 
     /**
-     * Runs every enabled category once the server has started.
+     * Runs the enabled categories once the server has started, under
+     * the current run mode.
      *
      * @param event the server, fully started
      */
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
-        if (!ServerConfig.patchConfigs()) {
+        runPatchPass(MODULES);
+    }
+
+    /**
+     * The mode gate and the once-flip (issue #26): {@code off} returns
+     * before any module; otherwise every module runs in order, and
+     * {@code once} rewrites the mode to {@code off} only after the
+     * whole pass completed - a module that throws propagates and skips
+     * the flip, leaving {@code once} to retry next boot. Package-private
+     * so tests can drive the gate with stub modules.
+     *
+     * @param modules the correction categories to run, in order
+     */
+    static void runPatchPass(List<PatchModule> modules) {
+        String mode = ServerConfig.patchMode();
+        if (PatchMode.OFF.equals(mode)) {
             return;
         }
-        for (PatchModule module : MODULES) {
+        for (PatchModule module : modules) {
             module.apply();
+        }
+        if (PatchMode.ONCE.equals(mode)) {
+            ServerConfig.setPatchModeOff();
+            DragonMineZLore.LOGGER.info("patchMode: once pass complete - set "
+                    + "to off; re-set to 'once' to run again");
         }
     }
 }

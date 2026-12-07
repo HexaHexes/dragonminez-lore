@@ -57,14 +57,22 @@ TP-to-AP reward switch, and cross-race equivalent-form viability.
 
 Everything lives in one file, `config/dragonminez_lore-server.toml` (a
 SERVER config, so it travels with the world save). It opens with the
-master switch, `patchConfigs`, which turns all patching off at once -
-off means this mod never writes to another mod's configs, and the pack
-runs stock. Below it sit one switch per correction category and the
-value knobs that category applies; every knob starts at its shipped
-stance, and no lore value is applied without a setting behind it.
+master switch, `patchMode`, which selects how patching runs: `always`
+(the default) re-applies the lore corrections on every server start so
+a source-mod update that regenerates its configs gets corrected again;
+`once` runs a single pass at the next server start and then rewrites
+itself to `off` - the config file is the state, and re-setting it to
+`once` doubles as an "apply now" button; `off` means this mod never
+writes to another mod's configs, and the pack runs stock. (Older
+versions shipped a `patchConfigs` boolean - `false` maps to
+`patchMode = "off"`.) Below it sit one switch per correction category
+and the value knobs that category applies; every knob starts at its
+shipped stance, and no lore value is applied without a setting behind
+it.
 
-The patcher runs on every server start, after both source mods have
-written their configs for the boot. Before the first change to any
+Under `always` the patcher runs on every server start (under `once`,
+exactly once), after both source mods have written their configs for
+the boot. Before the first change to any
 file it copies the pristine bytes to a `.bak` beside it, and it never
 rewrites a file whose corrected values already stand - so a second
 boot is byte-stable, a later run never clobbers the original backup,
@@ -79,6 +87,14 @@ tournament fighter stats, is live:
 | `tournamentFighterHealth` | `-1` | Health for every fighter (champion, semifinalists, finalists, contenders); `-1` keeps each file's own value. |
 | `tournamentFighterMelee` | `-1` | Melee damage for every fighter; `-1` keeps each file's own value. |
 | `tournamentFighterKi` | `-1` | Ki damage for every fighter; `-1` keeps each file's own value. |
+| `patchHitsToKill` | `true` | Correct DragonMine Z's adaptive mitigation in `config/dragonminez/combat.json` so parity fights average `targetHitsToKill` hits. |
+| `targetHitsToKill` | `8` | The target average hits-to-kill at stat parity (DEF/VIT/STR equal to the incoming damage); the four adaptive-mitigation keys are derived from it and re-asserted under `patchMode = always`. |
+
+The hits-to-kill calibration reads its anchor from DMZ's own files (the
+warrior stat scalings, the curve knees, the DR parameters) and writes
+only the four derived keys - DMZ's `enableAdaptativeDefenseMitigation`
+switch and every other key stay untouched, and with the toggle off the
+combat file keeps DMZ's stock values.
 
 The datapack ships behind its own switch, separate from the patcher:
 
