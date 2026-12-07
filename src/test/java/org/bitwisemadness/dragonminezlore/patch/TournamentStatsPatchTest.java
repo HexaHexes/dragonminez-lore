@@ -11,6 +11,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import java.util.ArrayList;
 import java.util.List;
+import org.bitwisemadness.dragonminezlore.config.PatchMode;
 import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 import org.junit.jupiter.api.Test;
 
@@ -71,7 +72,7 @@ class TournamentStatsPatchTest {
     private static void loadConfig(boolean patchTournaments, double health,
             double melee, double ki) {
         CommentedConfig config = TomlFilePatch.newConfig();
-        config.set(ServerConfig.PATCH_CONFIGS_KEY, true);
+        config.set(ServerConfig.PATCH_MODE_KEY, PatchMode.ALWAYS);
         config.set(ServerConfig.PATCH_TOURNAMENTS_KEY, patchTournaments);
         config.set(ServerConfig.TOURNAMENT_FIGHTER_HEALTH_KEY, health);
         config.set(ServerConfig.TOURNAMENT_FIGHTER_MELEE_KEY, melee);

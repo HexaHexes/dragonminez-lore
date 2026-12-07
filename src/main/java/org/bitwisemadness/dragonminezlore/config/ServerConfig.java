@@ -7,9 +7,9 @@ import net.minecraftforge.common.ForgeConfigSpec;
  * The mod's SERVER configuration - {@code dragonminez_lore-server.toml},
  * one file (issue #3: never fork a second). Every lore correction this
  * mod applies to DragonMine Z's and DMZ Sparking's configs is a knob
- * here: a master switch, one switch per correction category, and the
- * values each category applies. Values are read live at server start,
- * where the patcher runs.
+ * here: the run mode (always/once/off), one switch per correction
+ * category, and the values each category applies. Values are read live
+ * at server start, where the patcher runs.
  *
  * <p>Override knobs use -1 as "do not correct" so an unset value leaves
  * the source mod's own numbers untouched - the harvested values from the
@@ -18,8 +18,8 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public final class ServerConfig {
 
-    /** Server key: the master switch on all config patching (default on). */
-    public static final String PATCH_CONFIGS_KEY = "patchConfigs";
+    /** Server key: the patcher's run mode (default always). */
+    public static final String PATCH_MODE_KEY = "patchMode";
 
     /** Server key: whether tournament fighter stats are corrected (default on). */
     public static final String PATCH_TOURNAMENTS_KEY = "patchTournaments";
@@ -65,13 +65,21 @@ public final class ServerConfig {
 
     private static final ForgeConfigSpec.Builder SERVER = new ForgeConfigSpec.Builder();
 
-    /** The master switch on every config patch (default on). */
-    public static final ForgeConfigSpec.BooleanValue PATCH_CONFIGS =
-            SERVER.comment("Re-apply this mod's lore corrections to DragonMine Z and "
-                            + "DMZ Sparking's config files on every server start "
-                            + "(idempotent, backed up before the first change). Off = "
-                            + "the source mods' configs are never touched.")
-                    .define(PATCH_CONFIGS_KEY, true);
+    /** How the patcher runs: always / once / off (default always). */
+    public static final ForgeConfigSpec.ConfigValue<String> PATCH_MODE =
+            SERVER.comment("How this mod's lore corrections run: ALWAYS "
+                            + "re-applies them to DragonMine Z and DMZ Sparking's "
+                            + "config files on every server start (idempotent, "
+                            + "backed up before the first change) so a source-mod "
+                            + "update that regenerates its configs gets corrected "
+                            + "again; ONCE runs one pass at the next server start "
+                            + "and then sets this key to OFF (re-set it to ONCE "
+                            + "to run again - an apply-now button); OFF = the "
+                            + "source mods' configs are never touched. Supersedes "
+                            + "the patchConfigs boolean (patchConfigs=false -> "
+                            + "off).")
+                    .define(PATCH_MODE_KEY, PatchMode.ALWAYS,
+                            PatchMode::isValidValue);
 
     /** Whether tournament fighter stats are corrected (default on). */
     public static final ForgeConfigSpec.BooleanValue PATCH_TOURNAMENTS =
@@ -194,9 +202,14 @@ public final class ServerConfig {
     private ServerConfig() {
     }
 
-    /** Whether config patching runs right now (live read, default on). */
-    public static boolean patchConfigs() {
-        return PATCH_CONFIGS.get();
+    /** The patcher's run mode right now (live read, default always). */
+    public static String patchMode() {
+        return PATCH_MODE.get();
+    }
+
+    /** The once-flip: rewrites the run mode to off (autosaved to disk). */
+    public static void setPatchModeOff() {
+        PATCH_MODE.set(PatchMode.OFF);
     }
 
     /** Whether tournament stats are corrected right now (live read, default on). */
