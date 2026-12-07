@@ -19,7 +19,13 @@ import java.nio.file.Path;
  * nightconfig (shipped with Forge), let the correction mutate the config
  * and report whether anything changed, back up once before the first
  * write. The round-trip is pinned by unit tests on synthetic documents;
- * the first real TOML target validates it against a shipped file.
+ * the first real TOML target validates it against a shipped file - and
+ * that validation (dmzsparking's training.toml, issue #34) found the
+ * limits: values, comments, indentation, blank lines and the line count
+ * survive the round-trip, but section order does not - nightconfig's map
+ * is not insertion-ordered, so a render rewrites the file with its
+ * sections scrambled. A target whose bytes must stay put splices the
+ * changed line instead of rendering - see {@link LimitBreakerDonorsPatch}.
  */
 public final class TomlFilePatch {
 

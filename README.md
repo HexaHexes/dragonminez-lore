@@ -89,12 +89,22 @@ tournament fighter stats, is live:
 | `tournamentFighterKi` | `-1` | Ki damage for every fighter; `-1` keeps each file's own value. |
 | `patchHitsToKill` | `true` | Correct DragonMine Z's adaptive mitigation in `config/dragonminez/combat.json` so parity fights average `targetHitsToKill` hits. |
 | `targetHitsToKill` | `8` | The target average hits-to-kill at stat parity (DEF/VIT/STR equal to the incoming damage); the four adaptive-mitigation keys are derived from it and re-asserted under `patchMode = always`. |
+| `limitBreakerDonors` | `5` | Donor count written into `config/dmzsparking/training.toml` (`[limitBreaker]`) for the Limit Breaker ritual; `0` or `-1` keeps dmzsparking's own count. |
 
 The hits-to-kill calibration reads its anchor from DMZ's own files (the
 warrior stat scalings, the curve knees, the DR parameters) and writes
 only the four derived keys - DMZ's `enableAdaptativeDefenseMitigation`
 switch and every other key stay untouched, and with the toggle off the
 combat file keeps DMZ's stock values.
+
+The Limit Breaker donor count carries the form's lore into the ritual
+that grants it: SSJ4 Limit Breaker is SSJ4 infused with the divine ki
+of five Super Saiyan Gods, so Goku's Trial needs five donors (DMZ's own
+Super Saiyan God ritual ships `requiredDonors: 5`). The patcher rewrites
+only that one line of dmzsparking's `training.toml` - a splice, not a
+re-render, so section order, comments, line endings and hand edits stay
+byte-for-byte intact - and with the knob at `0` or `-1` the file keeps
+dmzsparking's stock count.
 
 The datapack ships behind its own switch, separate from the patcher:
 
