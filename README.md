@@ -87,6 +87,14 @@ tournament fighter stats, is live:
 | `tournamentFighterHealth` | `-1` | Health for every fighter (champion, semifinalists, finalists, contenders); `-1` keeps each file's own value. |
 | `tournamentFighterMelee` | `-1` | Melee damage for every fighter; `-1` keeps each file's own value. |
 | `tournamentFighterKi` | `-1` | Ki damage for every fighter; `-1` keeps each file's own value. |
+| `patchHitsToKill` | `true` | Correct DragonMine Z's adaptive mitigation in `config/dragonminez/combat.json` so parity fights average `targetHitsToKill` hits. |
+| `targetHitsToKill` | `8` | The target average hits-to-kill at stat parity (DEF/VIT/STR equal to the incoming damage); the four adaptive-mitigation keys are derived from it and re-asserted under `patchMode = always`. |
+
+The hits-to-kill calibration reads its anchor from DMZ's own files (the
+warrior stat scalings, the curve knees, the DR parameters) and writes
+only the four derived keys - DMZ's `enableAdaptativeDefenseMitigation`
+switch and every other key stay untouched, and with the toggle off the
+combat file keeps DMZ's stock values.
 
 The datapack ships behind its own switch, separate from the patcher:
 
