@@ -34,7 +34,7 @@ public final class LorePatcher {
 
     /** Every correction category, in application order. */
     private static final List<PatchModule> MODULES = List.of(
-            new TournamentStatsPatch());
+            new TournamentStatsPatch(), new HitsToKillPatch());
 
     private LorePatcher() {
     }

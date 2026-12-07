@@ -24,6 +24,12 @@ public final class ServerConfig {
     /** Server key: whether tournament fighter stats are corrected (default on). */
     public static final String PATCH_TOURNAMENTS_KEY = "patchTournaments";
 
+    /** Server key: whether the hits-to-kill calibration is corrected (default on). */
+    public static final String PATCH_HITS_TO_KILL_KEY = "patchHitsToKill";
+
+    /** Server key: the target average hits to kill at stat parity (default 8). */
+    public static final String TARGET_HITS_TO_KILL_KEY = "targetHitsToKill";
+
     /** Server key: whether the embedded lore datapack is extracted (default on). */
     public static final String EXTRACT_LORE_DATAPACK_KEY = "extractLoreDatapack";
 
@@ -87,6 +93,26 @@ public final class ServerConfig {
                             + "damage on champions, semifinalists, finalists and "
                             + "contenders) in config/dragonminez/tournaments/*.json.")
                     .define(PATCH_TOURNAMENTS_KEY, true);
+
+    /** Whether the hits-to-kill calibration is corrected (default on). */
+    public static final ForgeConfigSpec.BooleanValue PATCH_HITS_TO_KILL =
+            SERVER.comment("Correct DragonMine Z's adaptive mitigation in "
+                            + "config/dragonminez/combat.json so an attack "
+                            + "whose damage equals the player's stats kills in "
+                            + "about targetHitsToKill hits on average. Off = "
+                            + "the combat file keeps DMZ's stock values.")
+                    .define(PATCH_HITS_TO_KILL_KEY, true);
+
+    /** The target average hits to kill at stat parity (default 8). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> TARGET_HITS_TO_KILL =
+            SERVER.comment("The average hits it takes to die at stat parity "
+                            + "(DEF/VIT/STR equal to the incoming damage). The "
+                            + "four adaptive-mitigation keys in combat.json are "
+                            + "derived from it - changing it re-calibrates on "
+                            + "the next boot under patchMode = always. Values "
+                            + "below about 3 are unreachable with mitigation "
+                            + "alone and clamp to the achievable floor.")
+                    .defineInRange(TARGET_HITS_TO_KILL_KEY, 8, 1, 100);
 
     /** Whether the embedded lore datapack is extracted (default on). */
     public static final ForgeConfigSpec.BooleanValue EXTRACT_LORE_DATAPACK =
@@ -215,6 +241,16 @@ public final class ServerConfig {
     /** Whether tournament stats are corrected right now (live read, default on). */
     public static boolean patchTournaments() {
         return PATCH_TOURNAMENTS.get();
+    }
+
+    /** Whether the hits-to-kill calibration runs right now (live read, default on). */
+    public static boolean patchHitsToKill() {
+        return PATCH_HITS_TO_KILL.get();
+    }
+
+    /** The target average hits to kill at parity right now (live read, default 8). */
+    public static int targetHitsToKill() {
+        return TARGET_HITS_TO_KILL.get();
     }
 
     /** Whether the lore datapack is extracted right now (live read, default on). */
