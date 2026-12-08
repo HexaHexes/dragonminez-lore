@@ -9,7 +9,7 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 //?}
 
@@ -43,30 +43,38 @@ public final class StatsDataDefenseMixin {
      * Removes the armor fold's contribution from the defense value used by
      * the mitigation calculation (issue #23).
      *
-     * @param defense the stored defense value (stat + fold, already scaled by
-     *                the DEF multiplier)
+     * <p>Redirects the single {@code getDefense()} call site in the target
+     * method - an instruction match, deliberately not a local-variable
+     * store: {@code @ModifyVariable} resolved in the dev run (local-variable
+     * table present) but failed in production where the implicit variable
+     * discriminator is ambiguous, crashing alpha.18 on boot. The handler is
+     * an instance method with the receiver as its first argument - the
+     * production errors prescribe exactly that combination (non-static to
+     * match the containing method, receiver parameter to match the call
+     * site).</p>
+     *
+     * @param self the StatsData the value was read from (call-site receiver)
      * @return the defense value without the fold's share
      */
-    @ModifyVariable(method = "calculatePostMitigationDamage", remap = false,
-            at = @At(value = "STORE", ordinal = 1))
-    private double lore$armorOutOfTheDefenseStat(double defense) {
+    @Redirect(method = "calculatePostMitigationDamage", remap = false,
+            at = @At(value = "INVOKE",
+                    target = "Lcom/dragonminez/common/stats/StatsData;getDefense()D"))
+    private double lore$armorOutOfTheDefenseStat(StatsData self) {
+        double defense = self.getDefense();
         if (!ServerConfig.scaleArmorMitigation()) {
             return defense;
         }
-        StatsData self = (StatsData) (Object) this;
         Player player = self.getPlayer();
         if (player == null) {
             return defense;
         }
-        // getDefense() = (stat + fold) x release x DEF-effect, and the stored
-        // value here is that result x max(1, DEF-multiplier) - subtract the
-        // fold's exact share in the same units.
+        // (stat + fold) x release x DEF-effect, minus the fold's share;
+        // the caller's max(1, DEF-multiplier) then applies as it always did.
         double fold = player.getArmorValue() * 0.5
                 + player.getAttributeValue(Attributes.ARMOR_TOUGHNESS) * 0.7;
         double release = self.getResources().getPowerRelease() / 100.0;
         double effect = self.getSecondaryStatEffects().getMultiplier("DEF");
-        double multiplier = Math.max(1.0, self.getTotalMultiplier("DEF"));
-        return defense - fold * release * effect * multiplier;
+        return defense - fold * release * effect;
     }
 
     /**
