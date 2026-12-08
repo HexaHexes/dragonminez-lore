@@ -152,6 +152,8 @@ The melee line and attack speed ride the same file (issues #23 and #20):
 | `attackSpeedBaseline` | `1000.0` | Battle power at which the speed curve sits at x1. |
 | `attackSpeedStep` | `0.5` | Speed growth per tenfold battle power (+50% at 10x the baseline). |
 | `attackSpeedCeiling` | `2.0` | Hard ceiling on the speed multiplier; 1.0 disables upward scaling. |
+| `scaleArmorMitigation` | `true` | Worn armor leaves the defense-stat fold (`armor x 0.5 + toughness x 0.7`) and applies as percent mitigation instead - gear armor counts exactly once (the #27 no-double-mitigation rule). Off = stock fold, no percent. |
+| `armorPercents` | see meaning | Armor pieces as `material:slot=percent` (`ArmorMaterial.getName():head/chest/legs/feet`, e.g. `netherite:chest=8.8`, `kikono:chest=12.0` - the approved ladder: full netherite ~20% composed, DMZ KIKONO sets ~27%). Composed across pieces as `1 - P(1 - p)`, then multiplied with DMZ's curve. |
 
 ## Credits
 

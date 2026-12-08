@@ -90,6 +90,12 @@ public final class ServerConfig {
     /** Server key: the attack-speed multiplier ceiling (issue #23). */
     public static final String ATTACK_SPEED_CEILING_KEY = "attackSpeedCeiling";
 
+    /** Server key: armor contributes as % mitigation, not defense-stat points (issue #23). */
+    public static final String SCALE_ARMOR_MITIGATION_KEY = "scaleArmorMitigation";
+
+    /** Server key: per-material per-slot armor share, percent points (issue #23). */
+    public static final String ARMOR_PERCENTS_KEY = "armorPercents";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -318,6 +324,30 @@ public final class ServerConfig {
                             + "(issue #23); 1.0 disables upward scaling.")
                     .defineInRange(ATTACK_SPEED_CEILING_KEY, 2.0D, 1.0D, 10.0D);
 
+    /** Whether armor contributes as % mitigation instead of defense points (default on, issue #23). */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> SCALE_ARMOR_MITIGATION =
+            SERVER.comment("Issue #23: worn armor leaves the defense-stat fold "
+                            + "(armor x 0.5 + toughness x 0.7) and instead applies "
+                            + "as percent mitigation composed with DMZ's damage "
+                            + "curve - gear armor counts exactly once. false = "
+                            + "stock fold plus no percent mitigation.")
+                    .define(SCALE_ARMOR_MITIGATION_KEY, true);
+
+    /** Per-material per-slot armor share, percent points (issue #23). */
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>>
+            ARMOR_PERCENTS =
+            SERVER.comment("Armor pieces as percent of incoming damage before "
+                            + "DMZ's curve (issue #23), entries 'material:slot="
+                            + "percent' where material is ArmorMaterial.getName "
+                            + "(netherite, kikono, ...) and slot is head/chest/"
+                            + "legs/feet. Composed across pieces as 1 - P(1 - p). "
+                            + "The approved ladder: full netherite ~20%, the DMZ "
+                            + "KIKONO sets ~27%.")
+                    .defineList(ARMOR_PERCENTS_KEY, armorPercentDefaults(),
+                            value -> value instanceof String
+                                    && ((String) value).matches(
+                                            "[^=]+:\\w+=\\d+(\\.\\d+)?"));
+
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
             SERVER.comment("Health for every tournament fighter; -1 keeps each file's "
@@ -480,6 +510,55 @@ public final class ServerConfig {
     /** The attack-speed multiplier ceiling (default 2.0, issue #23). */
     public static double attackSpeedCeiling() {
         return ATTACK_SPEED_CEILING.get();
+    }
+
+    /** Whether armor contributes as % mitigation instead of defense points (default on, issue #23). */
+    public static boolean scaleArmorMitigation() {
+        return SCALE_ARMOR_MITIGATION.get();
+    }
+
+    /** The armor share table right now (parsed from 'material:slot=percent', issue #23). */
+    public static java.util.Map<String, java.lang.Double> armorPercents() {
+        java.util.Map<String, java.lang.Double> table = new java.util.HashMap<>();
+        for (String entry : ARMOR_PERCENTS.get()) {
+            int split = entry.indexOf('=');
+            if (split > 0) {
+                try {
+                    table.put(entry.substring(0, split),
+                            Double.valueOf(entry.substring(split + 1)));
+                } catch (NumberFormatException ignored) {
+                    // The list validator keeps bad entries out; skip defensively.
+                }
+            }
+        }
+        return table;
+    }
+
+    /**
+     * The approved armor ladder (issue #23): per-piece percent points by
+     * {@code ArmorMaterial.getName():slot}, composed across pieces as
+     * {@code 1 - P(1 - p)} - full netherite ~20.3% composed, the DMZ KIKONO
+     * sets ~27.0%.
+     *
+     * @return the default 'material:slot=percent' entries
+     */
+    private static java.util.List<String> armorPercentDefaults() {
+        return java.util.List.of(
+                "leather:head=1.2", "leather:chest=3.2",
+                "leather:legs=2.4", "leather:feet=1.2",
+                "chainmail:head=1.8", "chainmail:chest=4.8",
+                "chainmail:legs=3.6", "chainmail:feet=1.8",
+                "iron:head=2.25", "iron:chest=6.0",
+                "iron:legs=4.5", "iron:feet=2.25",
+                "gold:head=1.5", "gold:chest=4.0",
+                "gold:legs=3.0", "gold:feet=1.5",
+                "turtle:head=3.0",
+                "diamond:head=3.0", "diamond:chest=8.0",
+                "diamond:legs=6.0", "diamond:feet=3.0",
+                "netherite:head=3.3", "netherite:chest=8.8",
+                "netherite:legs=6.6", "netherite:feet=3.3",
+                "kikono:head=4.5", "kikono:chest=12.0",
+                "kikono:legs=9.0", "kikono:feet=4.5");
     }
 
     /**
