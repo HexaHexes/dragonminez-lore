@@ -155,6 +155,14 @@ The melee line and attack speed ride the same file (issues #23 and #20):
 | `scaleArmorMitigation` | `true` | Worn armor leaves the defense-stat fold (`armor x 0.5 + toughness x 0.7`) and applies as percent mitigation instead - gear armor counts exactly once (the #27 no-double-mitigation rule). Off = stock fold, no percent. |
 | `armorPercents` | see meaning | Armor pieces as `material:slot=percent` (`ArmorMaterial.getName():head/chest/legs/feet`, e.g. `netherite:chest=8.8`, `kikono:chest=12.0` - the approved ladder: full netherite ~20% composed, DMZ KIKONO sets ~27%). Composed across pieces as `1 - P(1 - p)`, then multiplied with DMZ's curve. |
 
+The guard gate runs client-side, so its knobs live in the client file the pack ships with the mod (`dragonminez_lore-client.toml`, issue #24):
+
+| Knob | Default | Meaning |
+| --- | --- | --- |
+| `blockWithHeldItems` | `true` | Block with any tool/weapon that has no right-click function, not just empty hands (both hands must qualify; the axe yields to a targeted strippable block in reach). Off = stock empty-hand-only guard. |
+| `blockableItemIdRegex` | `[]` | Item-id patterns (regex find) forced eligible beyond the tool/weapon heuristics. |
+| `rightClickItemIdRegex` | see meaning | Item-id patterns whose right-click wins over the guard - the defaults cover DMZ's `use`/`useOn` items (radars, capsules, nimbus, vehicles, seeds, weights...) and the vanilla no-animation users (fishing rod, flint and steel, shears, spawn eggs, music discs...). |
+
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).

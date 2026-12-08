@@ -8,6 +8,7 @@ import net.neoforged.fml.common.Mod;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
+import org.bitwisemadness.dragonminezlore.config.ClientConfig;
 import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  //?} else {
 /*import net.fabricmc.api.ModInitializer;
@@ -48,6 +49,11 @@ public final class DragonMineZLore {
         LOGGER.info("DragonMine Z: Lore Accuracy Support initialized");
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER,
                 ServerConfig.SPEC, "dragonminez_lore-server.toml");
+        // Issue #24's guard gate runs client-side; a remote client never
+        // loads the server spec, so the eligibility knobs ship in the
+        // client file the pack distributes with the mod.
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
+                ClientConfig.SPEC, "dragonminez_lore-client.toml");
     }
      //?} else {
     /*@Override
