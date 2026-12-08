@@ -46,13 +46,19 @@ public final class PlayerAttackCooldownMixin {
     /**
      * Divides the combo interval by the attack-speed curve (issue #23).
      *
-     * @param original DMZ's stock interval in ticks
+     * <p>Handler signature is exactly the target's parameters plus the
+     * callback - {@code @Inject} handlers never take the return value as a
+     * leading parameter (the illegal {@code float} form passed compilation
+     * and the server boot - the class loads lazily - but failed the
+     * descriptor check the moment the client rendered an entity and the
+     * class loaded for the first time).</p>
+     *
      * @param player   the attacking player (stats anchor)
-     * @param callback injection callback carrying the return value
+     * @param callback injection callback; carries the stock return value
      */
     @Inject(method = "getAttackCooldownTicksCapped", at = @At("RETURN"),
             remap = false, cancellable = true)
-    private static void lore$scaleAttackSpeed(float original, Player player,
+    private static void lore$scaleAttackSpeed(Player player,
             CallbackInfoReturnable<Float> callback) {
         if (!ServerConfig.scaleAttackSpeed()) {
             return;
@@ -71,6 +77,7 @@ public final class PlayerAttackCooldownMixin {
         // original = max(2, clamp(max(ticks, cap), cap, 200)) - dividing by
         // the multiplier keeps every ceiling (result only shrinks) and the
         // configured cap plus 2-tick floor are re-applied below.
+        float original = callback.getReturnValue();
         float cap = ConfigManager.getCombatConfig().getAttackIntervalCap();
         float scaled = original / (float) multiplier;
         callback.setReturnValue(Math.max(Math.max(2.0F, cap),

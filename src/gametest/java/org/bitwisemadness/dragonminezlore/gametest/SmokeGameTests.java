@@ -35,14 +35,17 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import com.dragonminez.common.combat.logic.player.PlayerAttackHelper;
 import org.bitwisemadness.dragonminezlore.DragonMineZLore;
 
 /**
- * Smoke test (forge variant): proves the mod loads under forge 1.20.1 - the
- * loader the pack runs - and that this node's GameTest harness works. This
- * node's run is also what verifies the server mixins apply ({@code require:
- * 1} in the mixin config crashes the boot on a bad target, so a green run
- * here is the apply proof required by docs/mixin-rules.md).
+ * Smoke tests (forge variant): prove the mod loads, the GameTest harness
+ * runs, and - critically - that the classes our server mixins target are
+ * actually loaded under the harness. {@code PlayerAttackHelper} is loaded
+ * lazily in normal play (first combat / client render), which let an
+ * invalid {@code @Inject} descriptor pass every prior gate until a client
+ * connected; loading it here forces the mixin apply, and {@code require:
+ * 1} crashes this boot on a bad target.
  *
  * <p>Keep the {@code expectedTests} count in {@code build.forge.gradle} in
  * sync with the number of {@code @GameTest} methods here.</p>
@@ -57,6 +60,15 @@ public final class SmokeGameTests {
     /** The mod is loaded and the empty structure template resolves. */
     @GameTest(template = "empty")
     public static void mod_loads(GameTestHelper helper) {
+        helper.succeed();
+    }
+
+    /** Forces PlayerAttackHelper to load so its mixin applies (pure math call). */
+    @GameTest(template = "empty")
+    public static void mixin_targets_load(GameTestHelper helper) {
+        if (PlayerAttackHelper.getMeleeAnimationSpeed(1.0F) <= 0.0F) {
+            throw new IllegalStateException("unexpected animation speed");
+        }
         helper.succeed();
     }
 }
