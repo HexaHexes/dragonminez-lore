@@ -63,6 +63,12 @@ public final class ServerConfig {
     /** Server key: entity ids the scaling must never touch. */
     public static final String SCALE_BLACKLIST_KEY = "scaleBlacklist";
 
+    /** Server key: hard ceiling on scaled stats, as a multiple of the original (issue #36). */
+    public static final String SCALE_STAT_CAP_KEY = "scaleStatCap";
+
+    /** Server key: the Lv label on scaled enemies (issue #36). */
+    public static final String SCALE_MOB_LABEL_KEY = "scaleMobLabel";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -214,6 +220,25 @@ public final class ServerConfig {
                                     "minecraft:endermite"),
                             value -> value instanceof String);
 
+    /** The scaled-stat ceiling, as a multiple of the original (default 1000x, issue #36). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> SCALE_STAT_CAP =
+            SERVER.comment("Hard ceiling (issue #36): a scaled mob's stats never "
+                            + "exceed this multiple of its own original stats, "
+                            + "whatever the curve says - the guarantee holds even "
+                            + "when another mod's stat pass has already moved the "
+                            + "value. 1 = no upward scaling at all.")
+                    .defineInRange(SCALE_STAT_CAP_KEY, 1000, 1, 1000000);
+
+    /** The Lv label on scaled enemies (default OPENWORLD, issue #36). */
+    public static final ForgeConfigSpec.ConfigValue<String> SCALE_MOB_LABEL =
+            SERVER.comment("The 'Lv' label on scaled enemies: ALWAYS labels every "
+                            + "mob this scaler adopts, NEVER strips the openworld "
+                            + "foes' labels, OPENWORLD leaves DMZ Sparking's zone "
+                            + "labels as they are (the shipped behaviour).")
+                    .define(SCALE_MOB_LABEL_KEY, "OPENWORLD",
+                            value -> "ALWAYS".equals(value) || "NEVER".equals(value)
+                                    || "OPENWORLD".equals(value));
+
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
             SERVER.comment("Health for every tournament fighter; -1 keeps each file's "
@@ -319,6 +344,16 @@ public final class ServerConfig {
     /** The scaling blacklist right now (live read, default empty). */
     public static java.util.List<? extends String> scaleBlacklist() {
         return SCALE_BLACKLIST.get();
+    }
+
+    /** The scaled-stat ceiling right now (live read, default 1000x original). */
+    public static int scaleStatCap() {
+        return SCALE_STAT_CAP.get();
+    }
+
+    /** The Lv-label mode right now (live read, default OPENWORLD). */
+    public static String scaleMobLabel() {
+        return SCALE_MOB_LABEL.get();
     }
 
     /** The fighter health override right now (live read, -1 = off). */
