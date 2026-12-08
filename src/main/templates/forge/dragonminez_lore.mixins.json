@@ -6,7 +6,8 @@
   "refmap": "dragonminez_lore.mixins.refmap.json",
   "mixins": [
     "combat.CombatEventCompositionMixin",
-    "combat.PlayerAttackCooldownMixin"
+    "combat.PlayerAttackCooldownMixin",
+    "stats.StatsDataDefenseMixin"
   ],
   "injectors": {
     "defaultRequire": 1
