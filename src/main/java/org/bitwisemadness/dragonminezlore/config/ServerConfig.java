@@ -30,6 +30,9 @@ public final class ServerConfig {
     /** Server key: the target average hits to kill at stat parity (default 8). */
     public static final String TARGET_HITS_TO_KILL_KEY = "targetHitsToKill";
 
+    /** Server key: the Limit Breaker ritual donor count (default 5; <= 0 = leave the source). */
+    public static final String LIMIT_BREAKER_DONORS_KEY = "limitBreakerDonors";
+
     /** Server key: whether the embedded lore datapack is extracted (default on). */
     public static final String EXTRACT_LORE_DATAPACK_KEY = "extractLoreDatapack";
 
@@ -113,6 +116,16 @@ public final class ServerConfig {
                             + "below about 3 are unreachable with mitigation "
                             + "alone and clamp to the achievable floor.")
                     .defineInRange(TARGET_HITS_TO_KILL_KEY, 8, 1, 100);
+
+    /** The Limit Breaker ritual donor count (default 5; 0 or -1 = leave the source). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> LIMIT_BREAKER_DONORS =
+            SERVER.comment("Donor count the patcher writes into DMZ Sparking's "
+                            + "config/dmzsparking/training.toml ([limitBreaker] "
+                            + "donors) for the Limit Breaker ritual - SSJ4 Limit "
+                            + "Breaker is SSJ4 infused with the divine ki of five "
+                            + "Super Saiyan Gods, so the ritual needs five donors. "
+                            + "0 or -1 leaves dmzsparking's own count.")
+                    .defineInRange(LIMIT_BREAKER_DONORS_KEY, 5, -1, 12);
 
     /** Whether the embedded lore datapack is extracted (default on). */
     public static final ForgeConfigSpec.BooleanValue EXTRACT_LORE_DATAPACK =
@@ -251,6 +264,11 @@ public final class ServerConfig {
     /** The target average hits to kill at parity right now (live read, default 8). */
     public static int targetHitsToKill() {
         return TARGET_HITS_TO_KILL.get();
+    }
+
+    /** The Limit Breaker ritual donor count right now (live read, default 5, <= 0 = off). */
+    public static int limitBreakerDonors() {
+        return LIMIT_BREAKER_DONORS.get();
     }
 
     /** Whether the lore datapack is extracted right now (live read, default on). */
