@@ -50,6 +50,15 @@ Scaling`'s vanilla-side scaling (its hits-to-kill boss model and
 per-level formula were retired in favour of the single curve - see
 issue #17).
 
+**Scales the melee line and attack speed with the player.** A swing deals
+`melee x (1 + weapon% + enchant%)` - the held weapon's approved
+per-item share and the scaled enchant flat (K = 2) as percent of DMZ melee,
+replacing the flat vanilla addend that dominated at fresh stats and faded
+to noise at high stats (issue #23, with #20's enchant rider folded into the
+same line); ki weapons keep their ki-stat formula alongside. Combo speed
+follows the same log curve on battle power (per-item base speeds, ceiling
+x2). Every value is a knob, off = stock DMZ composition and speeds.
+
 ## Status
 
 In development - the config patcher, the datapack migration and the
@@ -131,6 +140,18 @@ Natural-spawn scaling rides the same file:
 | `scaleBlacklist` | `["minecraft:silverfish", "minecraft:endermite"]` | Entity ids that always spawn at stock stats (the vanilla blacklist `dmz_apothic_vanilla_scaling` shipped). |
 | `scaleStatCap` | `1000` | Hard ceiling: a scaled mob's stats never exceed this multiple of its own original stats, whatever the curve says - the guarantee holds even when another mod's stat pass has already moved the value (issue #36). |
 | `scaleMobLabel` | `OPENWORLD` | The `Lv` label on scaled enemies: `ALWAYS` labels every mob the scaler adopts, `NEVER` strips the openworld foes' labels, `OPENWORLD` leaves DMZ Sparking's zone labels as they are (issue #36). |
+
+The melee line and attack speed ride the same file (issues #23 and #20):
+
+| Knob | Default | Meaning |
+| --- | --- | --- |
+| `scaleWeaponDamage` | `true` | The melee line becomes `swing = melee x (1 + weapon% + enchant%)` - the weapon's share and the scaled enchant flat as percent of the player's DMZ melee, DMZ's flat vanilla addend removed. Off = stock DMZ composition (stat line + flat addend). |
+| `weaponPercents` | see meaning | Per-item weapon share as `item_id=percent` (the approved sqrt ladder: `minecraft:iron_sword=8.45` ... `dragonminez:z_sword=77.14`, anchor = all-100 melee of 71). Unlisted items (fists, tools) share 0; edit to retune any weapon. |
+| `enchantFlatDamageScale` | `2.0` | K (issue #20): the enchant's flat damage reinterpreted as percent points of the fist, times K - Sharp V (flat 3) contributes `3 x K` percent. 0 disables the enchant share. |
+| `scaleAttackSpeed` | `true` | Effective attack speed = per-item base `x clamp(1 + step x log10(bp / baseline), 1, ceiling)` - the W2 log curve on battle power. Off = stock per-item speeds. |
+| `attackSpeedBaseline` | `1000.0` | Battle power at which the speed curve sits at x1. |
+| `attackSpeedStep` | `0.5` | Speed growth per tenfold battle power (+50% at 10x the baseline). |
+| `attackSpeedCeiling` | `2.0` | Hard ceiling on the speed multiplier; 1.0 disables upward scaling. |
 
 ## Credits
 

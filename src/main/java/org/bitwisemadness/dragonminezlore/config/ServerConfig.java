@@ -69,6 +69,27 @@ public final class ServerConfig {
     /** Server key: the Lv label on scaled enemies (issue #36). */
     public static final String SCALE_MOB_LABEL_KEY = "scaleMobLabel";
 
+    /** Server key: the weapon/enchant share replaces the flat addend (issue #23). */
+    public static final String SCALE_WEAPON_DAMAGE_KEY = "scaleWeaponDamage";
+
+    /** Server key: per-item weapon share of DMZ melee, percent points (issue #23). */
+    public static final String WEAPON_PERCENTS_KEY = "weaponPercents";
+
+    /** Server key: enchant flat as percent points times K (issue #20). */
+    public static final String ENCHANT_FLAT_DAMAGE_SCALE_KEY = "enchantFlatDamageScale";
+
+    /** Server key: scale attack speed with battle power (issue #23). */
+    public static final String SCALE_ATTACK_SPEED_KEY = "scaleAttackSpeed";
+
+    /** Server key: the attack-speed curve's battle power baseline (issue #23). */
+    public static final String ATTACK_SPEED_BASELINE_KEY = "attackSpeedBaseline";
+
+    /** Server key: the attack-speed curve's step (issue #23). */
+    public static final String ATTACK_SPEED_STEP_KEY = "attackSpeedStep";
+
+    /** Server key: the attack-speed multiplier ceiling (issue #23). */
+    public static final String ATTACK_SPEED_CEILING_KEY = "attackSpeedCeiling";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -239,6 +260,64 @@ public final class ServerConfig {
                             value -> "ALWAYS".equals(value) || "NEVER".equals(value)
                                     || "OPENWORLD".equals(value));
 
+    /** The weapon share of DMZ melee per item, percent points (issue #23). */
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>>
+            WEAPON_PERCENTS =
+            SERVER.comment("Per-item weapon contribution as percent of the "
+                            + "player's DMZ melee (issue #23): swing = melee x "
+                            + "(1 + weapon% + enchant%). Entries are "
+                            + "'item_id=percent', e.g. 'minecraft:iron_sword=8.45' "
+                            + "- the rebalanced sqrt ladder from the approved "
+                            + "value table. Items not listed (fists, tools, "
+                            + "unregistered) share 0; off = stock flat addend.")
+                    .defineList(WEAPON_PERCENTS_KEY, weaponPercentDefaults(),
+                            value -> value instanceof String
+                                    && ((String) value).matches(
+                                            "[^=]+=\\d+(\\.\\d+)?"));
+
+    /** Whether the weapon/enchant share replaces the flat addend (default on, issue #23). */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> SCALE_WEAPON_DAMAGE =
+            SERVER.comment("Issue #23: the melee line becomes "
+                            + "swing = melee x (1 + weapon% + enchant%), the flat "
+                            + "vanilla addend removed. false = stock DMZ "
+                            + "composition (stat line + flat addend).")
+                    .define(SCALE_WEAPON_DAMAGE_KEY, true);
+
+    /** Enchant flat as percent points times K (default 2.0, issue #20). */
+    public static final ForgeConfigSpec.ConfigValue<Double> ENCHANT_FLAT_DAMAGE_SCALE =
+            SERVER.comment("K (issue #20): the enchant's flat damage is "
+                            + "reinterpreted as percent points of the player's fist "
+                            + "and multiplied by K - Sharp V (flat 3) contributes "
+                            + "3 x K percent. 0 disables the enchant share.")
+                    .defineInRange(ENCHANT_FLAT_DAMAGE_SCALE_KEY, 2.0D, 0.0D,
+                            100.0D);
+
+    /** Whether attack speed scales with battle power (default on, issue #23). */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> SCALE_ATTACK_SPEED =
+            SERVER.comment("Issue #23: effective attack speed = per-item base "
+                            + "x clamp(1 + step x log10(bp / baseline), 1, "
+                            + "ceiling). false = stock per-item speeds.")
+                    .define(SCALE_ATTACK_SPEED_KEY, true);
+
+    /** The attack-speed curve's battle power baseline (default 1000, issue #23). */
+    public static final ForgeConfigSpec.ConfigValue<Double> ATTACK_SPEED_BASELINE =
+            SERVER.comment("Battle power at which the attack-speed curve sits at "
+                            + "x1 (issue #23).")
+                    .defineInRange(ATTACK_SPEED_BASELINE_KEY, 1000.0D, 1.0D,
+                            1.0E9D);
+
+    /** The attack-speed curve's step (default 0.5, issue #23). */
+    public static final ForgeConfigSpec.ConfigValue<Double> ATTACK_SPEED_STEP =
+            SERVER.comment("Attack-speed growth per tenfold battle power "
+                            + "(issue #23): 0.5 adds +50% at 10x the baseline.")
+                    .defineInRange(ATTACK_SPEED_STEP_KEY, 0.5D, 0.0D, 10.0D);
+
+    /** The attack-speed multiplier ceiling (default 2.0, issue #23). */
+    public static final ForgeConfigSpec.ConfigValue<Double> ATTACK_SPEED_CEILING =
+            SERVER.comment("Hard ceiling on the attack-speed multiplier "
+                            + "(issue #23); 1.0 disables upward scaling.")
+                    .defineInRange(ATTACK_SPEED_CEILING_KEY, 2.0D, 1.0D, 10.0D);
+
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
             SERVER.comment("Health for every tournament fighter; -1 keeps each file's "
@@ -354,6 +433,93 @@ public final class ServerConfig {
     /** The Lv-label mode right now (live read, default OPENWORLD). */
     public static String scaleMobLabel() {
         return SCALE_MOB_LABEL.get();
+    }
+
+    /** The weapon share table right now (parsed from 'item_id=percent', issue #23). */
+    public static java.util.Map<String, java.lang.Double> weaponPercents() {
+        java.util.Map<String, java.lang.Double> table = new java.util.HashMap<>();
+        for (String entry : WEAPON_PERCENTS.get()) {
+            int split = entry.indexOf('=');
+            if (split > 0) {
+                try {
+                    table.put(entry.substring(0, split),
+                            Double.valueOf(entry.substring(split + 1)));
+                } catch (NumberFormatException ignored) {
+                    // The list validator keeps bad entries out; skip defensively.
+                }
+            }
+        }
+        return table;
+    }
+
+    /** Whether the weapon/enchant share replaces the flat addend (default on, issue #23). */
+    public static boolean scaleWeaponDamage() {
+        return SCALE_WEAPON_DAMAGE.get();
+    }
+
+    /** K, the enchant flat as percent points times K (default 2.0, issue #20). */
+    public static double enchantFlatDamageScale() {
+        return ENCHANT_FLAT_DAMAGE_SCALE.get();
+    }
+
+    /** Whether attack speed scales with battle power (default on, issue #23). */
+    public static boolean scaleAttackSpeed() {
+        return SCALE_ATTACK_SPEED.get();
+    }
+
+    /** The attack-speed curve's BP baseline (default 1000, issue #23). */
+    public static double attackSpeedBaseline() {
+        return ATTACK_SPEED_BASELINE.get();
+    }
+
+    /** The attack-speed curve's step (default 0.5, issue #23). */
+    public static double attackSpeedStep() {
+        return ATTACK_SPEED_STEP.get();
+    }
+
+    /** The attack-speed multiplier ceiling (default 2.0, issue #23). */
+    public static double attackSpeedCeiling() {
+        return ATTACK_SPEED_CEILING.get();
+    }
+
+    /**
+     * The approved value table (issue #23): rebalanced base damage as percent
+     * of the all-100 melee anchor (71), sqrt-compressed ladder. The five
+     * Farmer's Delight knife entries are proportional estimates (their item
+     * damages were not extracted) and flagged for confirmation at
+     * implementation.
+     *
+     * @return the default 'item_id=percent' entries
+     */
+    private static java.util.List<String> weaponPercentDefaults() {
+        return java.util.List.of(
+                "minecraft:wooden_sword=5.63",
+                "minecraft:stone_sword=7.04",
+                "minecraft:golden_sword=5.63",
+                "minecraft:iron_sword=8.45",
+                "minecraft:diamond_sword=9.86",
+                "minecraft:netherite_sword=11.27",
+                "minecraft:wooden_axe=9.86",
+                "minecraft:stone_axe=12.68",
+                "minecraft:golden_axe=9.86",
+                "minecraft:iron_axe=12.68",
+                "minecraft:diamond_axe=12.68",
+                "minecraft:netherite_axe=14.08",
+                "minecraft:trident=12.68",
+                "farmersdelight:flint_knife=2.8",
+                "farmersdelight:iron_knife=3.2",
+                "farmersdelight:golden_knife=3.5",
+                "farmersdelight:diamond_knife=3.9",
+                "farmersdelight:netherite_knife=4.2",
+                "dragonminez:yajirobe_katana=15.42",
+                "dragonminez:gete_axe=15.42",
+                "dragonminez:power_pole=35.63",
+                "dragonminez:brave_sword=38.58",
+                "dragonminez:tamagami_sword=67.55",
+                "dragonminez:dimensional_sword=70.42",
+                "dragonminez:tamagami_trident=71.82",
+                "dragonminez:z_sword=77.14",
+                "dragonminez:tamagami_hammer=77.14");
     }
 
     /** The fighter health override right now (live read, -1 = off). */
