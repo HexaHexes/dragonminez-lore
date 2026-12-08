@@ -129,5 +129,39 @@ public final class CompositionShares {
         MobType mobType = victim.getMobType();
         return EnchantmentHelper.getDamageBonus(stack, mobType);
     }
+
+    /**
+     * The worn armor share (issue #23): compose the four equipped pieces'
+     * table entries classically - {@code 1 - P(1 - p)} - so the result is
+     * the set's percent of incoming damage before DMZ's own curve.
+     *
+     * @param holder the player wearing the armor
+     * @param table  the configured 'material:slot=percent' table
+     * @return the composed reduction, 0 when nothing is configured/worn
+     */
+    public static double wornArmorReduction(Player holder,
+            java.util.Map<? extends String, ? extends Double> table) {
+        if (holder == null || table == null) {
+            return 0.0;
+        }
+        double survive = 1.0;
+        net.minecraft.world.entity.EquipmentSlot[] slots = {
+                net.minecraft.world.entity.EquipmentSlot.HEAD,
+                net.minecraft.world.entity.EquipmentSlot.CHEST,
+                net.minecraft.world.entity.EquipmentSlot.LEGS,
+                net.minecraft.world.entity.EquipmentSlot.FEET };
+        for (net.minecraft.world.entity.EquipmentSlot slot : slots) {
+            ItemStack stack = holder.getItemBySlot(slot);
+            if (!(stack.getItem() instanceof net.minecraft.world.item.ArmorItem armor)) {
+                continue;
+            }
+            Double percent = table.get(
+                    armor.getMaterial().getName() + ":" + slot.getName());
+            if (percent != null && percent > 0.0) {
+                survive *= 1.0 - Math.min(99.0, percent) / 100.0;
+            }
+        }
+        return 1.0 - survive;
+    }
 //?}
 }
