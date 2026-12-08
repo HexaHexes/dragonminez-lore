@@ -1,16 +1,22 @@
 package org.bitwisemadness.dragonminezlore.scaling;
 
 //? if forge {
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.electronwill.nightconfig.core.CommentedConfig;
+import com.electronwill.nightconfig.toml.TomlFormat;
+import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 import org.junit.jupiter.api.Test;
 
 /**
- * Pins the admission matrix of the natural-spawn scaler (issue #15): both
- * tickets qualify - the phase-1 natural marker and Apotheosis's boss flag
- * (bosses bypass {@code FinalizeSpawn}) - while scaled-once entities and
- * quest fighters are always refused.
+ * Pins the admission matrix of the spawn scaler (issue #15): both
+ * natural-spawn tickets qualify - the phase-1 marker and Apotheosis's
+ * boss flag (bosses bypass {@code FinalizeSpawn}) - while scaled-once
+ * entities and quest fighters are always refused; plus the issue #36
+ * rulings - the zone-foe ticket, the one law with its hard cap, and the
+ * {@code scaleMobLabel} knob with its validator.
  */
 class NaturalSpawnScalerTest {
 
@@ -42,6 +48,83 @@ class NaturalSpawnScalerTest {
     void unmarkedNonBossIsRefused() {
         assertFalse(NaturalSpawnScaler.admits(false, false, false, false),
                 "eggs, spawners and commands carry no ticket");
+    }
+
+    // --- issue #36: the zone ticket, the law, the label ------------------
+
+    @Test
+    void zoneTagIsTheThirdTicket() {
+        assertTrue(NaturalSpawnScaler.admitsZone(false, true, false),
+                "an openworld foe's tag queues the deferred pass");
+    }
+
+    @Test
+    void scaledZoneFoeIsRefused() {
+        assertFalse(NaturalSpawnScaler.admitsZone(true, true, false),
+                "never scale the same entity twice");
+    }
+
+    @Test
+    void questFighterZoneTagIsRefused() {
+        assertFalse(NaturalSpawnScaler.admitsZone(false, true, true),
+                "quest fighters keep their fixed values - owner ruling");
+    }
+
+    @Test
+    void untaggedEntityIsNoZoneFoe() {
+        assertFalse(NaturalSpawnScaler.admitsZone(false, false, false),
+                "only DMZ Sparking's tag opens the zone ticket");
+    }
+
+    @Test
+    void theLawFollowsTheCurveBelowTheCap() {
+        assertEquals(300.0D, NaturalSpawnScaler.scaled(100.0D, 3.0D, 1000.0D),
+                "below the cap the curve decides");
+    }
+
+    @Test
+    void theLawNeverExceedsTheCapMultiple() {
+        assertEquals(100000.0D,
+                NaturalSpawnScaler.scaled(100.0D, 5000.0D, 1000.0D),
+                "the cap is the absolute ceiling on the original's multiple");
+    }
+
+    @Test
+    void theLawKeepsTheStockValueAtX1() {
+        assertEquals(100.0D, NaturalSpawnScaler.scaled(100.0D, 1.0D, 1000.0D),
+                "x1 is the original");
+    }
+
+    @Test
+    void theLawScalesDownToo() {
+        assertEquals(50.0D, NaturalSpawnScaler.scaled(100.0D, 0.5D, 1000.0D),
+                "a floor below 1 scales down, the cap never lifts it");
+    }
+
+    /** Loads this mod's spec with synthetic scaling values, as a boot would. */
+    private static void loadScaling(int statCap, String label) {
+        CommentedConfig config = TomlFormat.newConfig();
+        config.set(ServerConfig.SCALE_STAT_CAP_KEY, statCap);
+        config.set(ServerConfig.SCALE_MOB_LABEL_KEY, label);
+        ServerConfig.SPEC.setConfig(config);
+    }
+
+    @Test
+    void scalingKnobsReadBack() {
+        loadScaling(250, "ALWAYS");
+
+        assertEquals(250, ServerConfig.scaleStatCap(),
+                "the cap knob must read back what was configured");
+        assertEquals("ALWAYS", ServerConfig.scaleMobLabel(),
+                "the label knob must read back what was configured");
+    }
+
+    @Test
+    void unrecognisedLabelIsRepairedToTheDefault() {
+        loadScaling(1000, "banana");
+
+        assertEquals("OPENWORLD", ServerConfig.scaleMobLabel(),
+                "the spec must repair an invalid value to the default");
     }
 }
 //?}

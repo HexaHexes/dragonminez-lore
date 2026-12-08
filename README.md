@@ -41,7 +41,11 @@ player's DMZ stats through a log curve: one step per tenfold past a
 baseline battle power, clamped to a configurable ceiling (100x by
 default). The anchor is battle power by default (the pack's canonical
 number) or DMZ level, quest and tournament fighters are never touched,
-and off means stock stats. This replaces `DMZ Apothic & Vanilla
+and off means stock stats. DMZ Sparking's openworld zone foes fall under
+the same law (issue #36): their parity budget is replaced from the mob's
+own original stats on its first tick, no result ever exceeds
+`scaleStatCap` times that original, and `scaleMobLabel` decides who wears
+the `Lv` label. This replaces `DMZ Apothic & Vanilla
 Scaling`'s vanilla-side scaling (its hits-to-kill boss model and
 per-level formula were retired in favour of the single curve - see
 issue #17).
@@ -125,6 +129,8 @@ Natural-spawn scaling rides the same file:
 | `scaleFloor` | `1.0` | The lowest multiplier - 1.0 means weak players never make mobs weaker than stock. |
 | `scaleScanRange` | `96.0` | Blocks around a spawn to look for the anchoring player; none in range means stock. |
 | `scaleBlacklist` | `["minecraft:silverfish", "minecraft:endermite"]` | Entity ids that always spawn at stock stats (the vanilla blacklist `dmz_apothic_vanilla_scaling` shipped). |
+| `scaleStatCap` | `1000` | Hard ceiling: a scaled mob's stats never exceed this multiple of its own original stats, whatever the curve says - the guarantee holds even when another mod's stat pass has already moved the value (issue #36). |
+| `scaleMobLabel` | `OPENWORLD` | The `Lv` label on scaled enemies: `ALWAYS` labels every mob the scaler adopts, `NEVER` strips the openworld foes' labels, `OPENWORLD` leaves DMZ Sparking's zone labels as they are (issue #36). |
 
 ## Credits
 
