@@ -1,9 +1,11 @@
 package org.bitwisemadness.dragonminezlore.patch;
 
 //? if forge {
+import com.dragonminez.common.config.ConfigManager;
 import java.util.List;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import org.bitwisemadness.dragonminezlore.DragonMineZLore;
 import org.bitwisemadness.dragonminezlore.config.PatchMode;
@@ -52,6 +54,35 @@ public final class LorePatcher {
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
         runPatchPass(MODULES);
+        reloadSourceConfigs();
+    }
+
+    /**
+     * Pushes the patched files into DMZ's live config (owner report:
+     * "the patcher doesn't work on the first run - restart needed").
+     * The source mods load their configs at {@code ServerAboutToStart}
+     * - before this pass - and nothing re-reads them afterwards, so
+     * without this the running server keeps pre-patch values until the
+     * next restart: first boots behave unpatched, and dmzsparking's
+     * installer (its mod id sorts before ours on the same event)
+     * re-adding {@code oozaru.supersaiyan4fp} mid-phase survives in
+     * memory even though this pass deletes it from the file. A missing
+     * DMZ or a failed reload degrades to a warning - the patched files
+     * still stand for the next boot.
+     */
+    static void reloadSourceConfigs() {
+        if (!ModList.get().isLoaded("dragonminez")) {
+            return;
+        }
+        try {
+            ConfigManager.reload();
+            DragonMineZLore.LOGGER.info("Reloaded the DMZ configs - "
+                    + "the patched values are live this boot");
+        } catch (RuntimeException failure) {
+            DragonMineZLore.LOGGER.warn("Could not reload the DMZ configs "
+                    + "({}); the patched files apply on the next restart",
+                    failure.toString());
+        }
     }
 
     /**
