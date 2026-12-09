@@ -8,6 +8,7 @@
     "client.ClientStatsEventsBlockMixin",
     "combat.CombatEventCompositionMixin",
     "combat.PlayerAttackCooldownMixin",
+    "form.Ssj4FpMergeMixin",
     "stats.PoiseRegenMixin",
     "stats.StatsDataDefenseMixin"
   ],
