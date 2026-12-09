@@ -163,6 +163,45 @@ The guard gate runs client-side, so its knobs live in the client file the pack s
 | `blockableItemIdRegex` | `[]` | Item-id patterns (regex find) forced eligible beyond the tool/weapon heuristics. |
 | `rightClickItemIdRegex` | see meaning | Item-id patterns whose right-click wins over the guard - the defaults cover DMZ's `use`/`useOn` items (radars, capsules, nimbus, vehicles, seeds, weights...) and the vanilla no-animation users (fishing rod, flint and steel, shears, spawn eggs, music discs...). |
 
+The form economy rides the same server file (issue #28) - hold-time
+calibration, passive-regen floors, the mastery family table, kaioken's
+xN series and the lore stack matrix:
+
+| Knob | Default | Meaning |
+| --- | --- | --- |
+| `patchFormEconomy` | `true` | Write this mod's form-economy corrections (drains, floors, mastery, stacks). Off = stock DMZ economy everywhere, including the forms that sustain passively forever. |
+| `formHoldSeconds` | `120` | The hold target (30-600): every draining form's `energyDrain` re-solves from it at that form's unlock stats (mastery 0, release 50, no zone). Drain and regen run in whole points per second, so holds land in the integer band around the target rather than on it. |
+| `regenFillSeconds` | `300` | Passive floor for health, ki and stamina: they regenerate at most `pool/this` per second - the trickle that supplements (meditation, recovery enchants, capsules, apotheosis affixes) are meant to beat. The drain derivation reads the same floor, so changing it does not shorten holds. `0` = stock DMZ rates. |
+| `poiseRegenFillSeconds` | `60` | Passive poise floor: poise regenerates at most `pool/this` per second (stock is 10%/s, i.e. fill 10). `0` = stock. |
+
+The drain pass writes the posted calibration table (the ship list) into
+DMZ's race form trees: the loreful free forms (`energyDrain = 0` -
+androids, false form, pure majin...) keep their zero, forms whose
+unlock gate resolves nowhere stay at stock, and the writes stay
+idempotent and backup-first like every other correction group. The
+floors cap DMZ's health, ki and stamina regen events - ki exempting the
+active charge, which is spend recovery rather than the passive trickle -
+and poise, which has no event, through a mixin on
+`TickHandler.regeneratePoise`, all four behind the knobs above. The
+mastery family table ships its differing rows as data (grade 1's
+over-grow, the mastered-SSJ/kaioken/ultimate reversals, ultimate's
+cap). The hold target covers every form measured unstacked at mastery 0
+- stack forms included: each stack form's primary resource (ki for
+UI/UE, health for kaioken and overclock, stamina for mimicry) re-solves
+against its unlock window's anchor through the same calibration as the
+racial forms, with DMZ's secondary laws (the pool-percent floor, the
+offense ratio, the regen-drain coupling) solved exactly; UI/UE's
+stamina stays at stock because the pool-percent floor can never catch
+the solved ki drain. Kaioken's levels additionally carry the ruling's
+xN burden - each `stackDrainMultiplier` derives as `N / anchor` so the
+composed drain lands on exactly N times the no-stack total at the
+anchor, and each level's HP burn is overwritten by its unstacked-hold
+solve; and the stack matrix writes `incompatibleWith` rows so god-ki
+enhancement stacks with mortal forms only (SSG/Blue and the Limit
+Breaker excluded by name) while ultimate, UI and UE refuse their
+lore-illegal bases - every removed combination is logged at boot as the
+design's removal list.
+
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).
