@@ -118,6 +118,9 @@ public final class ServerConfig {
     /** Server key: SSJ4 [D]'s unlock quest (owner directive). */
     public static final String SSJ4_DAIMA_QUEST_KEY = "ssj4DaimaQuest";
 
+    /** Server key: merge SSJ4 Full Power into SSJ4 (owner ruling, option 2). */
+    public static final String PATCH_SSJ4_FP_MERGE_KEY = "patchSsj4FpMerge";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -444,6 +447,19 @@ public final class ServerConfig {
                             + "leave the stock gates.")
                     .define(SSJ4_DAIMA_QUEST_KEY, "daima_saga:17");
 
+    /** Whether SSJ4 Full Power is merged into SSJ4 (default on). */
+    public static final ForgeConfigSpec.ConfigValue<Boolean>
+            PATCH_SSJ4_FP_MERGE =
+            SERVER.comment("Owner ruling (option 2): delete the SSJ4 "
+                            + "Full Power entry - its step folds into "
+                            + "SSJ4. The Limit Breaker's form requisite "
+                            + "re-points at both SSJ4 forms, the trial's "
+                            + "mastery and stance reads follow through a "
+                            + "mixin, and fpLevel()'s built-in fallback "
+                            + "keeps the skill gate at 9. Off = Full "
+                            + "Power ships as stock.")
+                    .define(PATCH_SSJ4_FP_MERGE_KEY, true);
+
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
             SERVER.comment("Health for every tournament fighter; -1 keeps each file's "
@@ -663,6 +679,11 @@ public final class ServerConfig {
     /** SSJ4 [D]'s unlock quest token (empty = stock gates). */
     public static String ssj4DaimaQuest() {
         return SSJ4_DAIMA_QUEST.get();
+    }
+
+    /** Whether SSJ4 Full Power is merged into SSJ4 (default on). */
+    public static boolean patchSsj4FpMerge() {
+        return PATCH_SSJ4_FP_MERGE.get();
     }
 
     /**

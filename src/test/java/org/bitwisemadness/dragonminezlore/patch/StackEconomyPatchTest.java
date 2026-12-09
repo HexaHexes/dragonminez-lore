@@ -322,6 +322,13 @@ class StackEconomyPatchTest {
                 "kaioken stacks universally - stock list untouched");
         assertNull(StackEconomyPatch.matrixFor("overclock"),
                 "groups outside the matrix are never touched");
+        assertFalse(StackEconomyPatch.ULTIMATE_EXCLUDED
+                .contains("oozaru.supersaiyan4fp"),
+                "the merged-away FP id is dropped from the lists");
+        assertFalse(StackEconomyPatch.UI_EXCLUDED
+                .contains("oozaru.supersaiyan4fp"));
+        assertFalse(StackEconomyPatch.UE_EXCLUDED
+                .contains("oozaru.supersaiyan4fp"));
     }
 
     @Test
