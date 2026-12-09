@@ -6,20 +6,25 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.electronwill.nightconfig.core.CommentedConfig;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Pins the stack half of the form economy (issue #28): kaioken's xN
- * multiplier series against the exact DMZ composition law, the zeroed HP
- * burn the ruling supersedes, the lore matrix's incompatibleWith merges
- * (stock entries preserved, idempotent), the group-to-row mapping, and
- * the mastery table reaching the stack files.
+ * Pins the stack half of the form economy (issue #28 + the owner's
+ * unstacked-hold ruling): kaioken's xN multiplier series against the
+ * exact DMZ composition law, every stack form's primary drain solved for
+ * the unstacked 120 s hold (ki for UI/UE with its stamina left at stock,
+ * health for kaioken/overclock, stamina for mimicry - all landing in the
+ * tolerance band), the lore matrix's incompatibleWith merges (stock
+ * entries preserved, idempotent), the group-to-row mapping, and the
+ * mastery table reaching the stack files.
  */
 class StackEconomyPatchTest {
 
@@ -27,6 +32,15 @@ class StackEconomyPatchTest {
 
     @TempDir
     Path tempDir;
+
+    /** Loads this mod's spec with synthetic values, as a boot would. */
+    private static void loadConfig(boolean patch, double hold, double fill) {
+        CommentedConfig config = TomlFilePatch.newConfig();
+        config.set(ServerConfig.PATCH_FORM_ECONOMY_KEY, patch);
+        config.set(ServerConfig.FORM_HOLD_SECONDS_KEY, hold);
+        config.set(ServerConfig.REGEN_FILL_SECONDS_KEY, fill);
+        ServerConfig.SPEC.setConfig(config);
+    }
 
     private static JsonObject file(String group, JsonObject forms) {
         JsonObject root = new JsonObject();
@@ -45,15 +59,25 @@ class StackEconomyPatchTest {
         return form;
     }
 
+    private static JsonObject kaiokenLevel(int skill, double health) {
+        JsonObject form = stackForm(1.0D, health);
+        form.addProperty("unlockOnSkillLevel", skill);
+        return form;
+    }
+
+    private static boolean inBand(double hold) {
+        return hold >= 100.0D && hold <= 160.0D;
+    }
+
     @Test
-    void kaiokenLevelsGetTheXnMultiplierAndAZeroedHpBurn() {
+    void kaiokenLevelsGetTheXnMultiplierAndASolvedHpBurn() {
         JsonObject levels = new JsonObject();
-        JsonObject x2 = stackForm(1.0D, 0.033D);
-        JsonObject x3 = stackForm(1.0D, 0.072D);
-        JsonObject x4 = stackForm(1.0D, 0.128D);
-        JsonObject x10 = stackForm(1.0D, 0.165D);
-        JsonObject x20 = stackForm(1.0D, 0.248D);
-        JsonObject unknown = stackForm(1.0D, 0.5D);
+        JsonObject x2 = kaiokenLevel(1, 0.033D);
+        JsonObject x3 = kaiokenLevel(2, 0.072D);
+        JsonObject x4 = kaiokenLevel(3, 0.128D);
+        JsonObject x10 = kaiokenLevel(4, 0.165D);
+        JsonObject x20 = kaiokenLevel(5, 0.248D);
+        JsonObject unknown = kaiokenLevel(99, 0.5D);
         levels.add("x2", x2);
         levels.add("x3", x3);
         levels.add("x4", x4);
@@ -61,6 +85,7 @@ class StackEconomyPatchTest {
         levels.add("x20", x20);
         levels.add("x5", unknown);
         JsonObject root = file("kaioken", levels);
+        loadConfig(true, 120.0D, 300.0D);
 
         assertTrue(StackEconomyPatch.correct(root, 2.0D),
                 "the stock values differ from the ruling");
@@ -71,17 +96,123 @@ class StackEconomyPatchTest {
         assertEquals(5.0D, x10.get("stackDrainMultiplier").getAsDouble(), EPS);
         assertEquals(10.0D, x20.get("stackDrainMultiplier").getAsDouble(),
                 EPS);
+
+        // The unstacked-hold solve owns the HP burn now (classic anchor).
+        FormEconomyCalibration.AnchorStats classic =
+                FormEconomyCalibration.anchorStats(71);
+        double pool = FormEconomyCalibration.healthPool(classic.vit());
+        double regenRaw = FormEconomyCalibration.healthRegenRaw(
+                classic.vit());
+        double ratio = FormEconomyCalibration.secondaryRatio(classic, pool);
         for (JsonObject level : new JsonObject[] {x2, x3, x4, x10, x20}) {
-            assertEquals(0.0D, level.get("healthDrain").getAsDouble(), EPS,
-                    "the xN ki burden is the whole calibration - the HP "
-                            + "burn is zeroed per the ruling");
+            double written = level.get("healthDrain").getAsDouble();
+            assertTrue(written > 0.0D,
+                    "the stock burn is overwritten by the derivation");
         }
+        double x2Hold = FormEconomyCalibration.achievedSecondaryHold(
+                x2.get("healthDrain").getAsDouble(), pool, regenRaw, ratio,
+                300.0D, 10.0D);
+        assertTrue(inBand(x2Hold),
+                "x2 unstacked must hold in the 100-160 s band, got "
+                        + x2Hold);
+        assertEquals(1.492667D, x2.get("healthDrain").getAsDouble(), EPS,
+                "the classic-anchor HP solve at the shipped floor");
+
         assertEquals(1.0D, unknown.get("stackDrainMultiplier").getAsDouble(),
                 EPS, "levels outside the ruling are never touched");
-        assertEquals(0.5D, unknown.get("healthDrain").getAsDouble(), EPS);
+        assertEquals(0.5D, unknown.get("healthDrain").getAsDouble(), EPS,
+                "and their drains stay at stock");
 
         assertFalse(StackEconomyPatch.correct(root, 2.0D),
                 "a second pass must report no change");
+    }
+
+    @Test
+    void uiAndEgoSolveTheirKiAndLeaveStaminaAtStock() {
+        JsonObject forms = new JsonObject();
+        JsonObject sign = new JsonObject();
+        sign.addProperty("energyDrain", 0.145D);
+        sign.addProperty("staminaDrain", 0.032D);
+        sign.addProperty("healthDrain", 0.0D);
+        sign.addProperty("sagaRequisite", "buu_saga:35");
+        JsonObject mastered = new JsonObject();
+        mastered.addProperty("energyDrain", 0.165D);
+        mastered.addProperty("staminaDrain", 0.064D);
+        mastered.addProperty("healthDrain", 0.0D);
+        mastered.addProperty("sagaRequisite", "");
+        mastered.addProperty("formRequisite", "ultrainstinct.sign");
+        forms.add("sign", sign);
+        forms.add("mastered", mastered);
+        JsonObject root = file("ultrainstinct", forms);
+        loadConfig(true, 120.0D, 300.0D);
+
+        assertTrue(StackEconomyPatch.correct(root, 2.0D));
+
+        assertEquals(FormEconomyCalibration.solveEnergyDrain(10122, 120.0D,
+                300.0D), sign.get("energyDrain").getAsDouble(), EPS,
+                "the buu-era ki solve (the form's own drain)");
+        assertEquals(FormEconomyCalibration.solveEnergyDrain(10122, 120.0D,
+                300.0D), mastered.get("energyDrain").getAsDouble(), EPS,
+                "the chain resolves mastered -> sign -> buu:35");
+        assertEquals(0.032D, sign.get("staminaDrain").getAsDouble(), EPS,
+                "stamina never binds behind the solved ki drain - stock "
+                        + "stands");
+        assertEquals(0.064D, mastered.get("staminaDrain").getAsDouble(), EPS);
+
+        assertFalse(StackEconomyPatch.correct(root, 2.0D));
+    }
+
+    @Test
+    void mimicryAndOverclockSolveTheirPrimaryResource() {
+        JsonObject mimicryForms = new JsonObject();
+        JsonObject mimicry = new JsonObject();
+        mimicry.addProperty("energyDrain", 0.0D);
+        mimicry.addProperty("staminaDrain", 0.08D);
+        mimicry.addProperty("healthDrain", 0.0D);
+        mimicry.addProperty("unlockOnSkillLevel", 1);
+        mimicryForms.add("mimicry", mimicry);
+        JsonObject mimicryRoot = file("mimicry", mimicryForms);
+
+        JsonObject overclockForms = new JsonObject();
+        JsonObject overclock = new JsonObject();
+        overclock.addProperty("energyDrain", 0.0D);
+        overclock.addProperty("staminaDrain", 0.0D);
+        overclock.addProperty("healthDrain", 0.1D);
+        overclock.addProperty("unlockOnSkillLevel", 1);
+        overclockForms.add("overclock", overclock);
+        JsonObject overclockRoot = file("overclock", overclockForms);
+        loadConfig(true, 120.0D, 300.0D);
+
+        assertTrue(StackEconomyPatch.correct(mimicryRoot, 2.0D));
+        assertTrue(StackEconomyPatch.correct(overclockRoot, 2.0D));
+
+        FormEconomyCalibration.AnchorStats classic =
+                FormEconomyCalibration.anchorStats(71);
+        double staminaPool = FormEconomyCalibration.staminaPool(
+                classic.res());
+        double staminaHold = FormEconomyCalibration.achievedSecondaryHold(
+                mimicry.get("staminaDrain").getAsDouble(), staminaPool,
+                FormEconomyCalibration.staminaRegenRaw(classic.vit(),
+                        classic.res()),
+                FormEconomyCalibration.secondaryRatio(classic, staminaPool),
+                300.0D, 50.0D);
+        assertTrue(inBand(staminaHold),
+                "mimicry unstacked must hold in the band, got " + staminaHold);
+        assertTrue(mimicry.get("staminaDrain").getAsDouble() > 0.08D,
+                "the solve raises the stock burn to reach the target");
+
+        double healthPool = FormEconomyCalibration.healthPool(classic.vit());
+        double healthHold = FormEconomyCalibration.achievedSecondaryHold(
+                overclock.get("healthDrain").getAsDouble(), healthPool,
+                FormEconomyCalibration.healthRegenRaw(classic.vit()),
+                FormEconomyCalibration.secondaryRatio(classic, healthPool),
+                300.0D, 10.0D);
+        assertTrue(inBand(healthHold),
+                "overclock unstacked must hold in the band, got "
+                        + healthHold);
+
+        assertFalse(StackEconomyPatch.correct(mimicryRoot, 2.0D));
+        assertFalse(StackEconomyPatch.correct(overclockRoot, 2.0D));
     }
 
     @Test
@@ -216,23 +347,25 @@ class StackEconomyPatchTest {
     @Test
     void theFilePassBacksUpOnceAndStaysByteStable() throws Exception {
         JsonObject levels = new JsonObject();
-        JsonObject x3 = stackForm(1.0D, 0.072D);
-        levels.add("x3", x3);
+        levels.add("x3", kaiokenLevel(2, 0.072D));
         Path file = tempDir.resolve("forms/kaioken.json");
         Files.createDirectories(file.getParent());
-        Files.writeString(file, file("kaioken", levels).toString());
+        String pristine = file("kaioken", levels).toString();
+        Files.writeString(file, pristine);
+        loadConfig(true, 120.0D, 300.0D);
 
         StackEconomyPatch.patchFile(file, 2.0D);
 
         String afterFirst = Files.readString(file);
         assertTrue(Files.exists(file.resolveSibling("kaioken.json.bak")),
                 "the pristine file is backed up once");
+        assertEquals(pristine, Files.readString(file.resolveSibling(
+                "kaioken.json.bak")),
+                "the backup keeps the pristine first state");
+
         StackEconomyPatch.patchFile(file, 2.0D);
         assertEquals(afterFirst, Files.readString(file),
                 "a second pass must be byte-stable");
-        assertEquals(file("kaioken", levels).toString(),
-                Files.readString(file.resolveSibling("kaioken.json.bak")),
-                "the backup keeps the pristine first state");
     }
 
     private static List<String> asList(JsonObject form) {

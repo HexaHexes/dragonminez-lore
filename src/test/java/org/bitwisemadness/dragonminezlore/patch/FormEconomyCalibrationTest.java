@@ -2,6 +2,7 @@ package org.bitwisemadness.dragonminezlore.patch;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -142,5 +143,90 @@ class FormEconomyCalibrationTest {
         assertEquals(1, FormEconomyCalibration.runtimeRegen(1132, 3600.0),
                 "a floor slower than any pool still floors at one point "
                         + "per second");
+    }
+
+    @Test
+    void theAnchorSplitMatchesTheApprovedFrame() {
+        FormEconomyCalibration.AnchorStats classic =
+                FormEconomyCalibration.anchorStats(71);
+        assertEquals(71.0D, classic.vit(), EPS,
+                "VIT shares ENE's 15 percent share");
+        assertEquals(71.0D * 10.0D / 15.0D, classic.res(), EPS,
+                "RES takes its 10 percent share");
+        assertEquals(71.0D / 0.15D * 0.30D, classic.str(), EPS,
+                "STR takes its 30 percent share");
+        assertTrue(FormEconomyCalibration.anchorOffense(classic) > 0.0D);
+    }
+
+    @Test
+    void theSecondaryRatiosAtTheClassicAnchor() {
+        FormEconomyCalibration.AnchorStats classic =
+                FormEconomyCalibration.anchorStats(71);
+        double healthPool = FormEconomyCalibration.healthPool(71.0D);
+        assertEquals(147.8D, healthPool, EPS,
+                "20 + 1.8 x VIT at the classic anchor");
+        assertEquals(1.0D, FormEconomyCalibration
+                .secondaryRatio(classic, healthPool), EPS,
+                "health's pool x 1.5 denominator keeps the ratio at 1");
+        double staminaPool = FormEconomyCalibration.staminaPool(
+                classic.res());
+        assertEquals((20.0D + 71.0D * 10.0D / 15.0D) * 1.6D, staminaPool,
+                EPS, "(20 + RES) x 1.6");
+        assertTrue(FormEconomyCalibration.secondaryRatio(classic,
+                staminaPool) > 1.0D,
+                "the tighter stamina denominator lifts the ratio - the "
+                        + "solve must include it");
+    }
+
+    @Test
+    void theClassicHealthSolveLandsInTheBand() {
+        FormEconomyCalibration.AnchorStats classic =
+                FormEconomyCalibration.anchorStats(71);
+        double pool = FormEconomyCalibration.healthPool(classic.vit());
+        double regenRaw = FormEconomyCalibration.healthRegenRaw(
+                classic.vit());
+        double ratio = FormEconomyCalibration.secondaryRatio(classic, pool);
+
+        double floored = FormEconomyCalibration.solveSecondaryDrain(pool,
+                regenRaw, ratio, 120.0D, 300.0D, 10.0D);
+        assertEquals(1.492667D, floored, EPS,
+                "the shipped-floor HP solve at the classic anchor");
+        double flooredHold = FormEconomyCalibration
+                .achievedSecondaryHold(floored, pool, regenRaw, ratio,
+                        300.0D, 10.0D);
+        assertTrue(flooredHold >= 100.0D && flooredHold <= 160.0D,
+                "the integer band around 120, got " + flooredHold);
+
+        double stock = FormEconomyCalibration.solveSecondaryDrain(pool,
+                regenRaw, ratio, 120.0D, 0.0D, 10.0D);
+        double stockHold = FormEconomyCalibration.achievedSecondaryHold(
+                stock, pool, regenRaw, ratio, 0.0D, 10.0D);
+        assertTrue(stockHold >= 100.0D && stockHold <= 160.0D,
+                "with the floor off the regen coupling is part of the "
+                        + "solve, got " + stockHold);
+    }
+
+    @Test
+    void theStaminaSolveBeatsTheCoupledRegen() {
+        FormEconomyCalibration.AnchorStats classic =
+                FormEconomyCalibration.anchorStats(71);
+        double pool = FormEconomyCalibration.staminaPool(classic.res());
+        double regenRaw = FormEconomyCalibration.staminaRegenRaw(
+                classic.vit(), classic.res());
+        assertEquals(3.607D, regenRaw, EPS,
+                "(12 + VIT x 0.045 + RES x 0.06) / 5");
+        double ratio = FormEconomyCalibration.secondaryRatio(classic, pool);
+
+        for (double fill : new double[] {0.0D, 300.0D}) {
+            double solved = FormEconomyCalibration.solveSecondaryDrain(pool,
+                    regenRaw, ratio, 120.0D, fill, 50.0D);
+            double hold = FormEconomyCalibration.achievedSecondaryHold(
+                    solved, pool, regenRaw, ratio, fill, 50.0D);
+            assertTrue(hold >= 100.0D && hold <= 160.0D,
+                    "fill " + fill + " must land in the band, got " + hold);
+            assertTrue(solved > 0.0D,
+                    "the solve is always positive - the pool-percent "
+                            + "floor alone never reaches the target");
+        }
     }
 }

@@ -8,12 +8,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.bitwisemadness.dragonminezlore.DragonMineZLore;
+import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 
 /**
  * The stack half of the form-economy category (issue #28): the kaioken
@@ -29,9 +32,20 @@ import org.bitwisemadness.dragonminezlore.DragonMineZLore;
  * the design's SSJ grade-1 anchor row (the anchor's own multiplier is
  * read from the live race config at patch time, falling back to the
  * stock 2.0). At the anchor the composed law lands on exactly N x - the
- * integer round included. The levels' own HP burn ({@code healthDrain})
- * is zeroed: the xN ki burden <em>is</em> kaioken's whole calibration
- * (owner ruling - the separate HP-drain solve was withdrawn).</p>
+ * integer round included.</p>
+ *
+ * <p><b>Unstacked holds (owner ruling).</b> The {@code formHoldSeconds}
+ * target covers every form's own drain measured unstacked at mastery 0,
+ * stack forms included - so each stack form's primary resource (ki for
+ * UI/UE, health for kaioken/overclock, stamina for mimicry) is solved
+ * against its unlock window's anchor through the same calibration as the
+ * racial forms. The secondary laws differ from the ki law (a
+ * {@code pool x 0.005} constant instead of the {@code max(1, ...)}
+ * floor, an offense ratio over {@code pool x 1.5}, and a regen coupling
+ * that scales with the active drain), and the solves evaluate the exact
+ * runtime law to land inside the tolerance band. Kaioken's HP burn is
+ * overwritten by its solve - the derivation, not the stock values, is
+ * what ships.</p>
  *
  * <p><b>The matrix.</b> Enforcement rides DMZ's own
  * {@code incompatibleWith} list ({@code group.form} entries, checked
@@ -175,8 +189,9 @@ final class StackEconomyPatch {
     }
 
     /**
-     * The correction: mastery table, kaioken's xN series, and the matrix
-     * for the groups the design rules on.
+     * The correction: mastery table, the form's own unstacked hold solve,
+     * kaioken's xN series, and the matrix for the groups the design rules
+     * on.
      *
      * @param root            the parsed stack file
      * @param anchorMultiplier the anchor base form's stackDrainMultiplier
@@ -188,18 +203,28 @@ final class StackEconomyPatch {
         if (group == null || forms == null) {
             return false;
         }
+        Map<String, FormEconomyPatch.FormRef> index = new HashMap<>();
+        for (Map.Entry<String, JsonElement> entry : forms.entrySet()) {
+            if (entry.getValue().isJsonObject()) {
+                JsonObject form = entry.getValue().getAsJsonObject();
+                index.put(group + "." + entry.getKey(),
+                        new FormEconomyPatch.FormRef(
+                                FormEconomyPatch.text(form, "sagaRequisite"),
+                                FormEconomyPatch.text(form, "formRequisite")));
+            }
+        }
         List<String> excluded = matrixFor(group);
         boolean changed = false;
-        for (java.util.Map.Entry<String, JsonElement> entry :
-                forms.entrySet()) {
+        for (Map.Entry<String, JsonElement> entry : forms.entrySet()) {
             if (!entry.getValue().isJsonObject()) {
                 continue;
             }
             JsonObject form = entry.getValue().getAsJsonObject();
             String key = group + "." + entry.getKey();
             changed |= FormEconomyPatch.applyMastery(form, key);
+            changed |= correctOwnDrain(form, key, index);
             if ("kaioken".equals(group)) {
-                changed |= correctKaioken(form, entry.getKey(),
+                changed |= correctKaiokenMultiplier(form, entry.getKey(),
                         anchorMultiplier);
             }
             if (excluded != null) {
@@ -210,35 +235,146 @@ final class StackEconomyPatch {
     }
 
     /**
-     * One kaioken level: the xN multiplier and the zeroed HP burn.
+     * The unstacked hold solve (owner ruling: the 120 s target covers
+     * stack forms' own drains, measured unstacked at mastery 0): the
+     * form's primary resource - ki when it drains ki, else health, else
+     * stamina - is solved against its unlock window's anchor through the
+     * same calibration the racial forms use. The secondary resources of a
+     * ki-primary form (UI/UE's stamina) are left at stock: their pool-
+     * percent floor can never catch the solved ki drain (the floor term
+     * is {@code pool x 0.005} against the ki target's
+     * {@code pool x 0.0083 + regen}, and the stamina pool runs ~0.71 of
+     * the ki pool), so the ki side binds and the form lands on target.
+     *
+     * @param form  one stack form's JSON object
+     * @param key   {@code group.form}
+     * @param index the file's own form index for the requisite chain
+     * @return whether anything changed
+     */
+    static boolean correctOwnDrain(JsonObject form, String key,
+            Map<String, FormEconomyPatch.FormRef> index) {
+        double energy = number(form, "energyDrain");
+        double health = number(form, "healthDrain");
+        double stamina = number(form, "staminaDrain");
+        if (energy <= 0.0D && health <= 0.0D && stamina <= 0.0D) {
+            return false;
+        }
+        double hold = ServerConfig.formHoldSeconds();
+        double fill = ServerConfig.regenFillSeconds();
+        if (energy > 0.0D) {
+            Integer expected = expectedEne(form, key, index);
+            if (expected == null) {
+                return false;
+            }
+            return put(form, "energyDrain", FormEconomyCalibration
+                    .solveEnergyDrain(expected, hold, fill));
+        }
+        Integer expected = expectedEne(form, key, index);
+        if (expected == null) {
+            return false;
+        }
+        FormEconomyCalibration.AnchorStats stats =
+                FormEconomyCalibration.anchorStats(expected);
+        if (health > 0.0D) {
+            double pool = FormEconomyCalibration.healthPool(stats.vit());
+            double ratio = FormEconomyCalibration.secondaryRatio(stats,
+                    pool);
+            return put(form, "healthDrain", FormEconomyCalibration
+                    .solveSecondaryDrain(pool,
+                            FormEconomyCalibration
+                                    .healthRegenRaw(stats.vit()),
+                            ratio, hold, fill, 10.0D));
+        }
+        if (stamina > 0.0D) {
+            double pool = FormEconomyCalibration.staminaPool(stats.res());
+            double ratio = FormEconomyCalibration.secondaryRatio(stats,
+                    pool);
+            return put(form, "staminaDrain", FormEconomyCalibration
+                    .solveSecondaryDrain(pool,
+                            FormEconomyCalibration.staminaRegenRaw(
+                                    stats.vit(), stats.res()),
+                            ratio, hold, fill, 50.0D));
+        }
+        return false;
+    }
+
+    /**
+     * The unlock window's expected ENE: the file's own gate chain first
+     * (own saga, then formRequisite), then the approved era guesses,
+     * then the superforms skill ladder for skill-gated roots (kaioken,
+     * overclock, mimicry).
+     *
+     * @param form  the form being solved
+     * @param key   {@code group.form}
+     * @param index the file's own form index
+     * @return the expected ENE, or null when nothing resolves
+     */
+    private static Integer expectedEne(JsonObject form, String key,
+            Map<String, FormEconomyPatch.FormRef> index) {
+        Integer expected = FormEconomyPatch.resolveExpected(key, index,
+                new HashSet<>(), 0);
+        if (expected == null) {
+            double skill = number(form, "unlockOnSkillLevel");
+            String saga = FormEconomyCalibration
+                    .skillSaga((int) Math.round(skill));
+            if (saga != null) {
+                expected = FormEconomyCalibration.SAGA_ENE.get(saga);
+            }
+        }
+        if (expected == null) {
+            DragonMineZLore.LOGGER.warn("Stack drain for {} resolves "
+                    + "nowhere - left at stock", key);
+        }
+        return expected;
+    }
+
+    /**
+     * One kaioken level: the xN multiplier. The level's HP burn is
+     * owned by the health solve above - the derivation overwrites the
+     * stock values (the owner's xN ruling and the unstacked-hold ruling
+     * together).
      *
      * @param form      one level's JSON object
      * @param level     the level's form key ({@code x2} .. {@code x20})
      * @param anchorMultiplier the anchor base form's stackDrainMultiplier
      * @return whether anything changed
      */
-    static boolean correctKaioken(JsonObject form, String level,
+    static boolean correctKaiokenMultiplier(JsonObject form, String level,
             double anchorMultiplier) {
         Integer multiple = FormEconomyCalibration.KAIOKEN_LEVELS.get(level);
         if (multiple == null) {
             return false;
         }
-        boolean changed = false;
         double desired = FormEconomyCalibration
                 .kaiokenStackMultiplier(multiple, anchorMultiplier);
-        JsonElement multiplier = form.get("stackDrainMultiplier");
-        if (multiplier == null || !multiplier.isJsonPrimitive()
-                || Math.abs(multiplier.getAsDouble() - desired) >= EPSILON) {
-            form.addProperty("stackDrainMultiplier", desired);
-            changed = true;
+        return put(form, "stackDrainMultiplier", desired);
+    }
+
+    private static double number(JsonObject form, String field) {
+        JsonElement value = form.get(field);
+        if (value == null || !value.isJsonPrimitive()) {
+            return 0.0D;
         }
-        JsonElement health = form.get("healthDrain");
-        if (health != null && health.isJsonPrimitive()
-                && health.getAsDouble() != 0.0D) {
-            form.addProperty("healthDrain", 0.0D);
-            changed = true;
+        try {
+            return value.getAsDouble();
+        } catch (RuntimeException notANumber) {
+            return 0.0D;
         }
-        return changed;
+    }
+
+    private static boolean put(JsonObject form, String field, double value) {
+        JsonElement current = form.get(field);
+        if (current != null && current.isJsonPrimitive()) {
+            try {
+                if (Math.abs(current.getAsDouble() - value) < EPSILON) {
+                    return false;
+                }
+            } catch (RuntimeException notANumber) {
+                // Fall through: the approved value replaces garbage.
+            }
+        }
+        form.addProperty(field, value);
+        return true;
     }
 
     /**

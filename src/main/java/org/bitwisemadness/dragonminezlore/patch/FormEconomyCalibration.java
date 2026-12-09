@@ -176,6 +176,260 @@ public final class FormEconomyCalibration {
     }
 
     /**
+     * The approved spend split (research assumption A3): STR 30 / SKP 20 /
+     * RES 10 / VIT 15 / PWR 10 / ENE 15 percent of the parity budget.
+     * VIT shares ENE's 15 percent (so {@code vit = ene}) and RES takes
+     * 10/15 of it - which is what the stamina/health solves need.
+     *
+     * @param expectedEne the parity-curve ENE at the unlock story point
+     * @return the anchor's six stats
+     */
+    public static AnchorStats anchorStats(int expectedEne) {
+        double total = expectedEne / 0.15D;
+        return new AnchorStats(0.30D * total, 0.20D * total, 0.10D * total,
+                0.15D * total, 0.10D * total, expectedEne);
+    }
+
+    /**
+     * One era's parity-skeleton stats (warrior frame, A3 split).
+     *
+     * @param str strength
+     * @param skp strike power
+     * @param res resistance
+     * @param vit vitality
+     * @param pwr power
+     * @param ene energy
+     */
+    public record AnchorStats(double str, double skp, double res, double vit,
+            double pwr, double ene) {
+    }
+
+    /**
+     * The gear-free offense at the anchor: DMZ's three NoBonus damage
+     * terms (warrior scalings, release pinned to 50 by the Q1 ruling).
+     * The secondary drain laws divide this by {@code pool x 1.5} (the ki
+     * law divides by {@code pool x 5}, which keeps the ki ratio at 1).
+     *
+     * @param stats the anchor stats
+     * @return melee + strike + ki, no bonuses
+     */
+    public static double anchorOffense(AnchorStats stats) {
+        double release = 0.5D;
+        double melee = 1.0D + stats.str() * 1.4D * release;
+        double strike = 1.0D + (stats.skp() * 1.0D
+                + stats.str() * 1.4D * 0.25D) * release;
+        double ki = stats.pwr() * 0.5D * release;
+        return melee + strike + ki;
+    }
+
+    /**
+     * The health pool at the anchor ({@code 20 + VIT x VIT_scaling},
+     * gear- and bonus-free).
+     *
+     * @param vit anchor vitality
+     * @return max health
+     */
+    public static double healthPool(double vit) {
+        return 20.0D + 1.8D * vit;
+    }
+
+    /**
+     * The stamina pool at the anchor ({@code (20 + RES) x STM_scaling},
+     * gear- and bonus-free).
+     *
+     * @param res anchor resistance
+     * @return max stamina
+     */
+    public static double staminaPool(double res) {
+        return (20.0D + res) * 1.6D;
+    }
+
+    /**
+     * The raw health regen at the anchor
+     * ({@code (baseHp5 + VIT x hp5VitScaling) / 5}, all supplements 1).
+     *
+     * @param vit anchor vitality
+     * @return points per second before the drain coupling and the floor
+     */
+    public static double healthRegenRaw(double vit) {
+        return (1.75D + vit * 0.06D) / 5.0D;
+    }
+
+    /**
+     * The raw stamina regen at the anchor
+     * ({@code (baseSp5 + VIT x 0.045 + RES x 0.06) / 5} - DMZ resolves
+     * the Sp5 VIT term against the class's Sp5 STM scaling - all
+     * supplements 1).
+     *
+     * @param vit anchor vitality
+     * @param res anchor resistance
+     * @return points per second before the drain coupling and the floor
+     */
+    public static double staminaRegenRaw(double vit, double res) {
+        return (12.0D + vit * 0.045D + res * 0.06D) / 5.0D;
+    }
+
+    /**
+     * The secondary drain law ({@code StatsData.getEffectiveStaminaDrain}
+     * / {@code getEffectiveHealthDrain}, mastery 0): {@code E x ratio +
+     * pool x 0.005} - unlike the ki law there is no {@code max(1, ...)}
+     * floor, but a constant pool-percent term instead.
+     *
+     * @param energy the form's stamina/health drain field
+     * @param pool   the resource pool
+     * @param ratio  {@code max(1, offense / max(1, pool x 1.5))}
+     * @return whole points per second
+     */
+    public static int secondaryDrain(double energy, double pool,
+            double ratio) {
+        return (int) Math.round(Math.max(0.0D, energy) * ratio
+                + pool * 0.005D);
+    }
+
+    /**
+     * The ratio term of the secondary laws at the anchor.
+     *
+     * @param stats the anchor stats
+     * @param pool  the resource pool the drain hits
+     * @return {@code max(1, offense / max(1, pool x 1.5))}
+     */
+    public static double secondaryRatio(AnchorStats stats, double pool) {
+        return Math.max(1.0D,
+                anchorOffense(stats) / Math.max(1.0D, pool * 1.5D));
+    }
+
+    /**
+     * Solve a secondary drain (issue #33/owner ruling: the 120 s hold
+     * covers stack forms' own drains, measured unstacked at mastery 0).
+     *
+     * <p>Two couplings make this harder than the ki solve: DMZ's regen
+     * for health/stamina is scaled down by the active drain
+     * ({@code x max(0, 1 - E / 10)} for health, {@code / 50} for
+     * stamina) before the ceil, and the result is an integer - so the
+     * solve evaluates a candidate set (the plain fixed point, plateau
+     * boundaries where the ceil steps) against the exact runtime law and
+     * keeps the hold closest to the target.</p>
+     *
+     * @param pool            the resource pool
+     * @param regenRaw        the anchor's raw regen (supplements 1)
+     * @param ratio           the law's ratio term
+     * @param holdSeconds     the {@code formHoldSeconds} target
+     * @param fillSeconds     the {@code regenFillSeconds} floor (0 = none)
+     * @param couplingDivisor the regen drain-coupling divisor (10 health,
+     *                        50 stamina)
+     * @return the drain field value to write (6-decimal rounded)
+     */
+    public static double solveSecondaryDrain(double pool, double regenRaw,
+            double ratio, double holdSeconds, double fillSeconds,
+            double couplingDivisor) {
+        double floorRate = pool * 0.005D;
+        double netTarget = pool / holdSeconds;
+        double cap = fillSeconds > 0.0D ? pool / fillSeconds
+                : Double.POSITIVE_INFINITY;
+        java.util.LinkedHashSet<Double> candidates = new java.util.LinkedHashSet<>();
+        addPlainCandidates(candidates, netTarget, floorRate, ratio,
+                regenRaw, cap);
+        addBoundaryCandidates(candidates, regenRaw, couplingDivisor);
+        double best = Double.POSITIVE_INFINITY;
+        double bestHold = Double.POSITIVE_INFINITY;
+        for (double energy : candidates) {
+            double hold = achievedSecondaryHold(energy, pool, regenRaw,
+                    ratio, fillSeconds, couplingDivisor);
+            double distance = Math.abs(hold - holdSeconds);
+            if (distance < bestHold - 1.0E-9D
+                    || (Math.abs(distance - bestHold) < 1.0E-9D
+                            && energy < best)) {
+                best = energy;
+                bestHold = distance;
+            }
+        }
+        return Double.isInfinite(best) ? 0.0D : best;
+    }
+
+    /** The plain fixed-point candidates (uncoupled and one full step). */
+    private static void addPlainCandidates(java.util.Set<Double> out,
+            double netTarget, double floorRate, double ratio,
+            double regenRaw, double cap) {
+        for (double regen : new double[] {
+                Math.ceil(Math.min(regenRaw, cap)), 1.0D}) {
+            double energy = (netTarget + regen - floorRate) / ratio;
+            if (energy > 0.0D) {
+                out.add(round6(energy));
+            }
+        }
+    }
+
+    // Plateau boundaries where the coupled regen crosses an integer,
+    // sampled on the 6-decimal grid the shipped value lives on - one
+    // step either side, because rounding can land on the ceil itself.
+    private static void addBoundaryCandidates(java.util.Set<Double> out,
+            double regenRaw, double couplingDivisor) {
+        int maxStep = (int) Math.ceil(regenRaw);
+        for (int step = 1; step < maxStep; step++) {
+            double boundary = round6(couplingDivisor
+                    * (1.0D - step / regenRaw));
+            if (boundary <= 0.0D) {
+                continue;
+            }
+            out.add(boundary);
+            out.add(round6(boundary + 1.0E-6D));
+            if (boundary > 1.0E-6D) {
+                out.add(round6(boundary - 1.0E-6D));
+            }
+        }
+    }
+
+    private static double round6(double value) {
+        return Math.round(value * 1.0E6D) / 1.0E6D;
+    }
+
+    /**
+     * The hold a secondary drain value actually achieves - the exact
+     * runtime law: rounded drain, drain-coupled and floor-capped ceiled
+     * regen, integer net (exposed for the suite's band assertions).
+     *
+     * @param energy           the drain field value
+     * @param pool             the resource pool
+     * @param regenRaw         the anchor's raw regen
+     * @param ratio            the law's ratio term
+     * @param fillSeconds      the regen floor knob (0 = none)
+     * @param couplingDivisor  the coupling divisor (10 health, 50 stamina)
+     * @return hold in seconds ({@code Infinity} when the net is not positive)
+     */
+    public static double achievedSecondaryHold(double energy, double pool,
+            double regenRaw, double ratio, double fillSeconds,
+            double couplingDivisor) {
+        int drain = secondaryDrain(energy, pool, ratio);
+        double coupled = regenRaw
+                * Math.max(0.0D, 1.0D - energy / couplingDivisor);
+        double cap = fillSeconds > 0.0D ? pool / fillSeconds
+                : Double.POSITIVE_INFINITY;
+        int regen = (int) Math.ceil(Math.min(coupled, cap));
+        int net = drain - regen;
+        return net > 0 ? pool / net : Double.POSITIVE_INFINITY;
+    }
+
+    /**
+     * The superforms skill ladder's era: kaioken, overclock and mimicry
+     * unlock on superforms skill levels 1-5, and the ladder's forms carry
+     * the saga gates (skill 1 = classic:46, 2 = saiyan:12, ... - read
+     * from the live config's superforms files).
+     *
+     * @param skillLevel the form's {@code unlockOnSkillLevel}
+     * @return the saga gate for that window, or null
+     */
+    public static String skillSaga(int skillLevel) {
+        return switch (skillLevel) {
+            case 1 -> "classic_saga:46";
+            case 2 -> "saiyan_saga:12";
+            case 3 -> "frieza_saga:10";
+            case 4 -> "buu_saga:1";
+            case 5 -> "buu_saga:35";
+            default -> null;
+        };
+    }
+
+    /**
      * The expected ki pool at the unlock stats (warrior frame:
      * {@code 20 + 1.5 x ENE}).
      *

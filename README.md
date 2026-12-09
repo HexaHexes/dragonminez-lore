@@ -185,15 +185,22 @@ and poise, which has no event, through a mixin on
 `TickHandler.regeneratePoise`, all four behind the knobs above. The
 mastery family table ships its differing rows as data (grade 1's
 over-grow, the mastered-SSJ/kaioken/ultimate reversals, ultimate's
-cap); kaioken's levels carry the ruling's xN burden - each
-`stackDrainMultiplier` derives as `N / anchor` so the composed drain
-lands on exactly N times the no-stack total at the anchor, with the HP
-burn zeroed because the xN ki drain is the whole calibration; and the
-stack matrix writes `incompatibleWith` rows so god-ki enhancement
-stacks with mortal forms only (SSG/Blue and the Limit Breaker excluded
-by name) while ultimate, UI and UE refuse their lore-illegal bases -
-every removed combination is logged at boot as the design's removal
-list.
+cap). The hold target covers every form measured unstacked at mastery 0
+- stack forms included: each stack form's primary resource (ki for
+UI/UE, health for kaioken and overclock, stamina for mimicry) re-solves
+against its unlock window's anchor through the same calibration as the
+racial forms, with DMZ's secondary laws (the pool-percent floor, the
+offense ratio, the regen-drain coupling) solved exactly; UI/UE's
+stamina stays at stock because the pool-percent floor can never catch
+the solved ki drain. Kaioken's levels additionally carry the ruling's
+xN burden - each `stackDrainMultiplier` derives as `N / anchor` so the
+composed drain lands on exactly N times the no-stack total at the
+anchor, and each level's HP burn is overwritten by its unstacked-hold
+solve; and the stack matrix writes `incompatibleWith` rows so god-ki
+enhancement stacks with mortal forms only (SSG/Blue and the Limit
+Breaker excluded by name) while ultimate, UI and UE refuse their
+lore-illegal bases - every removed combination is logged at boot as the
+design's removal list.
 
 ## Credits
 
