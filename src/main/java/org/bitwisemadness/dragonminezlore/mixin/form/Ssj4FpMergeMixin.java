@@ -75,8 +75,8 @@ public final class Ssj4FpMergeMixin {
      * @return whether the stance matches
      */
     @Redirect(method = "needs", remap = false, at = @At(value = "INVOKE",
-            target = "java/lang/String.equals(Ljava/lang/String;)Z"))
-    private static boolean lore$mapFpStance(String self, String other) {
+            target = "java/lang/String.equals(Ljava/lang/Object;)Z"))
+    private static boolean lore$mapFpStance(String self, Object other) {
         if ("supersaiyan4fp".equals(other)) {
             return "supersaiyan4".equals(self);
         }
