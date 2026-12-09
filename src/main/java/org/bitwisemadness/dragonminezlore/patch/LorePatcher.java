@@ -36,7 +36,8 @@ public final class LorePatcher {
     private static final List<PatchModule> MODULES = List.of(
             new TournamentStatsPatch(), new HitsToKillPatch(),
             new LimitBreakerDonorsPatch(), new FormEconomyPatch(),
-            new DaimaLimitBreakerPatch(), new Ssj5ScrubPatch());
+            new DaimaLimitBreakerPatch(), new LimitBreakerVisualsPatch(),
+            new Ssj5ScrubPatch());
 
     private LorePatcher() {
     }
