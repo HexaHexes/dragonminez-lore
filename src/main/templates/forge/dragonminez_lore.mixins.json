@@ -8,6 +8,7 @@
     "client.ClientStatsEventsBlockMixin",
     "combat.CombatEventCompositionMixin",
     "combat.PlayerAttackCooldownMixin",
+    "stats.PoiseRegenMixin",
     "stats.StatsDataDefenseMixin"
   ],
   "injectors": {

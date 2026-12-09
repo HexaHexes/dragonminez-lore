@@ -96,6 +96,19 @@ public final class ServerConfig {
     /** Server key: per-material per-slot armor share, percent points (issue #23). */
     public static final String ARMOR_PERCENTS_KEY = "armorPercents";
 
+    /** Server key: write the calibrated form drains (issue #28). */
+    public static final String PATCH_FORM_ECONOMY_KEY = "patchFormEconomy";
+
+    /** Server key: the target form hold time in seconds (issue #28). */
+    public static final String FORM_HOLD_SECONDS_KEY = "formHoldSeconds";
+
+    /** Server key: passive HP/Ki/Stamina fill floor in seconds (issue #28). */
+    public static final String REGEN_FILL_SECONDS_KEY = "regenFillSeconds";
+
+    /** Server key: passive poise fill floor in seconds (issue #28). */
+    public static final String POISE_REGEN_FILL_SECONDS_KEY =
+            "poiseRegenFillSeconds";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -348,6 +361,49 @@ public final class ServerConfig {
                                     && ((String) value).matches(
                                             "[^=]+:\\w+=\\d+(\\.\\d+)?"));
 
+    /** Whether the calibrated form drains are written (default on, issue #28). */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> PATCH_FORM_ECONOMY =
+            SERVER.comment("Issue #28: write this mod's calibrated per-form "
+                            + "energyDrain (each draining form holds ~"
+                            + "formHoldSeconds at its unlock stats, never "
+                            + "passively forever). false = DMZ's stock "
+                            + "drains, including forms that sustain "
+                            + "indefinitely.")
+                    .define(PATCH_FORM_ECONOMY_KEY, true);
+
+    /** The target form hold in seconds (default 120, issue #28). */
+    public static final ForgeConfigSpec.ConfigValue<Double> FORM_HOLD_SECONDS =
+            SERVER.comment("The owner's hold target (issue #28): every "
+                            + "draining form's energyDrain derives from this "
+                            + "at the unlock stats, mastery 0. The drain and "
+                            + "regen are whole points per second, so holds "
+                            + "land in an integer band around the target "
+                            + "(the posted table's hold column shows the "
+                            + "achieved value per form).")
+                    .defineInRange(FORM_HOLD_SECONDS_KEY, 120.0D, 30.0D,
+                            600.0D);
+
+    /** Passive HP/Ki/Stamina fill floor in seconds (default 300, issue #28). */
+    public static final ForgeConfigSpec.ConfigValue<Double> REGEN_FILL_SECONDS =
+            SERVER.comment("Passive floor (issue #28): health, ki and "
+                            + "stamina regenerate at most pool/this per "
+                            + "second - the trickle players supplement with "
+                            + "skills and items. 0 = stock DMZ rates. The "
+                            + "form derivation reads this knob, so lowering "
+                            + "the floor does not shorten form holds.")
+                    .defineInRange(REGEN_FILL_SECONDS_KEY, 300.0D, 0.0D,
+                            3600.0D);
+
+    /** Passive poise fill floor in seconds (default 60, issue #28). */
+    public static final ForgeConfigSpec.ConfigValue<Double> POISE_REGEN_FILL_SECONDS =
+            SERVER.comment("Passive poise floor (issue #28): poise "
+                            + "regenerates at most pool/this per second "
+                            + "(stock is 10%/s - fill 10). Lower = the "
+                            + "guard-break recovery loop stretches; 0 = "
+                            + "stock.")
+                    .defineInRange(POISE_REGEN_FILL_SECONDS_KEY, 60.0D,
+                            0.0D, 3600.0D);
+
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
             SERVER.comment("Health for every tournament fighter; -1 keeps each file's "
@@ -532,6 +588,26 @@ public final class ServerConfig {
             }
         }
         return table;
+    }
+
+    /** Whether the calibrated form drains are written (default on, issue #28). */
+    public static boolean patchFormEconomy() {
+        return PATCH_FORM_ECONOMY.get();
+    }
+
+    /** The form-hold target in seconds (default 120, issue #28). */
+    public static double formHoldSeconds() {
+        return FORM_HOLD_SECONDS.get();
+    }
+
+    /** The passive HP/Ki/Stamina fill floor in seconds (default 300, issue #28). */
+    public static double regenFillSeconds() {
+        return REGEN_FILL_SECONDS.get();
+    }
+
+    /** The passive poise fill floor in seconds (default 60, issue #28). */
+    public static double poiseRegenFillSeconds() {
+        return POISE_REGEN_FILL_SECONDS.get();
     }
 
     /**
