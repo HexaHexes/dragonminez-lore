@@ -109,6 +109,9 @@ public final class ServerConfig {
     public static final String POISE_REGEN_FILL_SECONDS_KEY =
             "poiseRegenFillSeconds";
 
+    /** Server key: scrub DMZ Sparking's SSJ5 form entry (issue #32). */
+    public static final String PATCH_SSJ5_SCRUB_KEY = "patchSsj5Scrub";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -404,6 +407,16 @@ public final class ServerConfig {
                     .defineInRange(POISE_REGEN_FILL_SECONDS_KEY, 60.0D,
                             0.0D, 3600.0D);
 
+    /** Whether the SSJ5 entry is scrubbed from the AF group (default on, issue #32). */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> PATCH_SSJ5_SCRUB =
+            SERVER.comment("Issue #32: remove DMZ Sparking's ssj5 entry from "
+                            + "the AF group file (the group file itself "
+                            + "stays - dmzsparking's installer recreates "
+                            + "absent files, but leaves a present file "
+                            + "alone). false = SSJ5 ships as dmzsparking "
+                            + "shipped it.")
+                    .define(PATCH_SSJ5_SCRUB_KEY, true);
+
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
             SERVER.comment("Health for every tournament fighter; -1 keeps each file's "
@@ -608,6 +621,11 @@ public final class ServerConfig {
     /** The passive poise fill floor in seconds (default 60, issue #28). */
     public static double poiseRegenFillSeconds() {
         return POISE_REGEN_FILL_SECONDS.get();
+    }
+
+    /** Whether DMZ Sparking's SSJ5 entry is scrubbed (default on, issue #32). */
+    public static boolean patchSsj5Scrub() {
+        return PATCH_SSJ5_SCRUB.get();
     }
 
     /**

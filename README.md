@@ -202,6 +202,24 @@ Breaker excluded by name) while ultimate, UI and UE refuse their
 lore-illegal bases - every removed combination is logged at boot as the
 design's removal list.
 
+Two form-content corrections ride the same file (issues #32 and #33):
+
+| Knob | Default | Meaning |
+| --- | --- | --- |
+| `patchSsj5Scrub` | `true` | Remove DMZ Sparking's `ssj5` entry from the AF group file (`races/saiyan/forms/dmzsparking_af.json`). The group file itself stays - dmzsparking's installer recreates absent files from its jar but leaves a present file alone - and the group's skill and price records are untouched. Off = SSJ5 ships as dmzsparking shipped it. |
+
+The SSJ4 [D] Limit Breaker rides `patchFormEconomy` (the form-economy
+section above): the patcher materializes
+`supersaiyan.supersaiyan4daimalb` directly after its [D] base with
+GT4lb's unlock block (superforms skill 10 + [D]-base mastery 100), its
+capstone mastery rates, the five-SSG divine-infusion multipliers
+(2850 on str/skp/pwr/def, maxStats 2.0), the `transf.daima` animation
+and the hold-calibrated drain - and the new form joins the stack
+matrix's SSJ4 exclusions. Its display name ships as a lang key inside
+the mod jar (`SSJ4 [D] Limit Breaker`): display names resolve from
+lang, not config, and the prettified fallback can never render `[D]`.
+Off = no such form, the file stays byte-identical.
+
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).
