@@ -220,6 +220,13 @@ the mod jar (`SSJ4 [D] Limit Breaker`): display names resolve from
 lang, not config, and the prettified fallback can never render `[D]`.
 Off = no such form, the file stays byte-identical.
 
+Both Limit Breaker forms wear the god-ki look behind the same toggle:
+hair at the per-channel mix of the Daima SSJ4's and Super Saiyan God's
+colors, Super Saiyan God's outline shader, and - on the [D] Limit
+Breaker - Super Saiyan God's red eyes. The live configs are the source
+of truth (the mix is derived at patch time, not hardcoded), so the look
+tracks them; the GT Limit Breaker keeps its own eyes and fur.
+
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).
