@@ -237,6 +237,15 @@ form's drain anchor. Empty = leave the stock gates. The GT Limit
 Breaker's display name ships as a lang key too (`SSJ4 [GT] Limit
 Breaker`), matching its [D] sibling.
 
+`patchSsj4FpMerge` (default on) folds SSJ4 Full Power into SSJ4: the
+`oozaru.supersaiyan4fp` entry is deleted, the Limit Breaker's form
+requisite re-points at both SSJ4 forms, and the trial's two reads that
+would otherwise lock (mastery and stance) follow through a mixin -
+`fpLevel()`'s built-in fallback keeps the skill gate at 9 untouched. A
+resurrection attempt by dmzsparking's own form installer is re-scrubbed
+on the same boot under `patchMode = always`. Off = Full Power ships as
+stock.
+
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).

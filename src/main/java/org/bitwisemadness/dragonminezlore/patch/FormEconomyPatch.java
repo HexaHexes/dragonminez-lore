@@ -335,16 +335,34 @@ public final class FormEconomyPatch implements PatchModule {
             // guesses instead of leaving the form at stock - a gate this
             // table has not seen still resolves a plausible anchor.
         }
-        if (ref.reqs() != null && !ref.reqs().isBlank()) {
-            for (String req : ref.reqs().split(",")) {
-                Integer resolved = resolveExpected(req.trim(), index, seen,
-                        depth + 1);
-                if (resolved != null) {
-                    return resolved;
-                }
+        Integer chained = chainResolve(ref, index, seen, depth);
+        return chained != null ? chained
+                : FormEconomyCalibration.ROOT_ENE.get(key);
+    }
+
+    /**
+     * The formRequisite walk: each comma-separated target resolves in
+     * turn (the first hit wins), null when none resolve.
+     *
+     * @param ref   the form's gate facts
+     * @param index the race-wide index
+     * @param seen  cycle guard across the walk
+     * @param depth recursion guard
+     * @return the expected ENE from the chain, or null
+     */
+    private static Integer chainResolve(FormRef ref,
+            Map<String, FormRef> index, Set<String> seen, int depth) {
+        if (ref.reqs() == null || ref.reqs().isBlank()) {
+            return null;
+        }
+        for (String req : ref.reqs().split(",")) {
+            Integer resolved = resolveExpected(req.trim(), index, seen,
+                    depth + 1);
+            if (resolved != null) {
+                return resolved;
             }
         }
-        return FormEconomyCalibration.ROOT_ENE.get(key);
+        return null;
     }
 
     private static JsonObject readRoot(Path file) {

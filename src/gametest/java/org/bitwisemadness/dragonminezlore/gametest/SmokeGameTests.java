@@ -69,6 +69,16 @@ public final class SmokeGameTests {
         if (PlayerAttackHelper.getMeleeAnimationSpeed(1.0F) <= 0.0F) {
             throw new IllegalStateException("unexpected animation speed");
         }
+        // The SSJ4 FP merge mixin targets dmzsparking's MasterTrials,
+        // a lazily-loaded foreign class - force it so the target (and
+        // the mixin) apply here, not first at a live trial.
+        try {
+            Class.forName("com.yami.dmzsparking.form.MasterTrials");
+        } catch (ClassNotFoundException exception) {
+            throw new IllegalStateException(
+                    "MasterTrials must be on the gametest classpath",
+                    exception);
+        }
         helper.succeed();
     }
 }
