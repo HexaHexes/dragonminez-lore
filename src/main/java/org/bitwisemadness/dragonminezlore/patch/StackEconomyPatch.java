@@ -83,10 +83,11 @@ final class StackEconomyPatch {
             "godforms.supersaiyanblueevolved",
             "oozaru.supersaiyan4lb");
 
-    /** ultimate: no SSJ3/SSJ4 (the oozaru SSJ4 line included), no god line, no legendary line. */
+    /** ultimate: no SSJ3/SSJ4 (the oozaru SSJ4 line and the [D] Limit Breaker included), no god line, no legendary line. */
     static final List<String> ULTIMATE_EXCLUDED = List.of(
             "supersaiyan.supersaiyan3",
             "supersaiyan.supersaiyan4",
+            "supersaiyan.supersaiyan4daimalb",
             "oozaru.supersaiyan4",
             "oozaru.supersaiyan4fp",
             "oozaru.supersaiyan4lb",
@@ -100,7 +101,7 @@ final class StackEconomyPatch {
             "legendaryforms.ssjlegendary3",
             "legendaryforms.ssjlegendary4");
 
-    /** UI: no SSJ family form (grades, mastered, 2-4, the SSJ4 oozaru line), no legendary line; god forms allowed. */
+    /** UI: no SSJ family form (grades, mastered, 2-4, the SSJ4 oozaru line and the [D] Limit Breaker), no legendary line; god forms allowed. */
     static final List<String> UI_EXCLUDED = List.of(
             "ssgrades.supersaiyan",
             "ssgrades.supersaiyangrade2",
@@ -109,6 +110,7 @@ final class StackEconomyPatch {
             "supersaiyan.supersaiyan2",
             "supersaiyan.supersaiyan3",
             "supersaiyan.supersaiyan4",
+            "supersaiyan.supersaiyan4daimalb",
             "oozaru.supersaiyan4",
             "oozaru.supersaiyan4fp",
             "oozaru.supersaiyan4lb",
@@ -118,7 +120,7 @@ final class StackEconomyPatch {
             "legendaryforms.ssjlegendary3",
             "legendaryforms.ssjlegendary4");
 
-    /** UE: no SSJ family form, no god line (canon: UE replaces Blue); the legendary line stays allowed (flagged). */
+    /** UE: no SSJ family form (grades, mastered, 2-4, the SSJ4 oozaru line and the [D] Limit Breaker), no god line (canon: UE replaces Blue); the legendary line stays allowed (flagged). */
     static final List<String> UE_EXCLUDED = List.of(
             "ssgrades.supersaiyan",
             "ssgrades.supersaiyangrade2",
@@ -127,6 +129,7 @@ final class StackEconomyPatch {
             "supersaiyan.supersaiyan2",
             "supersaiyan.supersaiyan3",
             "supersaiyan.supersaiyan4",
+            "supersaiyan.supersaiyan4daimalb",
             "oozaru.supersaiyan4",
             "oozaru.supersaiyan4fp",
             "oozaru.supersaiyan4lb",
