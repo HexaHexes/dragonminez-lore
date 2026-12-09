@@ -252,12 +252,12 @@ class DaimaLimitBreakerPatchTest {
             String json = new String(stream.readAllBytes(),
                     StandardCharsets.UTF_8);
             JsonObject lang = JsonParser.parseString(json).getAsJsonObject();
-            assertEquals("SSJ4 [D] Limit Breaker", lang.get(
+            assertEquals("SSJ 4 [D] Limit Breaker", lang.get(
                     "race.dragonminez.saiyan.form.supersaiyan."
                             + "supersaiyan4daimalb").getAsString(),
                     "the fallback prettifier can never render [D] - the "
                             + "lang key is the display name");
-            assertEquals("SSJ4 [GT] Limit Breaker", lang.get(
+            assertEquals("SSJ 4 [GT] Limit Breaker", lang.get(
                     "race.dragonminez.saiyan.form.oozaru."
                             + "supersaiyan4lb").getAsString(),
                     "the GT variant's rename (owner directive) matches "
