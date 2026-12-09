@@ -14,10 +14,14 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  * The SSJ4 quest unlocks (owner directives): the unlock moment of both
  * SSJ4 forms shifts to their respective quest - SSJ4 [GT] to
  * {@code gt_saga:28} ("Super Saiyan 4", the Baby-arc breakthrough) and
- * SSJ4 [D] to the Daima saga's closing quest - replacing the
- * superforms-skill and mastery moment gates. The previous-form
- * requisite stays: it is a prerequisite, not a moment (you own the
- * earlier form long before the quest lands).
+ * SSJ4 [D] to the Daima saga's closing quest - replacing the mastery
+ * moment gate. The stock superforms-skill value stays put: the form
+ * list sorts by it ascending within a form type, so it doubles as the
+ * line's order key (zeroing it floated both SSJ4s to the front of
+ * their lines - owner report), and at story time the quest is still
+ * the binding gate (skill 8 lands long before GT/Daima). The
+ * previous-form requisite stays: it is a prerequisite, not a moment
+ * (you own the earlier form long before the quest lands).
  *
  * <p>The quest tokens are knobs ({@code ssj4GtQuest},
  * {@code ssj4DaimaQuest}; empty = leave the stock gates), and both
@@ -40,6 +44,18 @@ public final class Ssj4QuestUnlockPatch implements PatchModule {
     /** The [D] line's file (also carries the [D] Limit Breaker). */
     static final String SUPERSSAIYAN_PATH =
             "config/dragonminez/races/saiyan/forms/supersaiyan.json";
+
+    /**
+     * The stock {@code unlockOnSkillLevel} of both SSJ4s
+     * ({@code DefaultFormsFactory}: 8). The form list sorts by this
+     * value ascending within a form type (then by name), so it doubles
+     * as the line's order key: zeroing it floated both SSJ4s to the
+     * front of their lines (owner report). Kept at stock, the order is
+     * story-correct - SSJ Mastered 4, SSJ2 5, SSJ3 6, SSJ4 8, Limit
+     * Breaker 10 - and the quest remains the binding unlock at story
+     * time (skill 8 is reached long before the GT/Daima sagas).
+     */
+    static final double STOCK_SKILL_ORDER_KEY = 8.0D;
 
     Ssj4QuestUnlockPatch() {
     }
@@ -112,11 +128,13 @@ public final class Ssj4QuestUnlockPatch implements PatchModule {
         }
         JsonObject target = entry.getAsJsonObject();
         boolean changed = put(target, "sagaRequisite", quest);
-        changed |= put(target, "unlockOnSkillLevel", 0.0D);
+        changed |= put(target, "unlockOnSkillLevel",
+                STOCK_SKILL_ORDER_KEY);
         changed |= put(target, "unlockOnMastery", 0.0D);
         if (changed) {
             DragonMineZLore.LOGGER.info("SSJ4 quest unlock: {}.{} now "
-                    + "unlocks at {} (skill/mastery moment dropped, "
+                    + "unlocks at {} (quest gate set, mastery moment "
+                    + "dropped, stock skill kept as the list order key, "
                     + "form requisite kept)", group, form, quest);
         }
         return changed;

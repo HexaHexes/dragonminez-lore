@@ -16,8 +16,9 @@ import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Pins the SSJ4 quest unlocks (the owner's directives): each form's
- * saga gate becomes its quest, the skill/mastery moment gates are
- * dropped, the previous-form requisite stays, the pass is idempotent
+ * saga gate becomes its quest, the mastery moment gate is dropped, the
+ * stock skill value stays as the form list's order key, the
+ * previous-form requisite stays, the pass is idempotent
  * and backup-first, and the knobs gate the filesystem (empty = stock).
  */
 class Ssj4QuestUnlockPatchTest {
@@ -62,8 +63,8 @@ class Ssj4QuestUnlockPatchTest {
                 "gt_saga:28"), "the stock gates differ from the quest");
         assertEquals("gt_saga:28", gt.get("sagaRequisite").getAsString(),
                 "the quest becomes the gate");
-        assertEquals(0, gt.get("unlockOnSkillLevel").getAsInt(),
-                "the skill moment is dropped");
+        assertEquals(8, gt.get("unlockOnSkillLevel").getAsInt(),
+                "the stock skill stays - the form list's order key");
         assertEquals(0.0D, gt.get("unlockOnMastery").getAsDouble(), 0.0,
                 "the mastery moment is dropped");
         assertEquals("oozaru.goldenoozaru",
@@ -74,6 +75,23 @@ class Ssj4QuestUnlockPatchTest {
 
         assertFalse(Ssj4QuestUnlockPatch.correct(root, "supersaiyan4",
                 "gt_saga:28"), "a second pass must report no change");
+    }
+
+    @Test
+    void aZeroedSkillIsRestoredToTheOrderKey() {
+        JsonObject form = stockForm();
+        form.addProperty("unlockOnSkillLevel", 0);
+        JsonObject forms = new JsonObject();
+        forms.add("supersaiyan4", form);
+        JsonObject root = groupFile("oozaru", forms);
+
+        assertTrue(Ssj4QuestUnlockPatch.correct(root, "supersaiyan4",
+                "gt_saga:28"), "the quest gate still changes");
+        assertEquals(8, form.get("unlockOnSkillLevel").getAsInt(),
+                "a config zeroed by an older patch is corrected back "
+                        + "to the stock order key");
+        assertEquals("gt_saga:28",
+                form.get("sagaRequisite").getAsString());
     }
 
     @Test

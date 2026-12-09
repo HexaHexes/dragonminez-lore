@@ -85,7 +85,10 @@ it.
 
 Under `always` the patcher runs on every server start (under `once`,
 exactly once), after both source mods have written their configs for
-the boot. Before the first change to any
+the boot - and a final reload pushes the patched files into DMZ's live
+config, so first boots behave patched too (no restart needed) and the
+mid-phase form re-adds the source installers make never reach the
+menus. Before the first change to any
 file it copies the pristine bytes to a `.bak` beside it, and it never
 rewrites a file whose corrected values already stand - so a second
 boot is byte-stable, a later run never clobbers the original backup,
