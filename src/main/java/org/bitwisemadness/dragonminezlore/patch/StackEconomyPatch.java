@@ -254,48 +254,58 @@ final class StackEconomyPatch {
     static boolean correctOwnDrain(JsonObject form, String key,
             Map<String, FormEconomyPatch.FormRef> index) {
         double energy = number(form, "energyDrain");
-        double health = number(form, "healthDrain");
         double stamina = number(form, "staminaDrain");
-        if (energy <= 0.0D && health <= 0.0D && stamina <= 0.0D) {
+        double health = number(form, "healthDrain");
+        String primary = energy > 0.0D ? "energyDrain"
+                : stamina > 0.0D ? "staminaDrain"
+                : health > 0.0D ? "healthDrain" : defaultPrimary(key);
+        if (primary == null) {
             return false;
         }
         double hold = ServerConfig.formHoldSeconds();
         double fill = ServerConfig.regenFillSeconds();
-        if (energy > 0.0D) {
-            Integer expected = expectedEne(form, key, index);
-            if (expected == null) {
-                return false;
-            }
-            return put(form, "energyDrain", FormEconomyCalibration
-                    .solveEnergyDrain(expected, hold, fill));
-        }
         Integer expected = expectedEne(form, key, index);
         if (expected == null) {
             return false;
         }
         FormEconomyCalibration.AnchorStats stats =
                 FormEconomyCalibration.anchorStats(expected);
-        if (health > 0.0D) {
+        if ("energyDrain".equals(primary)) {
+            return put(form, "energyDrain", FormEconomyCalibration
+                    .solveEnergyDrain(expected, hold, fill));
+        }
+        if ("healthDrain".equals(primary)) {
             double pool = FormEconomyCalibration.healthPool(stats.vit());
-            double ratio = FormEconomyCalibration.secondaryRatio(stats,
-                    pool);
             return put(form, "healthDrain", FormEconomyCalibration
                     .solveSecondaryDrain(pool,
                             FormEconomyCalibration
                                     .healthRegenRaw(stats.vit()),
-                            ratio, hold, fill, 10.0D));
+                            FormEconomyCalibration.secondaryRatio(stats,
+                                    pool),
+                            hold, fill, 10.0D));
         }
-        if (stamina > 0.0D) {
-            double pool = FormEconomyCalibration.staminaPool(stats.res());
-            double ratio = FormEconomyCalibration.secondaryRatio(stats,
-                    pool);
-            return put(form, "staminaDrain", FormEconomyCalibration
-                    .solveSecondaryDrain(pool,
-                            FormEconomyCalibration.staminaRegenRaw(
-                                    stats.vit(), stats.res()),
-                            ratio, hold, fill, 50.0D));
-        }
-        return false;
+        double pool = FormEconomyCalibration.staminaPool(stats.res());
+        return put(form, "staminaDrain", FormEconomyCalibration
+                .solveSecondaryDrain(pool,
+                        FormEconomyCalibration.staminaRegenRaw(
+                                stats.vit(), stats.res()),
+                        FormEconomyCalibration.secondaryRatio(stats, pool),
+                        hold, fill, 50.0D));
+    }
+
+    /**
+     * The primary resource for a form whose stock drains are all zero:
+     * kaioken's HP burn was zeroed by the pre-ruling pass, and its
+     * identity is that burn - the derivation must still reach it.
+     *
+     * @param key {@code group.form}
+     * @return the primary drain field, or null when the form has no
+     *         drain identity to solve
+     */
+    private static String defaultPrimary(String key) {
+        int dot = key.indexOf('.');
+        String group = dot < 0 ? key : key.substring(0, dot);
+        return "kaioken".equals(group) ? "healthDrain" : null;
     }
 
     /**
