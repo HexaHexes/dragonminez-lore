@@ -2,6 +2,7 @@ package org.bitwisemadness.dragonminezlore.patch;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -189,7 +190,7 @@ class FormEconomyCalibrationTest {
 
         double floored = FormEconomyCalibration.solveSecondaryDrain(pool,
                 regenRaw, ratio, 120.0D, 300.0D, 10.0D);
-        assertEquals(1.492667D, floored, EPS,
+        assertEquals(0.761001D, floored, EPS,
                 "the shipped-floor HP solve at the classic anchor");
         double flooredHold = FormEconomyCalibration
                 .achievedSecondaryHold(floored, pool, regenRaw, ratio,
@@ -228,5 +229,60 @@ class FormEconomyCalibrationTest {
                     "the solve is always positive - the pool-percent "
                             + "floor alone never reaches the target");
         }
+    }
+
+    @Test
+    void theSkillLadderAnchorsX4BetweenTheSagas() {
+        assertEquals(71, FormEconomyCalibration.skillEne(1),
+                "skill 1 = the classic gate");
+        assertEquals(233, FormEconomyCalibration.skillEne(2),
+                "skill 2 = the saiyan gate");
+        assertEquals(514, FormEconomyCalibration.skillEne(3),
+                "kaioken x4 anchors between saiyan (233) and frieza "
+                        + "(1132) - the geometric midpoint");
+        assertTrue(FormEconomyCalibration.skillEne(3) > 233
+                && FormEconomyCalibration.skillEne(3) < 1132,
+                "strictly between the two sagas");
+        assertEquals(10122, FormEconomyCalibration.skillEne(4));
+        assertEquals(10122, FormEconomyCalibration.skillEne(5));
+        assertNull(FormEconomyCalibration.skillEne(99),
+                "levels outside the ladder resolve nowhere");
+    }
+
+    @Test
+    void everyAnchorSolvesIntoTheBand() {
+        for (int expectedEne : new int[] {71, 514, 1132, 10122}) {
+            FormEconomyCalibration.AnchorStats stats =
+                    FormEconomyCalibration.anchorStats(expectedEne);
+            double healthPool = FormEconomyCalibration
+                    .healthPool(stats.vit());
+            double staminaPool = FormEconomyCalibration
+                    .staminaPool(stats.res());
+            double healthRatio = FormEconomyCalibration.secondaryRatio(
+                    stats, healthPool);
+            double staminaRatio = FormEconomyCalibration.secondaryRatio(
+                    stats, staminaPool);
+            for (double fill : new double[] {0.0D, 300.0D}) {
+                assertBand(expectedEne, "health", fill, healthPool,
+                        FormEconomyCalibration.healthRegenRaw(stats.vit()),
+                        healthRatio, 10.0D);
+                assertBand(expectedEne, "stamina", fill, staminaPool,
+                        FormEconomyCalibration.staminaRegenRaw(stats.vit(),
+                                stats.res()),
+                        staminaRatio, 50.0D);
+            }
+        }
+    }
+
+    private static void assertBand(int expectedEne, String resource,
+            double fill, double pool, double regenRaw, double ratio,
+            double divisor) {
+        double solved = FormEconomyCalibration.solveSecondaryDrain(pool,
+                regenRaw, ratio, 120.0D, fill, divisor);
+        double hold = FormEconomyCalibration.achievedSecondaryHold(solved,
+                pool, regenRaw, ratio, fill, divisor);
+        assertTrue(hold >= 100.0D && hold <= 160.0D,
+                resource + " at ENE " + expectedEne + ", fill " + fill
+                        + " must land in the band, got " + hold);
     }
 }

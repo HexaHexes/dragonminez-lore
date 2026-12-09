@@ -115,7 +115,7 @@ class StackEconomyPatchTest {
         assertTrue(inBand(x2Hold),
                 "x2 unstacked must hold in the 100-160 s band, got "
                         + x2Hold);
-        assertEquals(1.492667D, x2.get("healthDrain").getAsDouble(), EPS,
+        assertEquals(0.761001D, x2.get("healthDrain").getAsDouble(), EPS,
                 "the classic-anchor HP solve at the shipped floor");
 
         assertEquals(1.0D, unknown.get("stackDrainMultiplier").getAsDouble(),

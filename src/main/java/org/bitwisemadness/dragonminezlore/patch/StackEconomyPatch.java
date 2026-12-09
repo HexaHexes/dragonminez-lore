@@ -324,12 +324,8 @@ final class StackEconomyPatch {
         Integer expected = FormEconomyPatch.resolveExpected(key, index,
                 new HashSet<>(), 0);
         if (expected == null) {
-            double skill = number(form, "unlockOnSkillLevel");
-            String saga = FormEconomyCalibration
-                    .skillSaga((int) Math.round(skill));
-            if (saga != null) {
-                expected = FormEconomyCalibration.SAGA_ENE.get(saga);
-            }
+            expected = FormEconomyCalibration.skillEne(
+                    (int) Math.round(number(form, "unlockOnSkillLevel")));
         }
         if (expected == null) {
             DragonMineZLore.LOGGER.warn("Stack drain for {} resolves "

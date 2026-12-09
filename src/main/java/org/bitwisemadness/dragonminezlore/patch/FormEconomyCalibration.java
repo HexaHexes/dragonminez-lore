@@ -330,6 +330,7 @@ public final class FormEconomyCalibration {
         addPlainCandidates(candidates, netTarget, floorRate, ratio,
                 regenRaw, cap);
         addBoundaryCandidates(candidates, regenRaw, couplingDivisor);
+        addDrainBoundaries(candidates, floorRate, ratio, pool, regenRaw);
         double best = Double.POSITIVE_INFINITY;
         double bestHold = Double.POSITIVE_INFINITY;
         for (double energy : candidates) {
@@ -379,6 +380,24 @@ public final class FormEconomyCalibration {
         }
     }
 
+    // The drain's own rounding steps - round(E x ratio + floor) crossing
+    // a half-integer - sampled one 6-decimal step either side, never on
+    // the boundary (float noise flips it); range reaches pool / 100.
+    private static void addDrainBoundaries(java.util.Set<Double> out,
+            double floorRate, double ratio, double pool, double regenRaw) {
+        int minStep = Math.max(0, (int) Math.floor(floorRate));
+        int maxStep = (int) Math.ceil(floorRate + pool / 100.0D
+                + Math.ceil(regenRaw)) + 1;
+        for (int step = minStep; step <= maxStep; step++) {
+            double boundary = round6((step + 0.5D - floorRate) / ratio);
+            if (boundary <= 0.0D) {
+                continue;
+            }
+            out.add(round6(boundary - 1.0E-6D));
+            out.add(round6(boundary + 1.0E-6D));
+        }
+    }
+
     private static double round6(double value) {
         return Math.round(value * 1.0E6D) / 1.0E6D;
     }
@@ -410,23 +429,32 @@ public final class FormEconomyCalibration {
     }
 
     /**
-     * The superforms skill ladder's era: kaioken, overclock and mimicry
-     * unlock on superforms skill levels 1-5, and the ladder's forms carry
-     * the saga gates (skill 1 = classic:46, 2 = saiyan:12, ... - read
-     * from the live config's superforms files).
+     * The superforms skill ladder's expected ENE: kaioken, overclock and
+     * mimicry unlock on superforms skill levels 1-5, and the ladder's
+     * forms carry the saga gates (skill 1 = classic:46, 2 = saiyan:12, 4
+     * = buu:1, 5 = buu:35 - read from the live config's superforms
+     * files). Skill 3 - kaioken x4 - anchors <em>between</em> the saiyan
+     * and frieza gates (owner ruling): the era values grow
+     * multiplicatively (~3-5x per gate), so the midpoint is the
+     * geometric mean of the two anchors, 233 and 1132 - 514.
      *
      * @param skillLevel the form's {@code unlockOnSkillLevel}
-     * @return the saga gate for that window, or null
+     * @return the expected ENE for that window, or null
      */
-    public static String skillSaga(int skillLevel) {
-        return switch (skillLevel) {
-            case 1 -> "classic_saga:46";
-            case 2 -> "saiyan_saga:12";
-            case 3 -> "frieza_saga:10";
-            case 4 -> "buu_saga:1";
-            case 5 -> "buu_saga:35";
+    public static Integer skillEne(int skillLevel) {
+        Integer direct = switch (skillLevel) {
+            case 1 -> SAGA_ENE.get("classic_saga:46");
+            case 2 -> SAGA_ENE.get("saiyan_saga:12");
+            case 4 -> SAGA_ENE.get("buu_saga:1");
+            case 5 -> SAGA_ENE.get("buu_saga:35");
             default -> null;
         };
+        if (skillLevel != 3) {
+            return direct;
+        }
+        double saiyan = SAGA_ENE.get("saiyan_saga:12").doubleValue();
+        double frieza = SAGA_ENE.get("frieza_saga:10").doubleValue();
+        return (int) Math.round(Math.sqrt(saiyan * frieza));
     }
 
     /**
