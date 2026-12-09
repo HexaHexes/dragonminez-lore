@@ -257,6 +257,11 @@ class DaimaLimitBreakerPatchTest {
                             + "supersaiyan4daimalb").getAsString(),
                     "the fallback prettifier can never render [D] - the "
                             + "lang key is the display name");
+            assertEquals("SSJ4 [GT] Limit Breaker", lang.get(
+                    "race.dragonminez.saiyan.form.oozaru."
+                            + "supersaiyan4lb").getAsString(),
+                    "the GT variant's rename (owner directive) matches "
+                            + "the [D] sibling's pattern");
         }
     }
 }

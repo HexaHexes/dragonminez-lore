@@ -112,6 +112,12 @@ public final class ServerConfig {
     /** Server key: scrub DMZ Sparking's SSJ5 form entry (issue #32). */
     public static final String PATCH_SSJ5_SCRUB_KEY = "patchSsj5Scrub";
 
+    /** Server key: SSJ4 [GT]'s unlock quest (owner directive). */
+    public static final String SSJ4_GT_QUEST_KEY = "ssj4GtQuest";
+
+    /** Server key: SSJ4 [D]'s unlock quest (owner directive). */
+    public static final String SSJ4_DAIMA_QUEST_KEY = "ssj4DaimaQuest";
+
     /** Server key: fighter health override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_HEALTH_KEY = "tournamentFighterHealth";
 
@@ -417,6 +423,27 @@ public final class ServerConfig {
                             + "shipped it.")
                     .define(PATCH_SSJ5_SCRUB_KEY, true);
 
+    /** SSJ4 [GT]'s unlock quest token (default gt_saga:28). */
+    public static final ForgeConfigSpec.ConfigValue<String> SSJ4_GT_QUEST =
+            SERVER.comment("Owner directive: the moment SSJ4 [GT] "
+                            + "unlocks - its quest gate replaces the "
+                            + "superforms-skill and mastery moment (the "
+                            + "previous-form requisite stays). Empty = "
+                            + "leave the stock gates. The parity curve "
+                            + "anchors the form (and its drain) at this "
+                            + "quest's era.")
+                    .define(SSJ4_GT_QUEST_KEY, "gt_saga:28");
+
+    /** SSJ4 [D]'s unlock quest token (default daima_saga:17). */
+    public static final ForgeConfigSpec.ConfigValue<String>
+            SSJ4_DAIMA_QUEST =
+            SERVER.comment("Owner directive: the moment SSJ4 [D] "
+                            + "unlocks - its quest gate replaces the "
+                            + "superforms-skill and mastery moment (the "
+                            + "previous-form requisite stays). Empty = "
+                            + "leave the stock gates.")
+                    .define(SSJ4_DAIMA_QUEST_KEY, "daima_saga:17");
+
     /** Fighter health override; -1 leaves the source value (default -1). */
     public static final ForgeConfigSpec.DoubleValue TOURNAMENT_FIGHTER_HEALTH =
             SERVER.comment("Health for every tournament fighter; -1 keeps each file's "
@@ -626,6 +653,16 @@ public final class ServerConfig {
     /** Whether DMZ Sparking's SSJ5 entry is scrubbed (default on, issue #32). */
     public static boolean patchSsj5Scrub() {
         return PATCH_SSJ5_SCRUB.get();
+    }
+
+    /** SSJ4 [GT]'s unlock quest token (empty = stock gates). */
+    public static String ssj4GtQuest() {
+        return SSJ4_GT_QUEST.get();
+    }
+
+    /** SSJ4 [D]'s unlock quest token (empty = stock gates). */
+    public static String ssj4DaimaQuest() {
+        return SSJ4_DAIMA_QUEST.get();
     }
 
     /**

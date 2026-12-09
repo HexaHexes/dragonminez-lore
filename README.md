@@ -227,6 +227,16 @@ Breaker - Super Saiyan God's red eyes. The live configs are the source
 of truth (the mix is derived at patch time, not hardcoded), so the look
 tracks them; the GT Limit Breaker keeps its own eyes and fur.
 
+Two more form-content knobs ride the same toggle: `ssj4GtQuest`
+(default `gt_saga:28` - the "Super Saiyan 4" quest) and
+`ssj4DaimaQuest` (default `daima_saga:17` - the Daima saga's closer)
+shift each SSJ4's unlock moment to its quest, replacing the
+superforms-skill and mastery moment gates while keeping the
+previous-form requisite; the parity band the quest sits in drives the
+form's drain anchor. Empty = leave the stock gates. The GT Limit
+Breaker's display name ships as a lang key too (`SSJ4 [GT] Limit
+Breaker`), matching its [D] sibling.
+
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).

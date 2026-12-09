@@ -82,12 +82,18 @@ class FormEconomyPatchTest {
         index.put("g.root", new FormEconomyPatch.FormRef("", ""));
         index.put("g.lost", new FormEconomyPatch.FormRef("", "g.missing"));
         index.put("g.loop", new FormEconomyPatch.FormRef("", "g.loop"));
+        index.put("g.unknownSaga", new FormEconomyPatch.FormRef(
+                "mystery_saga:9", "g.gated"));
         index.put("oozaru.oozaru", new FormEconomyPatch.FormRef("", ""));
 
         assertEquals(71, FormEconomyPatch.resolveExpected("g.gated", index,
                 new HashSet<>(), 0), "own saga gate wins");
         assertEquals(71, FormEconomyPatch.resolveExpected("g.chained", index,
                 new HashSet<>(), 0), "the chain walks to the gated form");
+        assertEquals(71, FormEconomyPatch.resolveExpected("g.unknownSaga",
+                index, new HashSet<>(), 0),
+                "an unknown saga token falls through to the chain instead "
+                        + "of leaving the form at stock");
         assertEquals(71, FormEconomyPatch.resolveExpected("oozaru.oozaru",
                 index, new HashSet<>(), 0),
                 "a root without a gate falls back to the era guess");
