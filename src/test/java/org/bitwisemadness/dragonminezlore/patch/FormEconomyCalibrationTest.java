@@ -19,8 +19,13 @@ class FormEconomyCalibrationTest {
 
     @Test
     void tablesCarryTheApprovedSizes() {
-        assertEquals(9, FormEconomyCalibration.SAGA_ENE.size(),
-                "nine saga gates from classic to GT");
+        assertEquals(11, FormEconomyCalibration.SAGA_ENE.size(),
+                "nine saga gates from classic to GT plus the two SSJ4 "
+                        + "quest gates");
+        assertEquals(35858, FormEconomyCalibration.SAGA_ENE
+                .get("gt_saga:28"), "the GT SSJ4 quest's parity band");
+        assertEquals(35858, FormEconomyCalibration.SAGA_ENE
+                .get("daima_saga:17"), "the Daima band is the same row");
         assertEquals(29, FormEconomyCalibration.ROOT_ENE.size(),
                 "the 29 approved provisional roots");
         assertEquals(5, FormEconomyCalibration.KAIOKEN_LEVELS.size(),

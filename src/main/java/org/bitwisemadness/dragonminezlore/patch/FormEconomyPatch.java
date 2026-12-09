@@ -326,7 +326,14 @@ public final class FormEconomyPatch implements PatchModule {
             return null;
         }
         if (ref.saga() != null && !ref.saga().isBlank()) {
-            return FormEconomyCalibration.SAGA_ENE.get(ref.saga());
+            Integer expected = FormEconomyCalibration.SAGA_ENE
+                    .get(ref.saga());
+            if (expected != null) {
+                return expected;
+            }
+            // An unknown saga token falls through to the chain/era
+            // guesses instead of leaving the form at stock - a gate this
+            // table has not seen still resolves a plausible anchor.
         }
         if (ref.reqs() != null && !ref.reqs().isBlank()) {
             for (String req : ref.reqs().split(",")) {

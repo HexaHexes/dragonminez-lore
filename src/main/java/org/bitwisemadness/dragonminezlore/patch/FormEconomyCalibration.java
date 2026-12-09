@@ -36,7 +36,11 @@ public final class FormEconomyCalibration {
             Map.entry("android_saga:15", 3693),
             Map.entry("buu_saga:1", 10122),
             Map.entry("buu_saga:35", 10122),
-            Map.entry("saga_gt", 35858));
+            Map.entry("saga_gt", 35858),
+            // The SSJ4 quest gates (owner directives): both sit in the
+            // parity band table's GT/Daima row - identical band, ENE 35858.
+            Map.entry("gt_saga:28", 35858),
+            Map.entry("daima_saga:17", 35858));
 
     /**
      * Expected ENE for skill/mastery roots with no saga gate - the
