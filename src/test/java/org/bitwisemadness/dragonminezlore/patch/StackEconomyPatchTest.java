@@ -12,6 +12,7 @@ import com.google.gson.JsonObject;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
 import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -229,8 +230,8 @@ class StackEconomyPatchTest {
         List<String> incompatible = controlled.getAsJsonArray(
                 "incompatibleWith").asList().stream()
                 .map(element -> element.getAsString()).toList();
-        assertEquals(6, incompatible.size(),
-                "stock entry + the five ruled exclusions");
+        assertEquals(9, incompatible.size(),
+                "stock entry + the eight ruled exclusions");
         assertTrue(incompatible.contains("ultimate.ultimate"),
                 "the stock entry survives exactly as written");
         assertTrue(incompatible.contains("godforms.supersaiyangod"),
@@ -271,7 +272,8 @@ class StackEconomyPatchTest {
         assertTrue(ui.contains("legendaryforms.ssjlegendary4"),
                 "UI refuses the legendary line");
         assertFalse(ui.contains("godforms.supersaiyangod"),
-                "UI stacks with god forms (the matrix's yes)");
+                "the static fallback keeps its curated scope - the live "
+                        + "universe widens it (issue #53)");
 
         List<String> ego = asList(egoSign);
         assertTrue(ego.contains("godforms.supersaiyanblue"),
@@ -279,7 +281,8 @@ class StackEconomyPatchTest {
         assertTrue(ego.contains("supersaiyan.supersaiyan2"),
                 "UE refuses SSJ2");
         assertFalse(ego.contains("legendaryforms.ssjhybrid"),
-                "the legendary cell stays allowed (flagged, not removed)");
+                "the static fallback keeps the legendary cell - the live "
+                        + "universe widens it (issue #53)");
     }
 
     @Test
@@ -303,9 +306,10 @@ class StackEconomyPatchTest {
         assertTrue(incompatible.contains("legendaryforms.ikari"),
                 "ultimate refuses the legendary line");
         assertFalse(incompatible.contains("supersaiyan.supersaiyan2"),
-                "SSJ2 is the flagged-but-allowed cell");
+                "the static fallback keeps its curated scope - the live "
+                        + "universe widens it to every form");
         assertFalse(incompatible.contains("ssgrades.supersaiyan"),
-                "Gohan keeps SSJ - the grades stay allowed");
+                "same for the grades in the static fallback");
     }
 
     @Test
@@ -318,8 +322,10 @@ class StackEconomyPatchTest {
                 StackEconomyPatch.matrixFor("ultrainstinct"));
         assertEquals(StackEconomyPatch.UE_EXCLUDED,
                 StackEconomyPatch.matrixFor("ultraego"));
-        assertNull(StackEconomyPatch.matrixFor("kaioken"),
-                "kaioken stacks universally - stock list untouched");
+        assertEquals(StackEconomyPatch.KAIKEN_EXCLUDED,
+                StackEconomyPatch.matrixFor("kaioken"),
+                "kaioken refuses the Blue Evolution/Perfected pair "
+                        + "(issue #53)");
         assertNull(StackEconomyPatch.matrixFor("overclock"),
                 "groups outside the matrix are never touched");
         assertFalse(StackEconomyPatch.ULTIMATE_EXCLUDED
@@ -329,6 +335,48 @@ class StackEconomyPatchTest {
                 .contains("oozaru.supersaiyan4fp"));
         assertFalse(StackEconomyPatch.UE_EXCLUDED
                 .contains("oozaru.supersaiyan4fp"));
+        assertTrue(StackEconomyPatch.GODKI_EXCLUDED
+                .contains("supersaiyan.supersaiyan4"),
+                "godki refuses both SSJ4s (issue #53)");
+        assertTrue(StackEconomyPatch.GODKI_EXCLUDED
+                .contains("oozaru.supersaiyan4"));
+        assertTrue(StackEconomyPatch.GODKI_EXCLUDED
+                .contains("supersaiyan.supersaiyan4daimalb"),
+                "the [D] Limit Breaker is divine (issue #53)");
+        assertTrue(StackEconomyPatch.GODKI_EXCLUDED
+                .contains("oozaru.supersaiyan4lb"));
+    }
+
+    @Test
+    void theStatesRefuseEveryLiveFormOutsideTheirOwnGroup() {
+        Set<String> universe = Set.of("ssgrades.supersaiyan",
+                "supersaiyan.supersaiyan2", "godforms.supersaiyangod",
+                "kaioken.x2", "ultimate.ultimate", "giant.giant",
+                "ultrainstinct.sign", "ultrainstinct.mastered");
+
+        List<String> ui = StackEconomyPatch.matrixFor("ultrainstinct",
+                universe);
+        assertTrue(ui.contains("ssgrades.supersaiyan"),
+                "the state refuses a mortal form");
+        assertTrue(ui.contains("supersaiyan.supersaiyan2"),
+                "the state refuses SSJ2 (no more allowed cells)");
+        assertTrue(ui.contains("godforms.supersaiyangod"),
+                "the state refuses the god line");
+        assertTrue(ui.contains("kaioken.x2"),
+                "the state refuses other stacks");
+        assertTrue(ui.contains("ultimate.ultimate"),
+                "the state refuses its sibling states");
+        assertFalse(ui.contains("ultrainstinct.sign"),
+                "never its own group");
+        assertFalse(ui.contains("ultrainstinct.mastered"));
+
+        assertEquals(StackEconomyPatch.KAIKEN_EXCLUDED,
+                StackEconomyPatch.matrixFor("kaioken", universe),
+                "non-state rows are never widened by the universe");
+        assertEquals(StackEconomyPatch.GODKI_EXCLUDED,
+                StackEconomyPatch.matrixFor("godkienhancement", universe));
+        assertNull(StackEconomyPatch.matrixFor("overclock", universe),
+                "groups outside the matrix stay untouched");
     }
 
     @Test
