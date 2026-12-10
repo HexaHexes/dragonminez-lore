@@ -144,6 +144,20 @@ Natural-spawn scaling rides the same file:
 | `scaleStatCap` | `1000` | Hard ceiling: a scaled mob's stats never exceed this multiple of its own original stats, whatever the curve says - the guarantee holds even when another mod's stat pass has already moved the value (issue #36). |
 | `scaleMobLabel` | `OPENWORLD` | The `Lv` label on scaled enemies: `ALWAYS` labels every mob the scaler adopts, `NEVER` strips the openworld foes' labels, `OPENWORLD` leaves DMZ Sparking's zone labels as they are (issue #36). |
 
+**Absorbed, dropped and recorded - the `dmz_apothic_vanilla_scaling` (dmzscaling) matrix (issue #17):**
+
+| dmzscaling feature | fate |
+| --- | --- |
+| Vanilla-mob scaling by the nearest player | **Absorbed** - `scaleNamespaces` defaults to `["minecraft", "dragonminez", "dmzsparking"]`: one log curve for every namespace, exactly as dmzscaling scaled vanilla. |
+| Linear per-DMZ-level formula (`1.5 + 0.15/level`, cap 100) | **Retired** - the single log curve replaces it (owner ruling: one system, no second tier). |
+| Default vanilla blacklist (silverfish, endermite) | **Absorbed** - now the `scaleBlacklist` default. |
+| Miniboss/boss tier entity lists (warden, elder_guardian, ravager, evoker, piglin_brute; dragon/wither + modded patterns) | **Dropped by design** - with one curve there is nothing to differentiate; per-tier knobs can return later if the owner wants them. |
+| Hits-to-kill model (`targetBasePowerHits`, `maxHitPercentOfPlayerHp`) | **Discarded** - the pack's tuned hit counts are not absorbed (owner ruling). |
+| Boss roster filter, boss mixins, boss JSONs | **Moved** to `dragonminez-apotheosis` (the split ruling) - that repo owns the boss admission gate and stat variants. |
+| Bonus armor (`maxBonusArmor 30` vanilla / `8` miniboss) | **Not absorbed - recorded for the owner**: the exact armor formula was never captured, and this scaler touches health/melee/ki only. |
+| Party scaling (`partyScalingMode AVERAGE`) | **Not absorbed - recorded for the owner**: the DMZ party API is researched and mixin-free (`PartyManager.getAllPartyMembers` - self-only when solo, so `PARTY_AVERAGE` degrades to `NEAREST`), candidate knob `scalePartyMode = NEAREST \| PARTY_AVERAGE`, pending a ruling. |
+| `UltraDifficultyBridge` / difficulty scaling | **Not absorbed** - DMZ's own difficulty multipliers already compose for DMZ-managed mobs through DMZ's applier; the bridge existed only to feed the retired curve. |
+
 The melee line and attack speed ride the same file (issues #23 and #20):
 
 | Knob | Default | Meaning |
