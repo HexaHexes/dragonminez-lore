@@ -9,6 +9,7 @@
     "combat.CombatEventCompositionMixin",
     "combat.PlayerAttackCooldownMixin",
     "form.Ssj4FpMergeMixin",
+    "lang.LanguageBridgeMixin",
     "stats.PoiseRegenMixin",
     "stats.StatsDataDefenseMixin"
   ],
