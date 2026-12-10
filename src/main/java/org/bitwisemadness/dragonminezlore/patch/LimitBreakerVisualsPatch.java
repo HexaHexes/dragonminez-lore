@@ -1,9 +1,12 @@
 package org.bitwisemadness.dragonminezlore.patch;
 
 //? if forge {
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,8 +40,24 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  * form-economy category's {@code patchFormEconomy} - the same toggle
  * that materializes the [D] form. Backup-first and idempotent through
  * {@link JsonFilePatch}.
+ *
+ * <p>The line-relations pass (owner directives, 2026-12-10): the GT
+ * Limit Breaker takes the GT base's skin tone (live copy), the GT base
+ * takes SSJ4 Full Power's shipped hair color (frozen as a constant -
+ * FP itself is merged away), and the [D] Limit Breaker grows by the GT
+ * pair's size difference (computed live per axis, so the ruled
+ * 0.9375 -&gt; 1.0 gap of +0.0625 lands the [D] pair's 1.2 -&gt;
+ * 1.2625). All three are idempotent through the same put, and the
+ * size relation tracks the GT pair if either side is retuned.</p>
  */
 public final class LimitBreakerVisualsPatch implements PatchModule {
+
+    /**
+     * SSJ4 Full Power's shipped hair color (dmzsparking's
+     * {@code formadds/saiyan/oozaru.json}) - frozen as a constant
+     * because FP itself is merged away and no live source remains.
+     */
+    static final String FP_HAIR_COLOR = "#1A1A1A";
 
     /** SSG's group file - the god-ki source of truth. */
     static final String GODFORMS_PATH =
@@ -101,11 +120,13 @@ public final class LimitBreakerVisualsPatch implements PatchModule {
         if (look == null) {
             return;
         }
+        BigDecimal[] gtSizeDelta = readGtSizeDelta(oozaru);
         if (Files.isRegularFile(supersaiyan)) {
-            apply(supersaiyan, root -> correctDaimaLb(root, look));
+            apply(supersaiyan,
+                    root -> correctDaimaLb(root, look, gtSizeDelta));
         }
         if (Files.isRegularFile(oozaru)) {
-            apply(oozaru, root -> correctGtLb(root, look));
+            apply(oozaru, root -> correctGtLine(root, look));
         }
     }
 
@@ -171,14 +192,18 @@ public final class LimitBreakerVisualsPatch implements PatchModule {
     }
 
     /**
-     * The [D] Limit Breaker: hair mix, SSG red eyes, SSG outline - the
-     * rest of its copied spec stands.
+     * The [D] Limit Breaker: hair mix, SSG red eyes, SSG outline - and,
+     * per the line-relations directive, the size gap the GT pair has
+     * over its base (the [D] base's scale plus the live GT delta).
      *
-     * @param root the parsed supersaiyan group file
-     * @param look the derived look
+     * @param root      the parsed supersaiyan group file
+     * @param look      the derived look
+     * @param gtSizeDelta the GT base -&gt; GT LB per-axis scale gap, or
+     *                    null when the GT pair cannot be read
      * @return whether anything changed
      */
-    static boolean correctDaimaLb(JsonObject root, GodKiLook look) {
+    static boolean correctDaimaLb(JsonObject root, GodKiLook look,
+            BigDecimal[] gtSizeDelta) {
         JsonObject form = form(root, "supersaiyan",
                 "supersaiyan4daimalb");
         if (form == null) {
@@ -188,24 +213,34 @@ public final class LimitBreakerVisualsPatch implements PatchModule {
         changed |= put(form, "eye1Color", look.eye1());
         changed |= put(form, "eye2Color", look.eye2());
         changed |= putOutline(form, look.outline());
+        changed |= putSizeGap(form, root, gtSizeDelta);
         return changed;
     }
 
     /**
-     * The GT Limit Breaker: hair mix and SSG outline - its own eyes and
-     * fur colors stay.
+     * The GT line: the Limit Breaker's god-ki hair and outline plus the
+     * line relations - the LB takes the base's skin tone, and the base
+     * takes SSJ4 Full Power's shipped hair color.
      *
      * @param root the parsed oozaru group file
      * @param look the derived look
      * @return whether anything changed
      */
-    static boolean correctGtLb(JsonObject root, GodKiLook look) {
-        JsonObject form = form(root, "oozaru", "supersaiyan4lb");
-        if (form == null) {
-            return false;
+    static boolean correctGtLine(JsonObject root, GodKiLook look) {
+        JsonObject base = form(root, "oozaru", "supersaiyan4");
+        JsonObject lb = form(root, "oozaru", "supersaiyan4lb");
+        boolean changed = false;
+        if (lb != null) {
+            changed = put(lb, "hairColor", look.hair());
+            changed |= putOutline(lb, look.outline());
+            if (base != null) {
+                changed |= put(lb, "bodyColor2",
+                        text(base, "bodyColor2"));
+            }
         }
-        boolean changed = put(form, "hairColor", look.hair());
-        changed |= putOutline(form, look.outline());
+        if (base != null) {
+            changed |= put(base, "hairColor", FP_HAIR_COLOR);
+        }
         return changed;
     }
 
@@ -231,6 +266,147 @@ public final class LimitBreakerVisualsPatch implements PatchModule {
         }
         form.add("outlineShader", outline.deepCopy());
         return true;
+    }
+
+    /**
+     * The GT pair's per-axis size gap (the reference relation): the GT
+     * LB's {@code modelScaling} minus the GT base's, read live from the
+     * GT file so the relation tracks a retune of either side.
+     *
+     * @param oozaru the GT line's file
+     * @return the per-axis gap, or null when the file or the pair
+     *         cannot be read
+     */
+    static BigDecimal[] readGtSizeDelta(Path oozaru) {
+        try {
+            if (!Files.isRegularFile(oozaru)) {
+                return null;
+            }
+            JsonObject root = readRoot(oozaru);
+            JsonObject base = form(root, "oozaru", "supersaiyan4");
+            JsonObject lb = form(root, "oozaru", "supersaiyan4lb");
+            if (base == null || lb == null) {
+                return null;
+            }
+            BigDecimal[] baseScale = axes(base.get("modelScaling"));
+            BigDecimal[] lbScale = axes(lb.get("modelScaling"));
+            if (baseScale == null || lbScale == null
+                    || baseScale.length != lbScale.length) {
+                DragonMineZLore.LOGGER.warn("SSJ4 line relations: GT "
+                        + "modelScaling '{}' / '{}' is not a matching "
+                        + "numeric scale - the [D] size gap is skipped",
+                        base.get("modelScaling"),
+                        lb.get("modelScaling"));
+                return null;
+            }
+            BigDecimal[] delta = new BigDecimal[baseScale.length];
+            for (int axis = 0; axis < delta.length; axis++) {
+                delta[axis] = lbScale[axis].subtract(baseScale[axis]);
+            }
+            return delta;
+        } catch (IOException | RuntimeException failure) {
+            DragonMineZLore.LOGGER.warn("SSJ4 line relations: GT size "
+                    + "gap unreadable ({}) - the [D] size gap is skipped",
+                    failure.toString());
+            return null;
+        }
+    }
+
+    /**
+     * The [D] Limit Breaker's new scale: its base's per-axis scale plus
+     * the GT pair's gap (exact decimal arithmetic - the config shows
+     * clean numbers, never float artifacts).
+     *
+     * @param form        the [D] Limit Breaker entry
+     * @param root        the parsed supersaiyan group file (the base)
+     * @param gtSizeDelta the GT pair's per-axis gap, or null to skip
+     * @return whether anything changed
+     */
+    private static boolean putSizeGap(JsonObject form, JsonObject root,
+            BigDecimal[] gtSizeDelta) {
+        if (gtSizeDelta == null) {
+            return false;
+        }
+        JsonObject base = form(root, "supersaiyan", "supersaiyan4");
+        if (base == null) {
+            return false;
+        }
+        JsonElement baseScaleValue = base.get("modelScaling");
+        BigDecimal[] baseScale = axes(baseScaleValue);
+        if (baseScale == null || baseScale.length != gtSizeDelta.length) {
+            return false;
+        }
+        boolean asArray = baseScaleValue != null
+                && baseScaleValue.isJsonArray();
+        JsonElement target;
+        if (asArray) {
+            JsonArray scales = new JsonArray();
+            for (int axis = 0; axis < baseScale.length; axis++) {
+                scales.add(new JsonPrimitive(Double.valueOf(baseScale[axis]
+                        .add(gtSizeDelta[axis]).toPlainString())));
+            }
+            target = scales;
+        } else {
+            StringBuilder scales = new StringBuilder();
+            for (int axis = 0; axis < baseScale.length; axis++) {
+                if (axis > 0) {
+                    scales.append(' ');
+                }
+                scales.append(baseScale[axis].add(gtSizeDelta[axis])
+                        .toPlainString());
+            }
+            target = new JsonPrimitive(scales.toString());
+        }
+        JsonElement current = form.get("modelScaling");
+        if (current != null && current.toString().equals(target.toString())) {
+            return false;
+        }
+        form.add("modelScaling", target);
+        return true;
+    }
+
+    /**
+     * A {@code modelScaling} value as exact decimals - the shipped JSON
+     * carries an array of three axis scales (a space-separated string
+     * form is tolerated too).
+     *
+     * @param modelScaling the raw JSON value
+     * @return the per-axis scales, or null when unparsable
+     */
+    private static BigDecimal[] axes(JsonElement modelScaling) {
+        if (modelScaling == null) {
+            return null;
+        }
+        if (modelScaling.isJsonArray()) {
+            JsonArray array = modelScaling.getAsJsonArray();
+            BigDecimal[] out = new BigDecimal[array.size()];
+            for (int axis = 0; axis < out.length; axis++) {
+                JsonElement scale = array.get(axis);
+                if (!scale.isJsonPrimitive()) {
+                    return null;
+                }
+                try {
+                    out[axis] = new BigDecimal(scale.getAsString());
+                } catch (NumberFormatException notANumber) {
+                    return null;
+                }
+            }
+            return out;
+        }
+        if (modelScaling.isJsonPrimitive()) {
+            String[] parts = modelScaling.getAsString().trim()
+                    .split("\\s+");
+            BigDecimal[] out = new BigDecimal[parts.length];
+            for (int axis = 0; axis < parts.length; axis++) {
+                try {
+                    out[axis] = new BigDecimal(parts[axis]);
+                } catch (NumberFormatException notANumber) {
+                    return null;
+                }
+            }
+            return out;
+        }
+        return null;
     }
 
     /**

@@ -16,11 +16,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Pins the Limit Breaker god-ki look (the owner's directives): both LB
- * forms take the Daima-SSG hair mix and SSG's outline, the [D] LB also
- * takes SSG's red eyes, the GT LB keeps its own eyes, the sources of
- * truth are the live configs (the mix is derived, not hardcoded), a
- * missing source skips everything, and the pass is idempotent.
+ * Pins the Limit Breaker god-ki look and the SSJ4 line relations (the
+ * owner's directives): both LB forms take the Daima-SSG hair mix and
+ * SSG's outline, the [D] LB also takes SSG's red eyes, the GT LB keeps
+ * its own eyes, the GT LB takes the GT base's skin tone, the GT base
+ * takes FP's shipped hair, the [D] LB grows by the GT pair's size
+ * difference, the sources of truth are the live configs (the mix and
+ * the size gap are derived, not hardcoded), a missing source skips
+ * everything, and the pass is idempotent.
  */
 class LimitBreakerVisualsPatchTest {
 
@@ -53,6 +56,18 @@ class LimitBreakerVisualsPatchTest {
         return root;
     }
 
+    /** The shipped {@code modelScaling} shape: three axis scales. */
+    private static com.google.gson.JsonArray scaleArray(String value) {
+        com.google.gson.JsonArray scales = new com.google.gson.JsonArray();
+        scales.add(new com.google.gson.JsonPrimitive(
+                Double.valueOf(value)));
+        scales.add(new com.google.gson.JsonPrimitive(
+                Double.valueOf(value)));
+        scales.add(new com.google.gson.JsonPrimitive(
+                Double.valueOf(value)));
+        return scales;
+    }
+
     private static JsonObject form(String hair, String eye) {
         JsonObject form = new JsonObject();
         form.addProperty("hairColor", hair);
@@ -77,15 +92,23 @@ class LimitBreakerVisualsPatchTest {
                 formFile("godforms", ssgForms).toString());
 
         JsonObject base = form(DAMAI_HAIR, DAMAI_HAIR);
+        base.add("modelScaling", scaleArray("1.2"));
         JsonObject daimaLb = form(DAMAI_HAIR, DAMAI_HAIR);
+        daimaLb.add("modelScaling", scaleArray("1.2"));
         JsonObject daimaForms = new JsonObject();
         daimaForms.add("supersaiyan4", base);
         daimaForms.add("supersaiyan4daimalb", daimaLb);
         Files.writeString(supersaiyan,
                 formFile("supersaiyan", daimaForms).toString());
 
+        JsonObject gtBase = form("", "#FF3B2F");
+        gtBase.addProperty("bodyColor2", "#9D1E31");
+        gtBase.add("modelScaling", scaleArray("0.9375"));
         JsonObject gtLb = form("#1A1A1A", "#FF3B2F");
+        gtLb.addProperty("bodyColor2", "#DD002A");
+        gtLb.add("modelScaling", scaleArray("1.0"));
         JsonObject gtForms = new JsonObject();
+        gtForms.add("supersaiyan4", gtBase);
         gtForms.add("supersaiyan4lb", gtLb);
         Files.writeString(oozaru, formFile("oozaru", gtForms).toString());
         return new Path[] {godforms, supersaiyan, oozaru};
@@ -144,6 +167,49 @@ class LimitBreakerVisualsPatchTest {
         LimitBreakerVisualsPatch.patchAll(files[0], files[1], files[2]);
         assertEquals(afterFirst, Files.readString(files[1]),
                 "a second pass must be byte-stable");
+    }
+
+    @Test
+    void theLineRelationsFollowTheOwnerDirectives() throws Exception {
+        Path[] files = writeFixtures();
+        loadConfig(true);
+
+        LimitBreakerVisualsPatch.patchAll(files[0], files[1], files[2]);
+
+        JsonObject gt = JsonParser.parseString(
+                Files.readString(files[2])).getAsJsonObject();
+        JsonObject gtBase = gt.getAsJsonObject("forms")
+                .getAsJsonObject("supersaiyan4");
+        JsonObject gtLb = gt.getAsJsonObject("forms")
+                .getAsJsonObject("supersaiyan4lb");
+        assertEquals("#9D1E31", gtLb.get("bodyColor2").getAsString(),
+                "the GT LB takes the GT base's skin tone");
+        assertEquals("#1A1A1A", gtBase.get("hairColor").getAsString(),
+                "the GT base takes FP's shipped hair color");
+
+        JsonObject daima = JsonParser.parseString(
+                Files.readString(files[1])).getAsJsonObject();
+        com.google.gson.JsonArray dLbScale = daima.getAsJsonObject("forms")
+                .getAsJsonObject("supersaiyan4daimalb")
+                .getAsJsonArray("modelScaling");
+        assertEquals(3, dLbScale.size(), "three axes");
+        assertEquals(1.2625D, dLbScale.get(0).getAsDouble(), 0.0D,
+                "the [D] LB grows by the GT pair's size difference "
+                        + "(0.9375 -> 1.0 = +0.0625 per axis)");
+        assertEquals(1.2625D, dLbScale.get(1).getAsDouble(), 0.0D);
+        assertEquals(1.2625D, dLbScale.get(2).getAsDouble(), 0.0D);
+        assertEquals(1.2D, daima.getAsJsonObject("forms")
+                .getAsJsonObject("supersaiyan4")
+                .getAsJsonArray("modelScaling").get(0).getAsDouble(), 0.0D,
+                "the [D] base keeps its size");
+
+        String dAfter = Files.readString(files[1]);
+        String gAfter = Files.readString(files[2]);
+        LimitBreakerVisualsPatch.patchAll(files[0], files[1], files[2]);
+        assertEquals(dAfter, Files.readString(files[1]),
+                "a second pass must be byte-stable ([D] file)");
+        assertEquals(gAfter, Files.readString(files[2]),
+                "a second pass must be byte-stable (GT file)");
     }
 
     @Test
