@@ -50,13 +50,15 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  * <p><b>The matrix.</b> Enforcement rides DMZ's own
  * {@code incompatibleWith} list ({@code group.form} entries, checked
  * bidirectionally by {@code TransformationsHelper.areFormsCompatible}):
- * god-ki enhancement stacks with mortal forms only - the SSG/Blue line
- * and the five-Saiyan-God Limit Breaker excluded by name; ultimate
- * refuses SSJ3/SSJ4, the god line and the legendary line; UI refuses
- * every SSJ family form and the legendary line; UE refuses the same but
- * keeps the legendary line (the matrix's flagged cell). Kaioken stacks
- * universally, so its stock list is untouched. Every added pair is
- * logged as the removal list the design's acceptance (d) asks for.</p>
+ * god-ki enhancement stacks with mortal forms only - the SSG/Blue line,
+ * both SSJ4s and both five-Saiyan-God Limit Breakers excluded by name;
+ * kaioken refuses the Blue Evolution/Perfected pair (they internalize
+ * its boosted level); and the states - ultimate, UI and UE - refuse
+ * every other form in the live trees (owner ruling, issue #53: they are
+ * standalone states whose over-base target lands with form = 1), their
+ * static rows below serving as the no-universe fallback. Every added
+ * pair is logged as the removal list the design's acceptance (d) asks
+ * for.</p>
  *
  * <p>The race pass in {@link FormEconomyPatch} runs first (it reads the
  * anchor); this pass shares its {@code patchFormEconomy} gate, its
@@ -72,18 +74,40 @@ final class StackEconomyPatch {
     private static final double EPSILON = 1.0E-6D;
 
     /**
-     * The god line (SSG + Blue) and the divine Limit Breaker: never with
-     * god-ki enhancement (ruling: the enhancement gives mortal forms a
-     * taste of god ki; 4lb already carries five-Saiyan-God divinity).
+     * The god line, both SSJ4s and both divine Limit Breakers: never
+     * with god-ki enhancement (ruling: the enhancement gives mortal
+     * forms a taste of god ki; the Limit Breakers are divine forms -
+     * five-Saiyan-God infused - and issue #53 excludes the SSJ4 line:
+     * GT carries no god ki).
      */
     static final List<String> GODKI_EXCLUDED = List.of(
             "godforms.supersaiyangod",
             "godforms.supersaiyanblue",
             "godforms.supersaiyanblueperfected",
             "godforms.supersaiyanblueevolved",
+            "supersaiyan.supersaiyan4",
+            "oozaru.supersaiyan4",
+            "supersaiyan.supersaiyan4daimalb",
             "oozaru.supersaiyan4lb");
 
-    /** ultimate: no SSJ3/SSJ4 (the oozaru SSJ4 line and the [D] Limit Breaker included), no god line, no legendary line. */
+    /**
+     * Kaioken never with the Blue Evolution/Perfected pair (owner
+     * ruling, issue #53): those two internalize the kaioken-boosted
+     * level, so the boost cannot stack on top of it.
+     */
+    static final List<String> KAIKEN_EXCLUDED = List.of(
+            "godforms.supersaiyanblueperfected",
+            "godforms.supersaiyanblueevolved");
+
+    /**
+     * The state groups the owner ruled standalone (issue #53): they
+     * refuse every other form in the live trees, so the static rows
+     * below are the no-config fallback only.
+     */
+    private static final Set<String> STATE_GROUPS =
+            Set.of("ultimate", "ultrainstinct", "ultraego");
+
+    /** ultimate: a state - no stacking with any other form (owner ruling, issue #53). */
     static final List<String> ULTIMATE_EXCLUDED = List.of(
             "supersaiyan.supersaiyan3",
             "supersaiyan.supersaiyan4",
@@ -100,7 +124,7 @@ final class StackEconomyPatch {
             "legendaryforms.ssjlegendary3",
             "legendaryforms.ssjlegendary4");
 
-    /** UI: no SSJ family form (grades, mastered, 2-4, the SSJ4 oozaru line and the [D] Limit Breaker), no legendary line; god forms allowed. */
+    /** UI: a state - no stacking with any other form (owner ruling, issue #53). */
     static final List<String> UI_EXCLUDED = List.of(
             "ssgrades.supersaiyan",
             "ssgrades.supersaiyangrade2",
@@ -118,7 +142,7 @@ final class StackEconomyPatch {
             "legendaryforms.ssjlegendary3",
             "legendaryforms.ssjlegendary4");
 
-    /** UE: no SSJ family form (grades, mastered, 2-4, the SSJ4 oozaru line and the [D] Limit Breaker), no god line (canon: UE replaces Blue); the legendary line stays allowed (flagged). */
+    /** UE: a state - no stacking with any other form (owner ruling, issue #53). */
     static final List<String> UE_EXCLUDED = List.of(
             "ssgrades.supersaiyan",
             "ssgrades.supersaiyangrade2",
@@ -151,12 +175,77 @@ final class StackEconomyPatch {
                     + "is not present yet", stacksDir);
             return;
         }
+        Set<String> universe = collectUniverse(gameDir);
         try (Stream<Path> files = Files.list(stacksDir)) {
             files.filter(StackEconomyPatch::isJson).forEach(
-                    file -> patchFile(file, anchorMultiplier));
+                    file -> patchFile(file, anchorMultiplier, universe));
         } catch (IOException exception) {
             DragonMineZLore.LOGGER.warn("Could not read the stack tree "
                     + "for the form economy: {}", exception.toString());
+        }
+    }
+
+    /**
+     * Every live {@code group.form} key in both form trees - the state
+     * groups refuse all of them (owner ruling, issue #53), and the
+     * {@code group.form} id format lets those links cross form groups.
+     *
+     * @param gameDir the game directory
+     * @return the universe of live form keys
+     */
+    static Set<String> collectUniverse(Path gameDir) {
+        Set<String> keys = new HashSet<>();
+        collectFrom(gameDir.resolve(STACKS_PATH), keys);
+        Path racesDir = gameDir.resolve("config/dragonminez/races");
+        if (Files.isDirectory(racesDir)) {
+            try (Stream<Path> races = Files.list(racesDir)) {
+                races.filter(Files::isDirectory).forEach(race ->
+                        collectFrom(race.resolve("forms"), keys));
+            } catch (IOException exception) {
+                DragonMineZLore.LOGGER.warn("Could not read the races "
+                        + "tree for the stack matrix: {}",
+                        exception.toString());
+            }
+        }
+        return keys;
+    }
+
+    private static void collectFrom(Path dir, Set<String> keys) {
+        if (!Files.isDirectory(dir)) {
+            return;
+        }
+        try (Stream<Path> files = Files.list(dir)) {
+            files.filter(StackEconomyPatch::isJson).forEach(file -> {
+                JsonObject root = readRoot(file);
+                if (root == null) {
+                    return;
+                }
+                String group = FormEconomyPatch.groupName(root);
+                JsonObject forms = FormEconomyPatch.child(root, "forms");
+                if (group == null || forms == null) {
+                    return;
+                }
+                for (String id : forms.keySet()) {
+                    keys.add(group + "." + id);
+                }
+            });
+        } catch (IOException exception) {
+            DragonMineZLore.LOGGER.warn("Could not index the form tree "
+                    + "at {} for the stack matrix: {}", dir,
+                    exception.toString());
+        }
+    }
+
+    private static JsonObject readRoot(Path file) {
+        try {
+            return com.google.gson.JsonParser.parseString(
+                    Files.readString(file,
+                            java.nio.charset.StandardCharsets.UTF_8))
+                    .getAsJsonObject();
+        } catch (IOException | RuntimeException exception) {
+            DragonMineZLore.LOGGER.warn("Form file {} is not JSON we "
+                    + "understand: {}", file, exception.toString());
+            return null;
         }
     }
 
@@ -173,12 +262,25 @@ final class StackEconomyPatch {
      * @param anchorMultiplier the anchor base form's stackDrainMultiplier
      */
     static void patchFile(Path file, double anchorMultiplier) {
+        patchFile(file, anchorMultiplier, Set.of());
+    }
+
+    /**
+     * Writes one stack file with the live form universe for the state
+     * groups' standalone ruling (issue #53).
+     *
+     * @param file            one {@code forms/*.json} stack file
+     * @param anchorMultiplier the anchor base form's stackDrainMultiplier
+     * @param universe        every live {@code group.form} key
+     */
+    static void patchFile(Path file, double anchorMultiplier,
+            Set<String> universe) {
         if (!Files.isRegularFile(file)) {
             return;
         }
         try {
             JsonFilePatch.apply(file,
-                    root -> correct(root, anchorMultiplier));
+                    root -> correct(root, anchorMultiplier, universe));
         } catch (IOException exception) {
             DragonMineZLore.LOGGER.warn("Could not correct the stack file "
                     + "{}: {}", file, exception.toString());
@@ -188,16 +290,23 @@ final class StackEconomyPatch {
         }
     }
 
+    static boolean correct(JsonObject root, double anchorMultiplier) {
+        return correct(root, anchorMultiplier, Set.of());
+    }
+
     /**
-     * The correction: mastery table, the form's own unstacked hold solve,
-     * kaioken's xN series, and the matrix for the groups the design rules
-     * on.
+     * The correction with the live universe: mastery table, the form's
+     * own unstacked hold solve, kaioken's xN series, and the matrix for
+     * the groups the design rules on (states widened to every other live
+     * form, issue #53).
      *
      * @param root            the parsed stack file
      * @param anchorMultiplier the anchor base form's stackDrainMultiplier
+     * @param universe        every live {@code group.form} key
      * @return whether anything changed
      */
-    static boolean correct(JsonObject root, double anchorMultiplier) {
+    static boolean correct(JsonObject root, double anchorMultiplier,
+            Set<String> universe) {
         String group = FormEconomyPatch.groupName(root);
         JsonObject forms = FormEconomyPatch.child(root, "forms");
         if (group == null || forms == null) {
@@ -213,7 +322,7 @@ final class StackEconomyPatch {
                                 FormEconomyPatch.text(form, "formRequisite")));
             }
         }
-        List<String> excluded = matrixFor(group);
+        List<String> excluded = matrixFor(group, universe);
         boolean changed = false;
         for (Map.Entry<String, JsonElement> entry : forms.entrySet()) {
             if (!entry.getValue().isJsonObject()) {
@@ -433,13 +542,39 @@ final class StackEconomyPatch {
      * @return the exclusions to enforce, or null
      */
     static List<String> matrixFor(String group) {
-        return switch (group) {
+        return matrixFor(group, Set.of());
+    }
+
+    /**
+     * The matrix row with the live universe: the state groups (ultimate,
+     * UI, UE) refuse every other form in the trees (owner ruling, issue
+     * #53) while their static rows stay as the no-universe fallback;
+     * every other row is never widened.
+     *
+     * @param group    the stack file's groupName
+     * @param universe every live {@code group.form} key
+     * @return the exclusions to enforce, or null
+     */
+    static List<String> matrixFor(String group, Set<String> universe) {
+        List<String> row = switch (group) {
             case "godkienhancement" -> GODKI_EXCLUDED;
+            case "kaioken" -> KAIKEN_EXCLUDED;
             case "ultimate" -> ULTIMATE_EXCLUDED;
             case "ultrainstinct" -> UI_EXCLUDED;
             case "ultraego" -> UE_EXCLUDED;
             default -> null;
         };
+        if (universe.isEmpty() || !STATE_GROUPS.contains(group)) {
+            return row;
+        }
+        List<String> all = new ArrayList<>(row != null ? row : List.of());
+        String prefix = group + ".";
+        for (String key : universe) {
+            if (!key.startsWith(prefix)) {
+                all.add(key);
+            }
+        }
+        return all;
     }
 }
 //?}

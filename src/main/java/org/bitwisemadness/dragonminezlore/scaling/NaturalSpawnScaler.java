@@ -39,9 +39,15 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  * <p><strong>One law for every adopted mob</strong> (issue #36): the
  * result is always {@link #scaled} - the mob's original stat times the
  * curve, hard-capped at {@code scaleStatCap} times that original. The
- * anchor reads the player's raw stat points ({@code getBattlePower}
- * walks the stat record), so forms, techniques and release never move
- * what a mob scales against - always the player's base stats.</p>
+ * anchor reads the player's battle power, and DMZ's
+ * {@code getBattlePowerExact} composes the active form's multipliers,
+ * stack forms and the power-release term into that number - so forms,
+ * techniques and release <em>do</em> move what a mob scales against
+ * (issue #53 corrected this javadoc, which once claimed the opposite:
+ * the bytecode shows the multiplier chain in the anchor). The log curve
+ * and the {@code scaleCeiling}/{@code scaleFloor} clamps absorb the
+ * jump; the #53 re-calibration pass (step 2 of its ordering) verifies
+ * the curve against representative transformed players.</p>
  *
  * <p>Two phases keep the ordering honest. {@code FinalizeSpawn} runs while
  * the spawn machinery still knows the {@link MobSpawnType}: only

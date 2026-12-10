@@ -2,6 +2,7 @@ package org.bitwisemadness.dragonminezlore.config;
 
 //? if forge {
 import net.minecraftforge.common.ForgeConfigSpec;
+import org.bitwisemadness.dragonminezlore.DragonMineZLore;
 
 /**
  * The mod's SERVER configuration - {@code dragonminez_lore-server.toml},
@@ -129,6 +130,35 @@ public final class ServerConfig {
 
     /** Server key: fighter ki damage override (-1 = leave the source value). */
     public static final String TOURNAMENT_FIGHTER_KI_KEY = "tournamentFighterKi";
+
+    /** Server key: write the signed canon form multiplier table (issue #53). */
+    public static final String PATCH_FORM_MULTIPLIERS_KEY = "patchFormMultipliers";
+
+    /** Server key: the maxMastery written to every form (issue #53). */
+    public static final String FORM_MAX_MASTERY_KEY = "formMaxMastery";
+
+    /** Server key: the percent of the canon target each form starts at (issue #53). */
+    public static final String FORM_START_PERCENT_KEY = "formStartPercent";
+
+    /** Server key: per-form start percent overrides (issue #53). */
+    public static final String FORM_START_OVERRIDES_KEY = "formStartOverrides";
+
+    /** Server key: the band deviation guard in percent (issue #53). */
+    public static final String FORM_MAX_DEVIATION_PERCENT_KEY =
+            "formMaxDeviationPercent";
+
+    /** Server key: the non-linear ladder compression ratio (issue #53). */
+    public static final String FORM_COMPRESSION_KEY = "formCompression";
+
+    /** Server key: mastery required on the requisite to unlock a form (issue #53). */
+    public static final String FORM_UNLOCK_MASTERY_KEY = "formUnlockMastery";
+
+    /** Server key: mastery required to allow stacking (issue #53). */
+    public static final String FORM_STACK_MASTERY_KEY = "formStackMastery";
+
+    /** Server key: the mastery inheritance rate in percent (issue #53). */
+    public static final String FORM_INHERIT_MASTERY_PERCENT_KEY =
+            "formInheritMasteryPercent";
 
     private static final ForgeConfigSpec.Builder SERVER = new ForgeConfigSpec.Builder();
 
@@ -416,6 +446,115 @@ public final class ServerConfig {
                     .defineInRange(POISE_REGEN_FILL_SECONDS_KEY, 60.0D,
                             0.0D, 3600.0D);
 
+    /** Whether the canon form multipliers are written (default on, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> PATCH_FORM_MULTIPLIERS =
+            SERVER.comment("Issue #53: write this mod's signed canon form "
+                            + "multiplier table - str/skp/def/pwr on all "
+                            + "122 forms, vit/ene locked to 1.0 - plus the "
+                            + "mastery, start and compression knobs below. "
+                            + "false = stock DMZ multipliers (issue #33's "
+                            + "2850 Limit Breaker values then stand).")
+                    .define(PATCH_FORM_MULTIPLIERS_KEY, true);
+
+    /** The maxMastery written to every form (default 1000, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FORM_MAX_MASTERY =
+            SERVER.comment("The mastery cap written to every form's "
+                            + "maxMastery (issue #53 - the owner scaled the "
+                            + "arc to 1000; the startPercent curve completes "
+                            + "at this value). <= 0 leaves each form's "
+                            + "stock cap.")
+                    .defineInRange(FORM_MAX_MASTERY_KEY, 1000, 0, 100000);
+
+    /** The percent of the canon target each form starts at (default 50, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FORM_START_PERCENT =
+            SERVER.comment("Percent of the canon target each form starts at "
+                            + "mastery 0 (issue #53): config = target x "
+                            + "pct/100 and maxStatsMultiplier = 100/pct, so "
+                            + "the mastery cap always lands on the target. "
+                            + "Kaioken stays flat - its per-form flag "
+                            + "wins.")
+                    .defineInRange(FORM_START_PERCENT_KEY, 50, 1, 100);
+
+    /** Per-form start percent overrides (default empty, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>>
+            FORM_START_OVERRIDES =
+            SERVER.comment("Per-form start overrides (issue #53): "
+                            + "'group.formId=percent' entries that beat "
+                            + "formStartPercent - the owner's 'some "
+                            + "endgame forms start weaker and grow "
+                            + "stronger' allowance (for example "
+                            + "ultrainstinct.mastered=40 starts below the "
+                            + "kaioken-boosted band and overtakes it). "
+                            + "Empty = every form follows formStartPercent.")
+                    .defineList(FORM_START_OVERRIDES_KEY,
+                            java.util.List.of(),
+                            value -> value instanceof String
+                                    && ((String) value).matches(
+                                            "[A-Za-z0-9_.]+=[1-9][0-9]?"));
+
+    /** The max deviation allowed between anchored forms (default 15, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FORM_MAX_DEVIATION_PERCENT =
+            SERVER.comment("The band guard (issue #53): every declared "
+                            + "anchor-relation (SSJB -> LB and the Signs, "
+                            + "golden -> the black/orange steps, "
+                            + "LB + kaioken x20 -> E/P and MUI) must sit "
+                            + "within this percent of its anchor or the "
+                            + "patch logs a warning. <= 0 skips the check; "
+                            + "the signed table's tightest step is +15%.")
+                    .defineInRange(FORM_MAX_DEVIATION_PERCENT_KEY, 15, 0, 100);
+
+    /** The non-linear ladder compression ratio (default 1.0 = lore, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<Double> FORM_COMPRESSION =
+            SERVER.comment("Non-linear ladder compression (issue #53): 1.0 "
+                            + "= the signed lore values exactly. Targets at "
+                            + "or below SSJ3 (x400) never move - the quick "
+                            + "early climb is preserved - and above it "
+                            + "log10(T') = log10(400) + span x (t - (1-r) x "
+                            + "t^2), slope 1 just above SSJ3 with "
+                            + "compression ramping toward the top. Bands "
+                            + "move as units so every deviation relation "
+                            + "stays exact. Range 0.5-2.0.")
+                    .defineInRange(FORM_COMPRESSION_KEY, 1.0D, 0.5D, 2.0D);
+
+    /** Next-form unlock gate as a percent of the mastery arc (default 25, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FORM_UNLOCK_MASTERY =
+            SERVER.comment("The next-form unlock gate as a percent of the "
+                            + "form's mastery arc (issue #53): a form "
+                            + "unlocks only when its formRequisite has "
+                            + "reached this percent of maxMastery (DMZ's "
+                            + "meetsMasteryRequisite). Written as "
+                            + "percent x maxMastery / 100, so the gate "
+                            + "follows formMaxMastery (25 of the 1000 "
+                            + "arc = 250). Forms without a requisite "
+                            + "never check it. 0 leaves stock values.")
+                    .defineInRange(FORM_UNLOCK_MASTERY_KEY, 25, 0, 100);
+
+    /** The stacking gate as a percent of the mastery arc (default 10, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FORM_STACK_MASTERY =
+            SERVER.comment("The stacking gate as a percent of the form's "
+                            + "mastery arc (issue #53 - owner "
+                            + "clarification): stackOnMastery is the "
+                            + "mastery needed to allow stacking between "
+                            + "that form and another. Written as "
+                            + "percent x maxMastery / 100 (10 of the "
+                            + "1000 arc = 100, owner ruling); forms with "
+                            + "a stock of 0 (no stack gate) keep 0. 0 "
+                            + "leaves stock values.")
+                    .defineInRange(FORM_STACK_MASTERY_KEY, 10, 0, 100);
+
+    /** The mastery inheritance rate in percent (default 25, issue #53). */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FORM_INHERIT_MASTERY_PERCENT =
+            SERVER.comment("How much mastery forms inherit (issue #53): "
+                            + "training a form grants this percent of the "
+                            + "gain to every form it lists in "
+                            + "shareMasteryWith (Character.gainMastery - "
+                            + "donor-side; group.form ids, so links cross "
+                            + "form groups). Written on donors only; the "
+                            + "owner's SSB ruling puts Perfected and "
+                            + "Evolved both under Blue.")
+                    .defineInRange(FORM_INHERIT_MASTERY_PERCENT_KEY, 25, 0,
+                            100);
+
     /** Whether the SSJ5 entry is scrubbed from the AF group (default on, issue #32). */
     public static final ForgeConfigSpec.ConfigValue<Boolean> PATCH_SSJ5_SCRUB =
             SERVER.comment("Issue #32: remove DMZ Sparking's ssj5 entry from "
@@ -664,6 +803,65 @@ public final class ServerConfig {
     /** The passive poise fill floor in seconds (default 60, issue #28). */
     public static double poiseRegenFillSeconds() {
         return POISE_REGEN_FILL_SECONDS.get();
+    }
+
+    /** Whether the canon form multipliers are written right now (default on, issue #53). */
+    public static boolean patchFormMultipliers() {
+        return PATCH_FORM_MULTIPLIERS.get();
+    }
+
+    /** The maxMastery written to every form right now (default 1000, <= 0 = stock, issue #53). */
+    public static int formMaxMastery() {
+        return FORM_MAX_MASTERY.get();
+    }
+
+    /** The start percent of the canon target right now (default 50, issue #53). */
+    public static int formStartPercent() {
+        return FORM_START_PERCENT.get();
+    }
+
+    /** The parsed per-form start overrides right now (group.formId -> percent, issue #53). */
+    public static java.util.Map<String, Integer> formStartOverrides() {
+        java.util.Map<String, Integer> table = new java.util.HashMap<>();
+        for (String entry : FORM_START_OVERRIDES.get()) {
+            int split = entry.indexOf('=');
+            if (split <= 0) {
+                continue;
+            }
+            try {
+                table.put(entry.substring(0, split),
+                        Integer.valueOf(entry.substring(split + 1)));
+            } catch (NumberFormatException malformed) {
+                DragonMineZLore.LOGGER.warn("formStartOverrides: '{}' is not "
+                        + "group.formId=percent - skipped", entry);
+            }
+        }
+        return table;
+    }
+
+    /** The band deviation guard right now (default 15, <= 0 = skip, issue #53). */
+    public static int formMaxDeviationPercent() {
+        return FORM_MAX_DEVIATION_PERCENT.get();
+    }
+
+    /** The ladder compression ratio right now (default 1.0 = lore, issue #53). */
+    public static double formCompression() {
+        return FORM_COMPRESSION.get();
+    }
+
+    /** The next-form unlock gate as a percent of the arc right now (default 25, 0 = stock, issue #53). */
+    public static int formUnlockMastery() {
+        return FORM_UNLOCK_MASTERY.get();
+    }
+
+    /** The stacking gate as a percent of the arc right now (default 10, 0 = stock, issue #53). */
+    public static int formStackMastery() {
+        return FORM_STACK_MASTERY.get();
+    }
+
+    /** The mastery inheritance rate in percent right now (default 25, issue #53). */
+    public static int formInheritMasteryPercent() {
+        return FORM_INHERIT_MASTERY_PERCENT.get();
     }
 
     /** Whether DMZ Sparking's SSJ5 entry is scrubbed (default on, issue #32). */

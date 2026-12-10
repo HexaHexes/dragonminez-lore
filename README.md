@@ -249,6 +249,47 @@ resurrection attempt by dmzsparking's own form installer is re-scrubbed
 on the same boot under `patchMode = always`. Off = Full Power ships as
 stock.
 
+## Canon form multipliers (issue #53)
+
+`patchFormMultipliers` (default on) writes this mod's signed 122-row
+canon table into every form's `strMultiplier` / `skpMultiplier` /
+`defMultiplier` / `pwrMultiplier`, locks `vitMultiplier` and
+`eneMultiplier` to 1.0, and applies the mastery economy below. The
+module runs last in the patch chain - the single writer of those fields
+after the [D] Limit Breaker insert - so with the toggle off stock DMZ
+multipliers stand (and issue #33's 2850 Limit Breaker values return).
+Every row's source (official section-11 row, PL-ratio derivation,
+parity line-rank, identity slot or owner ruling) is recorded in the
+signed table comment on issue #53.
+
+| Knob | Default | Meaning |
+| --- | --- | --- |
+| `patchFormMultipliers` | `true` | Write the signed canon multiplier table and the knobs below. Off = stock multipliers (issue #33's 2850 stands). |
+| `formMaxMastery` | `1000` | `maxMastery` written to every form - the owner's 1000-point arc; `<= 0` leaves stock caps. |
+| `formStartPercent` | `50` | Percent of the canon target each form starts at (mastery 0): config = target x pct/100 and `maxStatsMultiplier` = 100/pct, so the cap always lands on target. Kaioken stays flat (its per-form flag wins); a config the engine's `<= 1` mastery gate would swallow goes flat at the target. |
+| `formStartOverrides` | `{}` | Per-form `'group.formId=percent'` starts that beat the global percent - the owner's "some endgame forms start weaker and grow stronger" allowance (e.g. `ultrainstinct.mastered=40`). |
+| `formMaxDeviationPercent` | `15` | The band guard: every declared anchor-relation (SSJB -> LB and the Signs, golden -> the black/orange steps, LB + kaioken x20 -> E/P and MUI) must sit within this percent of its anchor or the patch logs a warning. `<= 0` skips the check. |
+| `formCompression` | `1.0` | Non-linear ladder compression: 1.0 = the signed lore values exactly. Targets at or below SSJ3 (x400) never move - the quick early climb - and above it `log10(T') = log10(400) + span x (t - (1-r) t^2)`, compression ramping toward the top. Bands move as units, so every deviation relation stays exact at any ratio. Range 0.5-2.0. |
+| `formUnlockMastery` | `25` | The next-form unlock gate, as a **percent of the mastery arc**: a form unlocks only when its `formRequisite` has reached `percent x maxMastery / 100` (`meetsMasteryRequisite`, so the gate follows `formMaxMastery` - 25 of the 1000 arc = 250). Forms without a requisite never check it; `0` leaves stock values. |
+| `formStackMastery` | `10` | The stacking gate (`stackOnMastery`), as a **percent of the mastery arc**: mastery needed to allow stacking between that form and another (`10 of the 1000 arc = 100`); forms with a stock of 0 keep 0; `0` leaves stock values. |
+| `formInheritMasteryPercent` | `25` | Mastery inheritance: training a form grants this percent of the gain to every form it lists in `shareMasteryWith` (donor-side, `group.form` ids - links cross form groups). Written on donors only. |
+
+Three matrix rulings ride the same toggle: the states (ultimate, UI/UE
+Sign and Mastered) refuse every other form in the live trees - standalone
+states whose over-base target lands with form = 1; kaioken refuses the
+Blue Evolution/Perfected pair (they internalize its boosted level); and
+god-ki enhancement refuses the god line, both SSJ4s and both Limit
+Breakers (divine forms). The owner's SSB ruling ships as an exact spec:
+Super Saiyan Blue feeds both Perfected and Evolution, Perfected feeds
+nobody, and the unlock chain is untouched.
+
+The equivalencies the table encodes (LB = SSJB + step, E/P and MUI
+against the LB + kaioken anchor, the ±13/15% band) apply to players and
+mobs alike - the form configs are entity-shared, and the signed ladder
+ships in `docs/form_equivalencies.md` so every mob-side PL
+representation (tournament fighters, boss PLs, datapack mobs) derives
+from the same numbers.
+
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).
