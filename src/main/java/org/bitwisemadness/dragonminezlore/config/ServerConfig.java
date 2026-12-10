@@ -160,6 +160,17 @@ public final class ServerConfig {
     public static final String FORM_INHERIT_MASTERY_PERCENT_KEY =
             "formInheritMasteryPercent";
 
+    /** Server key: write the derived mob stats (issue #8 / W1). */
+    public static final String PATCH_MOB_STATS_KEY = "patchMobStats";
+
+    /** Server key: the enemy health knob (issue #8 / W1). */
+    public static final String ENEMY_TANKY_MULTIPLIER_KEY =
+            "enemyTankyMultiplier";
+
+    /** Server key: the enemy damage knob (issue #8 / W1). */
+    public static final String ENEMY_DAMAGE_MULTIPLIER_KEY =
+            "enemyDamageMultiplier";
+
     private static final ForgeConfigSpec.Builder SERVER = new ForgeConfigSpec.Builder();
 
     /** How the patcher runs: always / once / off (default always). */
@@ -555,6 +566,43 @@ public final class ServerConfig {
                     .defineInRange(FORM_INHERIT_MASTERY_PERCENT_KEY, 25, 0,
                             100);
 
+    /** Whether derived mob stats are written (default on, issue #8 / W1). */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> PATCH_MOB_STATS =
+            SERVER.comment("Issue #8 / W1: write this mod's derived mob "
+                            + "stats - canon PL -> 0.5xPL / 0.05xPL / "
+                            + "0.05xPL, compressed by formCompression, "
+                            + "knobbed by enemyTankyMultiplier and "
+                            + "enemyDamageMultiplier - into "
+                            + "entities.json (every id, no registry "
+                            + "fall-through) and the quest/sidequest "
+                            + "KILL objectives. Excluded ids keep their "
+                            + "values. off = stock mob stats.")
+                    .define(PATCH_MOB_STATS_KEY, true);
+
+    /** The enemy health knob (default 1.0 = as-derived, issue #8 / W1). */
+    public static final ForgeConfigSpec.ConfigValue<Double> ENEMY_TANKY_MULTIPLIER =
+            SERVER.comment("How tanky enemies are (issue #8 / W1): "
+                            + "multiplies the derived health of every "
+                            + "enemy surface - entities.json, quest "
+                            + "objectives and the LORE boss base (before "
+                            + "rarity). 1.0 = as-derived (the exact "
+                            + "0.5 x PL canon value). Applied at write "
+                            + "time only, so BP = PL holds on every "
+                            + "derived value before the knob, and the "
+                            + "natural-spawn curve is never double-"
+                            + "applied.")
+                    .defineInRange(ENEMY_TANKY_MULTIPLIER_KEY, 1.0D, 0.1D,
+                            100.0D);
+
+    /** The enemy damage knob (default 1.0 = as-derived, issue #8 / W1). */
+    public static final ForgeConfigSpec.ConfigValue<Double> ENEMY_DAMAGE_MULTIPLIER =
+            SERVER.comment("How damaging enemies are (issue #8 / W1): "
+                            + "multiplies the derived melee and ki damage "
+                            + "of every enemy surface (same composition "
+                            + "and off-state as enemyTankyMultiplier).")
+                    .defineInRange(ENEMY_DAMAGE_MULTIPLIER_KEY, 1.0D, 0.1D,
+                            100.0D);
+
     /** Whether the SSJ5 entry is scrubbed from the AF group (default on, issue #32). */
     public static final ForgeConfigSpec.ConfigValue<Boolean> PATCH_SSJ5_SCRUB =
             SERVER.comment("Issue #32: remove DMZ Sparking's ssj5 entry from "
@@ -862,6 +910,21 @@ public final class ServerConfig {
     /** The mastery inheritance rate in percent right now (default 25, issue #53). */
     public static int formInheritMasteryPercent() {
         return FORM_INHERIT_MASTERY_PERCENT.get();
+    }
+
+    /** Whether derived mob stats are written right now (default on, issue #8 / W1). */
+    public static boolean patchMobStats() {
+        return PATCH_MOB_STATS.get();
+    }
+
+    /** The enemy health knob right now (default 1.0 = as-derived, issue #8 / W1). */
+    public static double enemyTankyMultiplier() {
+        return ENEMY_TANKY_MULTIPLIER.get();
+    }
+
+    /** The enemy damage knob right now (default 1.0 = as-derived, issue #8 / W1). */
+    public static double enemyDamageMultiplier() {
+        return ENEMY_DAMAGE_MULTIPLIER.get();
     }
 
     /** Whether DMZ Sparking's SSJ5 entry is scrubbed (default on, issue #32). */

@@ -371,6 +371,177 @@ the owner's review.
 
 ---
 
+## 12. Decided combat PLs - the W1 sign-off set (151 ids)
+
+Every row below was **decided** during the W1 finalize pass (`derived_stats.md` section 4,
+owner ruling 1: best-effort granted for all groups G1-G21) but could not be tabled until now:
+no `power_levels.md` row exists for these characters/forms, so each value is a *decided,
+not-yet-canon* figure - a row note, an arithmetic inversion of a named row, or the group's
+own anchor/band, never presented as canon. Section 12 is their table (owner ruling, W1 Q6):
+**no value ships without a row, and this is the row.**
+
+Provenance per row lives in `derived_stats.md` section 4 (group `Gn` + reasoning); the 31
+decided-**exclude** ids are not tabled - they keep whatever their quests already set and get
+no derived stats: the 23 G8 civilians (`saga_bulma` family, `saga_videl`, `saga_gine`, the
+Pilaf gang, announcers), 6 G9 exclusions, and 2 G4 innocents. These PLs are entity-neutral
+inputs to the W1 pipeline (canon PL -> `0.5xPL / 0.05xPL / 0.05xPL`), pass through
+`formCompression` exactly like every other enemy PL, and feed the same ladder the form
+table uses (`form_equivalencies.md`).
+
+| entity id | PL | source | note |
+|---|---|---|---|
+| `dino1` | 100 | decided (section 4 G1) | G1 family tier (Giran §1); old quest 2_200/40/0 (wilderness training) |
+| `dino2` | 100 | decided (section 4 G1) | G1 family tier (Giran §1) |
+| `dino3` | 100 | decided (section 4 G1) | G1 family tier (Giran §1) |
+| `dinokid` | 50 | decided (section 4 G1) | owner spec: half the family tier; 2.5 → 3 (half-up, §1 rounding); config 30/4 but id typed `Dino1Entity` (h... |
+| `giant_fish` | 100 | decided (section 4 G1) | G1 family tier (Giran §1); quest `saga_classic/01_giant_fish`, old 100/4/0 |
+| `sabertooth` | 100 | decided (section 4 G1) | G1 family tier (Giran §1); config 30/5 |
+| `cc576` | 80 | decided (section 4 G2) | G2 tier; named in the issue brief as a DMZ-original ("Capsule Corp. 576"), no stats anywhere |
+| `red_ribbon_soldier` | 80 | decided (section 4 G2) | G2 tier (Android 8 §1); config 40/5, no override rows carry stats |
+| `robot1` | 80 | decided (section 4 G2) | G2 tier (Android 8 §1); config 120/15, sidequest `the_three_machines` |
+| `robot2` | 80 | decided (section 4 G2) | G2 tier; config 120/15; old quest 1_040_000 HP (scaled quest) |
+| `robot3` | 80 | decided (section 4 G2) | G2 tier; config 120/15; old quest 80_000 HP |
+| `robotxv` | 80 | decided (section 4 G2) | G2 tier; "Xenoverse Robot" display, no stats anywhere in `inv\` |
+| `bandit` | 20 | decided (section 4 G3) | ruled PL 20 (owner): Yamcha teen tier - mundane armed human |
+| `bio_cell_jr` | 2500000000 | decided (section 4 G3) | ruled: Cell Jr. identity (display "Cell Jr") |
+| `mini_buu` | 130 | decided (section 4 G3) | no canon anchor; shipped config implied BP kept |
+| `namek_frog_ginyu` | 100 | decided (section 4 G3) | animal tier - the mod classifies it as fauna |
+| `saga_akkuman` | 100 | decided (section 4 G4) | Baba's monster roster tier (Giran/Nam §1); display "Akkuman" (Devil Man) |
+| `saga_cl_bacterian` | 139 | decided (section 4 G4) | 21st Budokai semi-finalist (lost to Jackie Chun) → Jackie tier §1 |
+| `saga_cl_devil` | 100 | decided (section 4 G4) | Baba's monster roster tier; display "Spike the Devil Man" |
+| `saga_cl_king_chappa` | 139 | decided (section 4 G4) | 22nd Budokai round-winner who loses to young Tien (180) → Jackie tier §1 (below the band's 180 top) |
+| `saga_cl_man_wolf` | 100 | decided (section 4 G4) | Baba's monster roster tier; display "Man-Wolf" |
+| `saga_cl_mummy` | 100 | decided (section 4 G4) | Baba's monster roster tier; display "Bandages the Mummy" |
+| `saga_cl_pamput` | 139 | decided (section 4 G4) | 22nd Budokai round-winner, same reasoning as King Chappa |
+| `saga_cl_vampire` | 100 | decided (section 4 G4) | Baba's monster roster tier; display "Fangs the Vampire" |
+| `saga_dracula` | 100 | decided (section 4 G4) | Baba's monster roster tier; display "Fangs the Vampire" |
+| `saga_invisible_man` | 100 | decided (section 4 G4) | Baba's monster roster tier |
+| `saga_masked_warrior` | 139 | decided (section 4 G4) | Baba's **final champion** (quest `28_baba_masked_warrior`) — top of her roster → Jackie Chun tier §1; 69.5/... |
+| `saga_mummy` | 100 | decided (section 4 G4) | Baba's monster roster tier; display "Mummy" |
+| `saga_cl_buyon` | 80 | decided (section 4 G5) | G5 band top (the Muscle Tower electric monster; no anchor above Android 8 exists) |
+| `saga_cl_colonel_violet` | 80 | decided (section 4 G5) | G5 officer tier |
+| `saga_cl_commander_red` | 80 | decided (section 4 G5) | G5 officer tier (band has no lower officer step) |
+| `saga_cl_general_blue` | 80 | decided (section 4 G5) | G5 officer tier |
+| `saga_cl_general_white` | 80 | decided (section 4 G5) | G5 officer tier (Muscle Tower commander) |
+| `saga_cl_major_metallitron` | 80 | decided (section 4 G5) | G5 metall/machine tier (Android 8 §1) |
+| `saga_cl_ninja_murasaki` | 80 | decided (section 4 G5) | G5 officer tier (dmzsparking copy of Ninja Murasaki) |
+| `saga_cl_officer_black` | 80 | decided (section 4 G5) | G5 officer tier |
+| `saga_cl_officer_black2` | 80 | decided (section 4 G5) | G5 battle-jacket/machine tier (Android 8 §1); display "Staff Officer Black (Battle Jacket)" |
+| `saga_cl_red_ribbon_soldier_bazooka` | 20 | decided (section 4 G5) | G5 grunt tier (Yamcha-teen §1) |
+| `saga_cl_red_ribbon_soldier_gunner` | 20 | decided (section 4 G5) | G5 grunt tier (Yamcha-teen §1) |
+| `saga_colonel_silver` | 80 | decided (section 4 G5) | G5 officer tier (Android 8 §1) |
+| `saga_general_black_robot` | 80 | decided (section 4 G5) | G5 metall/machine tier (Android 8 §1); display "General Black's Robot" |
+| `saga_general_blue` | 80 | decided (section 4 G5) | G5 officer tier |
+| `saga_general_red` | 80 | decided (section 4 G5) | G5 officer tier (display "General Red") |
+| `saga_ninja_murasaki` | 80 | decided (section 4 G5) | G5 officer tier (Muscle Tower guardian) |
+| `saga_sergeant_metallic` | 80 | decided (section 4 G5) | G5 metall/machine tier (Android 8 §1) |
+| `saga_cl_saiyan1` | 1200 | decided (section 4 G6) | G6 grunt anchor (Saibamen §2); display "Saiyan Raider" |
+| `saga_cl_saiyan2` | 1200 | decided (section 4 G6) | G6 grunt anchor (Saibamen §2); display "Saiyan Raider" |
+| `saga_saiyan_elite` | 1500 | decided (section 4 G6) | G6 elite anchor (Raditz §2) |
+| `saga_saiyan_oozaru` | 12000 | decided (section 4 G6) | grunt base 1_200 ×10 (Ōzaru rule §11) per the group's "12_000/15_000" — 12_000 taken because the id is gene... |
+| `saga_saiyan_soldier` | 1200 | decided (section 4 G6) | G6 grunt anchor (Saibamen §2) |
+| `saga_cl_cymbal` | 150 | decided (section 4 G7) | G7 anchor: Tambourine 150 §1; 7.5 → 8 (half-up) |
+| `saga_cl_piano` | 201 | decided (section 4 G7) | G7 anchor: KP (old) 201 §1 — the sons-band floor the group names; 100.5 → 101 (half-up), melee 10.05 → 10 k... |
+| `saga_cl_mai_mecha` | 210 | decided (section 4 G8b) | G8b anchor (dmzsparking copy) |
+| `saga_cl_pilaf_mecha` | 210 | decided (section 4 G8b) | G8b anchor (dmzsparking copy) |
+| `saga_cl_pilaf_mecha_combined` | 210 | decided (section 4 G8b) | G8b anchor; combined machine shares the row |
+| `saga_cl_shu_mecha` | 210 | decided (section 4 G8b) | G8b anchor (dmzsparking copy) |
+| `saga_mai_robot` | 210 | decided (section 4 G8b) | G8b anchor; quest 42 target |
+| `saga_pilaf_robot` | 210 | decided (section 4 G8b) | G8b anchor; quest 42 target |
+| `saga_pilaf_robot_fused` | 210 | decided (section 4 G8b) | G8b anchor; fused machine shares the row; quest 43 target |
+| `saga_shu_robot` | 210 | decided (section 4 G8b) | G8b anchor (Cyborg Tao §1); 10.5 → 11 (half-up); quest 42 target |
+| `saga_babidi` | 12 | decided (section 4 G9) | feeble-caster **floor** anchor (G9): Mr. Satan 12 §1 — Babidi has no physical battle power (his magic is no... |
+| `saga_cl_kami` | 420 | decided (section 4 G9) | Guardian-of-Earth lineage = **Dende 420 (§3)** — the only other Guardian row in the table; G9 rejects the f... |
+| `saga_kibito` | 2000000 | decided (section 4 G9) | Buu-arc attendant tier = **Pui Pui 2,000,000 (§5)** — the only other numbered Buu-arc attendant row; G9 its... |
+| `saga_king_vegeta` | 18000 | decided (section 4 G9) | the group's stated lineage anchor taken as-is: **Vegeta (base) 18,000 (§2)** (royal Saiyan base tier; no su... |
+| `saga_ogre_blue` | 300 | decided (section 4 G9) | no canon number exists for Yemma's ogres; the shipped config's implied battle power is kept as the decided ... |
+| `saga_ogre_red` | 300 | decided (section 4 G9) | same as `saga_ogre_blue` (config-implied BP 300 kept) |
+| `saga_spopovitch` | 2000000 | decided (section 4 G9) | the group's own proposal decided: **Pui Pui 2,000,000 (§5)** — the only other numbered Babidi-attendant row |
+| `saga_super_gowasu` | 2500000000 | decided (section 4 G9) | the group's own proposal decided: **Supreme Kai (Shin) 2,500,000,000 (§5)** — nearest Kai row; Gowasu is a ... |
+| `saga_super_jaco` | 120000 | decided (section 4 G9) | trained Galactic Patrolman → the G15 tabulated-minor band **top** (Kahseral 120,000 §9) |
+| `saga_super_monaka` | 42000 | decided (section 4 G9) | ToP-adjacent novice civilian → the G15 tabulated-minor band **floor** (Tupper/Zoire/Cocotte 42,000 §9) |
+| `saga_king_cold` | 120000000 | decided (section 4 G10) | the group's stated anchor set (Frieza's forms §3) taken at its top: **Frieza (final form, 100%) 120,000,000... |
+| `saga_mecha_frieza` | 140000000 | decided (section 4 G10) | **better anchor than the group's**: 140,000,000 is *in the table* — the §6 Future Trunks (SSJ, debut) row n... |
+| `saga_a13` | 400000000 | decided (section 4 G11) | movie Androids 13/14/15 untabulated — the group's anchor taken: **Android 16 400,000,000 (§4)** |
+| `saga_a14` | 400000000 | decided (section 4 G11) | same anchor (Android 16 §4); no in-table spread exists for the trio |
+| `saga_a15` | 400000000 | decided (section 4 G11) | same anchor |
+| `saga_broly_ssj_restricted` | 1750 | decided (section 4 G11) | **ruled PL 1,750** (owner): the §7 row note's controlled-state figure — the only tabulated restricted-state... |
+| `saga_garlick_jr` | 1000000 | decided (section 4 G11) | Dead Zone has no numbers → nearest-era anchor **Piccolo (fused with Nail) 1,000,000 (§3)**: the strongest f... |
+| `saga_garlick_jr_transformed` | 3000000 | decided (section 4 G11) | powered-up state jumps a Namek-arc tier to **Frieza (final form, initial) 3,000,000 (§3)** — no Dead Zone n... |
+| `saga_gete_robot` | 80 | decided (section 4 G11) | Big Gete Star units untabulated → the group's anchor **Android 8 tier 80 (§1)** (machine-grunt tier) |
+| `saga_metal_cooler` | 1000000000 | decided (section 4 G11) | **Missing #6** (only single-fan-list values exist) → the group's own stopgap accepted: dbzeta Meta-Cooler 1... |
+| `saga_metal_cooler_core` | 13000000 | decided (section 4 G11) | **Missing #6** → the group's stopgap: dbzeta Core 13,000,000, labeled proposal |
+| `saga_paikuhan` | 3500000000 | decided (section 4 G11) | Otherworld fighter untabulated; the group's Pui Pui 2M floor is "weaker than him in story" → **Perfect Cell... |
+| `saga_slug_soldier` | 1000 | decided (section 4 G11) | the group's conditional anchor decided: Slug's minions are his Namekian crew (display "Slug's Soldier") → *... |
+| `saga_super_a13` | 400000000 | decided (section 4 G11) | fused Super 13 shares the Android-16 anchor — the fusion premium has no number anywhere |
+| `worldboss_metal_cooler` | 1000000000 | decided (section 4 G11) | same stopgap (world boss = Meta-Cooler) |
+| `worldboss_metal_cooler_copy` | 1000000000 | decided (section 4 G11) | same stopgap (copies share the row) |
+| `worldboss_metal_cooler_core` | 13000000 | decided (section 4 G11) | same stopgap |
+| `worldboss_mini_janemba` | 15000000000 | decided (section 4 G11) | no "mini Janemba" row → the group's nearer anchor **Janemba (fat) 15,000,000,000 (§7)** (the other offered ... |
+| `saga_gohan_end_base` | 80000000 | decided (section 4 G12) | **owner-fixed**: Cell-era base carried into the Buu era — no dividable Buu-era SSJ row exists (option (b) o... |
+| `saga_gohan_mid_base` | 80000000 | decided (section 4 G12) | **owner-fixed**: Gohan SSJ 4,000,000,000 (§4) ÷50 = 80,000,000; era confirmed: Cell (tournament configs + t... |
+| `saga_vegeta_mid_base` | 16000000 | decided (section 4 G12) | **owner-fixed**: Vegeta SSJ 800,000,000 (§4) ÷50 = 16,000,000; era confirmed: Cell (tournament configs + ta... |
+| `saga_gohan_gt` | 2000000000 | decided (section 4 G13) | bracket top — adult ace at Goku (base, start of GT) 2B §8 |
+| `saga_gohan_gt_baby` | 250000000000 | decided (section 4 G13) | G13's "_baby ≈ Baby's host tier" recipe: Baby Vegeta (base) 250B §8 (display "Gohan (Possessed by Baby)") |
+| `saga_gohan_gt_ssj` | 100000000000 | decided (section 4 G13) | **DERIVED ×50** (§11) of the decided base — equals §8's tabulated GT-SSJ Goku row ✓ |
+| `saga_goten_gt` | 1750000000 | decided (section 4 G13) | bracket **midpoint** (Pan 1.5B … Goku 2B) — the artifact's midpoint convention |
+| `saga_goten_gt_baby` | 250000000000 | decided (section 4 G13) | G13 host-tier recipe (Baby Vegeta base §8) |
+| `saga_goten_gt_ssj` | 87500000000 | decided (section 4 G13) | **DERIVED ×50** (§11) of the decided base |
+| `saga_trunks_gt` | 1750000000 | decided (section 4 G13) | bracket midpoint, same as Goten (the pair is interchangeable in GT) |
+| `saga_trunks_gt_baby` | 250000000000 | decided (section 4 G13) | G13 host-tier recipe (Baby Vegeta base §8) |
+| `saga_trunks_gt_ssj` | 87500000000 | decided (section 4 G13) | **DERIVED ×50** (§11) of the decided base |
+| `saga_super_a17_ranger` | 320000000 | decided (section 4 G14) | the group's stated nearest analog taken: **Android 17 320,000,000 (§4)** (display "Android 17" — the Hell F... |
+| `saga_super_broly_giant` | 112000000000000000000 | decided (section 4 G14) | identity resolved from the asset: display **"Broly (Wrath)"** pins the state → the group's own **Wrathful 1... |
+| `saga_superbuu_piccolo` | 95000000000 | decided (section 4 G14) | story position between Super Buu (base) 60B and Buutenks 130B (§5) → the group's bracket **midpoint 95B** (... |
+| `saga_top_assassin` | 86400000 | decided (section 4 G15) | named U9 specialist (display "Assassin of Universe 9") → Kettle tier §9 |
+| `saga_top_student` | 42000 | decided (section 4 G15) | generic `top_*` id in the group's band floor (display "Tien's Student"; quest `09_bewitched_pupils`) |
+| `saga_u10_dium` | 1200000000 | decided (section 4 G15) | **team leader** slot (the group names Dium): Vewon 1.2B §9 |
+| `saga_u2_harmira` | 42000 | decided (section 4 G15) | U2 rank-and-file (band floor, Tupper §9) |
+| `saga_u2_prum` | 42000 | decided (section 4 G15) | U2 rank-and-file |
+| `saga_u2_rabanra` | 42000 | decided (section 4 G15) | U2 rank-and-file |
+| `saga_u2_ribrianne` | 1200000000 | decided (section 4 G15) | **team leader** (the group's "above the band" slot): Vewon 1.2B §9, the ladder rung above Kettle |
+| `saga_u2_roasie` | 42000 | decided (section 4 G15) | U2 rank-and-file (band floor) — this id is the one the quest-correction pass fixes `dmzsparking:saga_u2_roz... |
+| `saga_u2_zarbuto` | 42000 | decided (section 4 G15) | U2 rank-and-file |
+| `saga_u2_zirloin` | 42000 | decided (section 4 G15) | U2 rank-and-file |
+| `saga_u3_agnilasa` | 1200000000 | decided (section 4 G15) | **team leader** slot: Vewon 1.2B §9 |
+| `saga_u4_dercori` | 42000 | decided (section 4 G15) | U4 rank-and-file |
+| `saga_u4_ganos` | 86400000 | decided (section 4 G15) | individually-fought U4 fighter → Kettle tier §9 |
+| `saga_u4_ganos_true` | 86400000 | decided (section 4 G15) | transformed state shares the character's value (no separate number exists) |
+| `saga_u4_majora` | 86400000 | decided (section 4 G15) | individually-fought U4 fighter → Kettle tier §9 |
+| `saga_u4_monna` | 86400000 | decided (section 4 G15) | individually-fought U4 fighter → Kettle tier §9 |
+| `saga_u4_shosa` | 86400000 | decided (section 4 G15) | individually-fought U4 fighter → Kettle tier §9 |
+| `saga_u6_geppuman` | 42000 | decided (section 4 G15) | U6 rank-and-file (band floor) |
+| `saga_u9_basil` | 86400000 | decided (section 4 G15) | Wolf Brother with solo fights → Kettle tier §9 |
+| `saga_u9_bergamo` | 1200000000 | decided (section 4 G15) | **team leader** slot: Vewon 1.2B §9 |
+| `saga_u9_bergamo_giant` | 1200000000 | decided (section 4 G15) | giant state shares the leader's value (no separate number exists) |
+| `saga_u9_lavender` | 86400000 | decided (section 4 G15) | Wolf Brother with solo fights → Kettle tier §9 |
+| `saga_cl_giant_piccolo` | 322 | decided (section 4 G16) | Ma Junior, ruled PL 322 (owner) |
+| `saga_gogeta_base` | 10800000000000 | decided (section 4 G16) | Gogeta = Vegito rule; Vegito base 10.8T |
+| `saga_gogeta_blue` | 1080000000000000 | decided (section 4 G16) | Gogeta = Vegito rule; Vegito Blue 1.08e15 |
+| `saga_majunia` | 322 | decided (section 4 G16) | ruled PL 322 (owner): Ma Junior, official Raditz-era scouter |
+| `saga_majunia_giant` | 322 | decided (section 4 G16) | ruled PL 322 (owner): Ma Junior |
+| `saga_super_gogeta` | 10800000000000 | decided (section 4 G16) | plain id = base; pairs with saga_gogeta_base |
+| `saga_super_gogeta_ssb` | 1080000000000000 | decided (section 4 G16) | second Blue id; pairs with saga_gogeta_blue |
+| `saga_super_gohan` | 80000000 | decided (section 4 G16) | plain id = base body; Gohan SSJ 4B / 50 |
+| `saga_super_goku_farmer` | 70000000 | decided (section 4 G16) | ruled: inherit saga_super_goku base (owner) |
+| `saga_super_goku_sab` | 70000000 | decided (section 4 G16) | ruled: inherit saga_super_goku base (owner) |
+| `saga_super_goku_whis` | 70000000 | decided (section 4 G16) | ruled: inherit saga_super_goku base (owner) |
+| `saga_super_piccolo_giant` | 12050000000000000000000000 | decided (section 4 G16) | Orange Piccolo (asset-confirmed), 12.05e24 row note |
+| `saga_super_vegeta_jacke` | 800000000 | decided (section 4 G16) | inherits saga_super_vegeta (SSJ 800M) |
+| `saga_super_vegeta_whis` | 800000000 | decided (section 4 G16) | inherits saga_super_vegeta (SSJ 800M) |
+| `hoelle_goz` | 300 | decided (section 4 G17) | G17's stated anchor = the G9 ogre decision (config-implied BP 300); no canon number exists for Goz/Mez either |
+| `hoelle_mez` | 300 | decided (section 4 G17) | same |
+| `vampa_ba` | 100 | decided (section 4 G18) | the group's animal-tier option (G1 tier, Giran §1) — Vampa wildlife, not a quest KILL target |
+| `vampa_beast` | 100 | decided (section 4 G18) | animal tier (G1, Giran §1) — Vampa wildlife (the great beast of the pits) |
+| `vampa_broly_rampage` | 112000000000000000000 | decided (section 4 G18) | the group's *adult Wrathful state* reading confirmed by assets: the entity class is `BrolyRampage` (registe... |
+| `vampa_goliamite` | 100 | decided (section 4 G18) | animal tier (G1, Giran §1) — the pit beasts (`VampaBeasts.class`); no Vampa creature rows exist |
+| `saga_morosoldier` | 1500 | decided (section 4 G19) | role anchor: rank-and-file alien soldier (display "Moro's Soldier") → Frieza's soldiers §3; tagged `entitie... |
+| `saga_gomah_soldier_1` | 1001250000 | decided (section 4 G20) | G20 band midpoint (2.5M + 2B) / 2 — exact midpoint, all integers (divisible by 20) |
+| `saga_gomah_soldier_2` | 1001250000 | decided (section 4 G20) | identical soldier — same row |
+| `saga_rof_shisami` | 40000 | decided (section 4 G21) | named elite with no plausible row → the Ginyu-Force ladder's entry rung **Recoome 40,000 (§3)** (subordinat... |
+| `saga_rof_sorbet` | 1500 | decided (section 4 G21) | the group's anchor: ≈ Frieza's soldiers 1,500 §3 (commander tier of the rank-and-file; "barely a fighter") |
+| `saga_rof_tagoma` | 120000 | decided (section 4 G21) | "story-strong" per the group → the ladder's top **Captain Ginyu 120,000 (§3)**: the only tabulated strong-s... |
+
 ## (a) Confidence — the 10 shakiest numbers
 
 1. **Beerus 10_000_000_000_000_000_000_000 / Whis 15_000_000_000_000_000_000_000 / Champa 9_600_000_000_000_000_000 / Vados 15_400_000_000_000_000_000** — dbpl contradicts itself (sextillion vs quintillion, ~1000×), PPL wiki differs again, and Champa/Vados sit 10^3–10^4 below their rivals in the source that lists them. Only the *relative* 6/10/15 statement is official.

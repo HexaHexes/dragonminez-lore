@@ -1,6 +1,10 @@
 package org.bitwisemadness.dragonminezlore.api;
 
 import java.util.Map;
+//? if forge {
+import org.bitwisemadness.dragonminezlore.config.ServerConfig;
+import org.bitwisemadness.dragonminezlore.patch.EnemyStatDerivation;
+//?}
 
 /**
  * The boss base-stat lookup for the apotheosis LORE variant
@@ -93,6 +97,14 @@ public final class BossStatLookup {
      * The canonical base triple for a boss entity - the contract
      * dragonminez-apotheosis probes for reflectively.
      *
+     * <p>W1 (issue #8): the PL passes through the shared
+     * {@code formCompression} curve and the two enemy knobs (owner
+     * directive: bosses derive from the same canon table as every
+     * other enemy surface) before the triple is computed - the
+     * composition point apotheosis calls "base before rarity". The
+     * {@code BP = PL} identity holds on the compressed PL, before the
+     * knobs (the sanctioned overlay).</p>
+     *
      * @param id the boss entity id (e.g. "dmzsparking:saga_jiren_fp")
      * @return [health, melee, ki], or null when this repo has no value
      *         for the id (the caller falls back to its DEFAULT table)
@@ -105,8 +117,15 @@ public final class BossStatLookup {
         if (powerLevel == null) {
             return null;
         }
-        return new double[] {
+        //? if forge {
+        return EnemyStatDerivation.derive(powerLevel,
+                ServerConfig.formCompression(),
+                ServerConfig.enemyTankyMultiplier(),
+                ServerConfig.enemyDamageMultiplier());
+        //?} else {
+        /*return new double[] {
             powerLevel * 0.5D, powerLevel * 0.05D, powerLevel * 0.05D,
         };
+        *///?}
     }
 }

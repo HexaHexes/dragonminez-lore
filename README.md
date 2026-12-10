@@ -290,6 +290,43 @@ ships in `docs/form_equivalencies.md` so every mob-side PL
 representation (tournament fighters, boss PLs, datapack mobs) derives
 from the same numbers.
 
+## Enemy stats (issue #8 / W1)
+
+`patchMobStats` (default on) writes this mod's derived enemy stats into
+the two stat surfaces: `config/dragonminez/entities.json` and the
+quest/sidequest KILL objectives. The pipeline (one derivation, shared
+with the form ladder): **canon PL → `0.5×PL / 0.05×PL / 0.05×PL`**
+(the ruled mapping in `docs/derived_stats.md` §1, `BP = PL` identity
+checked here) **→ `formCompression`** (the *same* knob as the forms:
+anchor = SSJ3's BoG row 28,000,000,000, top = Beerus 5×10²¹, r = 1 is
+the exact full canon push) **→ the two knobs below**. Every live id is
+covered by the signed resource `data/dragonminez_lore/mob_disposition.json`
+(618 rows: 476 with a signed PL, 142 keep-stance), so nothing falls
+through to a registry default.
+
+| Knob | Default | Meaning |
+| --- | --- | --- |
+| `patchMobStats` | `true` | Write the derived mob stats. Off = stock `entities.json` and quest values. |
+| `enemyTankyMultiplier` | `1.0` | How tanky enemies are: multiplies derived **health** on all three surfaces (entities, quests, LORE boss base before rarity). `1.0` = as-derived. |
+| `enemyDamageMultiplier` | `1.0` | How damaging enemies are: multiplies derived **melee and ki** on all three surfaces. `1.0` = as-derived. |
+
+**Composition (the Q2 resolution):** the knobs apply at *write time*
+only - never on the natural-spawn curve. That keeps `BP = PL` true on
+every derived value (the knobs are the sanctioned overlay after the
+identity check), applies each knob exactly once per surface (no
+double-apply), and leaves `scaleBaseline` / `scaleStep` / `scaleCeiling`
+/ `scaleStatCap` untouched. The LORE boss path (`BossStatLookup`)
+applies the same compression + knobs as its base, before rarity.
+
+**What is never rewritten:** decided/classification excludes keep their
+registry-stance values and are never given derived stats; quest values
+for excluded ids stay untouched (DMZ's precedence does the rest -
+quest-tagged mobs skip `entities.json` entirely); `#`-prefixed
+objective placeholders stay disabled; and `Transform*` values keep
+their stock per-objective ratio to the base (a transform's separate
+entity PL stays an owner-retune item). The known quest-key typo
+(`dmzsparking:saga_u2_rozie` → `roasie`) is corrected in-pass.
+
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).
