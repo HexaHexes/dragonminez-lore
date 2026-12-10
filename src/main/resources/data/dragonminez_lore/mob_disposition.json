@@ -1,0 +1,2566 @@
+{
+    "dragonminez:bandit":  {
+                               "pl":  20
+                           },
+    "dragonminez:bio_cell_jr":  {
+                                    "pl":  2500000000
+                                },
+    "dragonminez:black_nimbus":  {
+                                     "keep":  [
+                                                  300,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "DBSagasEntity (namespace stance)"
+                                 },
+    "dragonminez:car":  {
+                            "keep":  [
+                                         50,
+                                         50,
+                                         0
+                                     ],
+                            "src":  "VehicleEntity"
+                        },
+    "dragonminez:cc576":  {
+                              "pl":  80
+                          },
+    "dragonminez:cc_namekian":  {
+                                    "keep":  [
+                                                 100,
+                                                 5,
+                                                 0
+                                             ],
+                                    "src":  "NamekTraderEntity (Q7 open)"
+                                },
+    "dragonminez:demon_villager":  {
+                                       "keep":  [
+                                                    40,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "DemonVillagersEntity$Resident"
+                                   },
+    "dragonminez:dino1":  {
+                              "pl":  100
+                          },
+    "dragonminez:dino2":  {
+                              "pl":  100
+                          },
+    "dragonminez:dino3":  {
+                              "pl":  100
+                          },
+    "dragonminez:dinokid":  {
+                                "pl":  50
+                            },
+    "dragonminez:evil_clone_goku":  {
+                                        "pl":  8000
+                                    },
+    "dragonminez:evil_clone_krillin":  {
+                                           "pl":  1770
+                                       },
+    "dragonminez:evil_clone_nappa":  {
+                                         "pl":  4000
+                                     },
+    "dragonminez:evil_clone_piccolo":  {
+                                           "pl":  3500
+                                       },
+    "dragonminez:evil_clone_vegeta":  {
+                                          "pl":  18000
+                                      },
+    "dragonminez:flying_nimbus":  {
+                                      "keep":  [
+                                                   300,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "DBSagasEntity (namespace stance)"
+                                  },
+    "dragonminez:frieza_capsule":  {
+                                       "keep":  [
+                                                    300,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "DBSagasEntity (namespace stance)"
+                                   },
+    "dragonminez:gete_cable":  {
+                                   "keep":  [
+                                                300,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "DBSagasEntity (namespace stance)"
+                               },
+    "dragonminez:gete_scrap":  {
+                                   "keep":  [
+                                                300,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "DBSagasEntity (namespace stance)"
+                               },
+    "dragonminez:giant_fish":  {
+                                   "pl":  100
+                               },
+    "dragonminez:giant_turtle":  {
+                                     "keep":  [
+                                                  40,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "GiantTurtle"
+                                 },
+    "dragonminez:giran":  {
+                              "pl":  100
+                          },
+    "dragonminez:gum_ball":  {
+                                 "keep":  [
+                                              300,
+                                              0,
+                                              0
+                                          ],
+                                 "src":  "DBSagasEntity (namespace stance)"
+                             },
+    "dragonminez:gum_bind":  {
+                                 "keep":  [
+                                              300,
+                                              0,
+                                              0
+                                          ],
+                                 "src":  "DBSagasEntity (namespace stance)"
+                             },
+    "dragonminez:hellzone_grenade":  {
+                                         "keep":  [
+                                                      300,
+                                                      0,
+                                                      0
+                                                  ],
+                                         "src":  "DBSagasEntity (namespace stance)"
+                                     },
+    "dragonminez:hellzone_grenade_orb":  {
+                                             "keep":  [
+                                                          300,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "src":  "DBSagasEntity (namespace stance)"
+                                         },
+    "dragonminez:ki_area":  {
+                                "keep":  [
+                                             300,
+                                             0,
+                                             0
+                                         ],
+                                "src":  "DBSagasEntity (namespace stance)"
+                            },
+    "dragonminez:ki_barrier":  {
+                                   "keep":  [
+                                                300,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "DBSagasEntity (namespace stance)"
+                               },
+    "dragonminez:ki_blast":  {
+                                 "keep":  [
+                                              300,
+                                              0,
+                                              0
+                                          ],
+                                 "src":  "DBSagasEntity (namespace stance)"
+                             },
+    "dragonminez:ki_disc":  {
+                                "keep":  [
+                                             300,
+                                             0,
+                                             0
+                                         ],
+                                "src":  "DBSagasEntity (namespace stance)"
+                            },
+    "dragonminez:ki_explosion":  {
+                                     "keep":  [
+                                                  300,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "DBSagasEntity (namespace stance)"
+                                 },
+    "dragonminez:ki_explosion_visual":  {
+                                            "keep":  [
+                                                         300,
+                                                         0,
+                                                         0
+                                                     ],
+                                            "src":  "DBSagasEntity (namespace stance)"
+                                        },
+    "dragonminez:ki_laser":  {
+                                 "keep":  [
+                                              300,
+                                              0,
+                                              0
+                                          ],
+                                 "src":  "DBSagasEntity (namespace stance)"
+                             },
+    "dragonminez:ki_wave":  {
+                                "keep":  [
+                                             300,
+                                             0,
+                                             0
+                                         ],
+                                "src":  "DBSagasEntity (namespace stance)"
+                            },
+    "dragonminez:kill_driver":  {
+                                    "keep":  [
+                                                 300,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "DBSagasEntity (namespace stance)"
+                                },
+    "dragonminez:majin_skill":  {
+                                    "keep":  [
+                                                 300,
+                                                 15,
+                                                 20
+                                             ],
+                                    "src":  "ShadowDummy/MajinSkillEntity"
+                                },
+    "dragonminez:master_babidi":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dragonminez:master_beerus":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dragonminez:master_cell":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dragonminez:master_dende":  {
+                                     "keep":  [
+                                                  100,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "MastersEntity"
+                                 },
+    "dragonminez:master_enma":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dragonminez:master_frieza":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dragonminez:master_gero":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dragonminez:master_gohan":  {
+                                     "keep":  [
+                                                  100,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "MastersEntity"
+                                 },
+    "dragonminez:master_goku":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dragonminez:master_grandkai":  {
+                                        "keep":  [
+                                                     100,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "MastersEntity"
+                                    },
+    "dragonminez:master_guru":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dragonminez:master_kaiosama":  {
+                                        "keep":  [
+                                                     100,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "MastersEntity"
+                                    },
+    "dragonminez:master_karin":  {
+                                     "keep":  [
+                                                  100,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "MastersEntity"
+                                 },
+    "dragonminez:master_krillin":  {
+                                       "keep":  [
+                                                    100,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "MastersEntity"
+                                   },
+    "dragonminez:master_oldkai":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dragonminez:master_otherworld_announcer":  {
+                                                    "keep":  [
+                                                                 100,
+                                                                 0,
+                                                                 0
+                                                             ],
+                                                    "src":  "MastersEntity"
+                                                },
+    "dragonminez:master_piccolo":  {
+                                       "keep":  [
+                                                    100,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "MastersEntity"
+                                   },
+    "dragonminez:master_popo":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dragonminez:master_roshi":  {
+                                     "keep":  [
+                                                  100,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "MastersEntity"
+                                 },
+    "dragonminez:master_tien":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dragonminez:master_toribot":  {
+                                       "keep":  [
+                                                    100,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "MastersEntity"
+                                   },
+    "dragonminez:master_trunks":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dragonminez:master_uranai":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dragonminez:master_uranai_earth":  {
+                                            "keep":  [
+                                                         100,
+                                                         0,
+                                                         0
+                                                     ],
+                                            "src":  "MastersEntity"
+                                        },
+    "dragonminez:master_vegeta":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dragonminez:master_whis":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dragonminez:master_yamcha":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dragonminez:mini_buu":  {
+                                 "pl":  130
+                             },
+    "dragonminez:mini_janemba_stampede":  {
+                                              "keep":  [
+                                                           300,
+                                                           0,
+                                                           0
+                                                       ],
+                                              "src":  "DBSagasEntity (namespace stance)"
+                                          },
+    "dragonminez:namek_frog":  {
+                                   "keep":  [
+                                                10,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "NamekFrog"
+                               },
+    "dragonminez:namek_frog_ginyu":  {
+                                         "pl":  100
+                                     },
+    "dragonminez:namek_trader":  {
+                                     "keep":  [
+                                                  100,
+                                                  5,
+                                                  0
+                                              ],
+                                     "src":  "NamekTraderEntity (Q7 open)"
+                                 },
+    "dragonminez:namek_warrior":  {
+                                      "pl":  1000
+                                  },
+    "dragonminez:porunga":  {
+                                "keep":  [
+                                             1000,
+                                             0,
+                                             0
+                                         ],
+                                "src":  "DragonWishEntity (summon)"
+                            },
+    "dragonminez:porunga_daima":  {
+                                      "keep":  [
+                                                   1000,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "DragonWishEntity (summon)"
+                                  },
+    "dragonminez:punch_machine":  {
+                                      "keep":  [
+                                                   1000,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "PunchMachineEntity"
+                                  },
+    "dragonminez:quest_npc":  {
+                                  "keep":  [
+                                               300,
+                                               0,
+                                               0
+                                           ],
+                                  "src":  "DBSagasEntity (namespace stance)"
+                              },
+    "dragonminez:red_ribbon_soldier":  {
+                                           "pl":  80
+                                       },
+    "dragonminez:robot1":  {
+                               "pl":  80
+                           },
+    "dragonminez:robot2":  {
+                               "pl":  80
+                           },
+    "dragonminez:robot3":  {
+                               "pl":  80
+                           },
+    "dragonminez:robotxv":  {
+                                "pl":  80
+                            },
+    "dragonminez:sabertooth":  {
+                                   "pl":  100
+                               },
+    "dragonminez:saga_a13":  {
+                                 "pl":  400000000
+                             },
+    "dragonminez:saga_a14":  {
+                                 "pl":  400000000
+                             },
+    "dragonminez:saga_a15":  {
+                                 "pl":  400000000
+                             },
+    "dragonminez:saga_a16":  {
+                                 "pl":  400000000
+                             },
+    "dragonminez:saga_a17":  {
+                                 "pl":  320000000
+                             },
+    "dragonminez:saga_a18":  {
+                                 "pl":  280000000
+                             },
+    "dragonminez:saga_a18_gt":  {
+                                    "pl":  280000000
+                                },
+    "dragonminez:saga_a19":  {
+                                 "pl":  70000000
+                             },
+    "dragonminez:saga_a8":  {
+                                "pl":  80
+                            },
+    "dragonminez:saga_akkuman":  {
+                                     "pl":  100
+                                 },
+    "dragonminez:saga_babidi":  {
+                                    "pl":  12
+                                },
+    "dragonminez:saga_baby":  {
+                                  "pl":  200000000
+                              },
+    "dragonminez:saga_baby_golden_ozaru":  {
+                                               "pl":  40000000000000
+                                           },
+    "dragonminez:saga_baby_vegeta":  {
+                                         "pl":  250000000000
+                                     },
+    "dragonminez:saga_bido":  {
+                                  "pl":  1295000000
+                              },
+    "dragonminez:saga_bio_broly":  {
+                                       "pl":  2500000000
+                                   },
+    "dragonminez:saga_bio_broly_giant":  {
+                                             "pl":  3125000000
+                                         },
+    "dragonminez:saga_bioman":  {
+                                    "pl":  5900
+                                },
+    "dragonminez:saga_bojack":  {
+                                    "pl":  2700000000
+                                },
+    "dragonminez:saga_bojack_fp":  {
+                                       "pl":  4320000000
+                                   },
+    "dragonminez:saga_bon_para":  {
+                                      "pl":  2000
+                                  },
+    "dragonminez:saga_broly_base":  {
+                                        "pl":  17500000
+                                    },
+    "dragonminez:saga_broly_lssj":  {
+                                        "pl":  1400000000
+                                    },
+    "dragonminez:saga_broly_ssj":  {
+                                       "pl":  875000000
+                                   },
+    "dragonminez:saga_broly_ssj_restricted":  {
+                                                  "pl":  1750
+                                              },
+    "dragonminez:saga_bujin":  {
+                                   "pl":  1295000000
+                               },
+    "dragonminez:saga_bulma":  {
+                                   "keep":  [
+                                                300,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "DBSagasEntity (namespace stance)"
+                               },
+    "dragonminez:saga_burter":  {
+                                    "pl":  45000
+                                },
+    "dragonminez:saga_buufat":  {
+                                    "pl":  16000000000
+                                },
+    "dragonminez:saga_cell_imperfect":  {
+                                            "pl":  250000000
+                                        },
+    "dragonminez:saga_cell_jr":  {
+                                     "pl":  2500000000
+                                 },
+    "dragonminez:saga_cell_perfect":  {
+                                          "pl":  3500000000
+                                      },
+    "dragonminez:saga_cell_semiperfect":  {
+                                              "pl":  800000000
+                                          },
+    "dragonminez:saga_cell_superperfect":  {
+                                               "pl":  8000000000
+                                           },
+    "dragonminez:saga_chaoz":  {
+                                   "pl":  100
+                               },
+    "dragonminez:saga_chichi":  {
+                                    "keep":  [
+                                                 300,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "DBSagasEntity (namespace stance)"
+                                },
+    "dragonminez:saga_colonel_silver":  {
+                                            "pl":  80
+                                        },
+    "dragonminez:saga_cooler":  {
+                                    "pl":  130000000
+                                },
+    "dragonminez:saga_cooler_5ta":  {
+                                        "pl":  470000000
+                                    },
+    "dragonminez:saga_cui":  {
+                                 "pl":  18000
+                             },
+    "dragonminez:saga_dabura":  {
+                                    "pl":  5000000000
+                                },
+    "dragonminez:saga_dodoria":  {
+                                     "pl":  22000
+                                 },
+    "dragonminez:saga_don_para":  {
+                                      "pl":  2000
+                                  },
+    "dragonminez:saga_dore":  {
+                                  "pl":  185000
+                              },
+    "dragonminez:saga_dr_wheelo":  {
+                                       "pl":  39000
+                                   },
+    "dragonminez:saga_dracula":  {
+                                     "pl":  100
+                                 },
+    "dragonminez:saga_drgero":  {
+                                    "pl":  80000000
+                                },
+    "dragonminez:saga_drum":  {
+                                  "pl":  200
+                              },
+    "dragonminez:saga_eis_shenron":  {
+                                         "pl":  30000000000000
+                                     },
+    "dragonminez:saga_evilbuu":  {
+                                     "pl":  40000000000
+                                 },
+    "dragonminez:saga_fgohan_base":  {
+                                         "pl":  2300000
+                                     },
+    "dragonminez:saga_fgohan_ssj":  {
+                                        "pl":  115000000
+                                    },
+    "dragonminez:saga_frieza_base":  {
+                                         "pl":  3000000
+                                     },
+    "dragonminez:saga_frieza_first":  {
+                                          "pl":  530000
+                                      },
+    "dragonminez:saga_frieza_fp":  {
+                                       "pl":  120000000
+                                   },
+    "dragonminez:saga_frieza_second":  {
+                                           "pl":  1000000
+                                       },
+    "dragonminez:saga_frieza_third":  {
+                                          "pl":  2000000
+                                      },
+    "dragonminez:saga_friezasoldier01":  {
+                                             "pl":  1500
+                                         },
+    "dragonminez:saga_friezasoldier02":  {
+                                             "pl":  1500
+                                         },
+    "dragonminez:saga_friezasoldier03":  {
+                                             "pl":  1500
+                                         },
+    "dragonminez:saga_ftrunks_base":  {
+                                          "pl":  3200000
+                                      },
+    "dragonminez:saga_ftrunks_kid_base":  {
+                                              "pl":  10000000
+                                          },
+    "dragonminez:saga_ftrunks_kid_ssj":  {
+                                             "pl":  500000000
+                                         },
+    "dragonminez:saga_ftrunks_ssg3":  {
+                                          "pl":  2100000000
+                                      },
+    "dragonminez:saga_ftrunks_ssj":  {
+                                         "pl":  160000000
+                                     },
+    "dragonminez:saga_garlick_jr":  {
+                                        "pl":  1000000
+                                    },
+    "dragonminez:saga_garlick_jr_transformed":  {
+                                                    "pl":  3000000
+                                                },
+    "dragonminez:saga_general_black_robot":  {
+                                                 "pl":  80
+                                             },
+    "dragonminez:saga_general_blue":  {
+                                          "pl":  80
+                                      },
+    "dragonminez:saga_general_red":  {
+                                         "pl":  80
+                                     },
+    "dragonminez:saga_gete_robot":  {
+                                        "pl":  80
+                                    },
+    "dragonminez:saga_ginyu":  {
+                                   "pl":  120000
+                               },
+    "dragonminez:saga_ginyu_goku":  {
+                                        "pl":  23000
+                                    },
+    "dragonminez:saga_giran":  {
+                                   "pl":  100
+                               },
+    "dragonminez:saga_glorio":  {
+                                    "pl":  37500000
+                                },
+    "dragonminez:saga_gogeta_ssj":  {
+                                        "pl":  2500000000
+                                    },
+    "dragonminez:saga_gogeta_ssj4":  {
+                                         "pl":  1.2E+16
+                                     },
+    "dragonminez:saga_gohan_end_base":  {
+                                            "pl":  80000000
+                                        },
+    "dragonminez:saga_gohan_end_ssj":  {
+                                           "pl":  4000000000
+                                       },
+    "dragonminez:saga_gohan_end_ssj2":  {
+                                            "pl":  9000000000
+                                        },
+    "dragonminez:saga_gohan_end_ultimate":  {
+                                                "pl":  90000000000
+                                            },
+    "dragonminez:saga_gohan_gt":  {
+                                      "pl":  2000000000
+                                  },
+    "dragonminez:saga_gohan_gt_baby":  {
+                                           "pl":  250000000000
+                                       },
+    "dragonminez:saga_gohan_gt_ssj":  {
+                                          "pl":  100000000000
+                                      },
+    "dragonminez:saga_gohan_mid_base":  {
+                                            "pl":  80000000
+                                        },
+    "dragonminez:saga_gohan_mid_ssj":  {
+                                           "pl":  4000000000
+                                       },
+    "dragonminez:saga_gohan_mid_ssj2":  {
+                                            "pl":  9000000000
+                                        },
+    "dragonminez:saga_goku_daima":  {
+                                        "pl":  2000000000
+                                    },
+    "dragonminez:saga_goku_daima_ssj":  {
+                                            "pl":  100000000000
+                                        },
+    "dragonminez:saga_goku_daima_ssj2":  {
+                                             "pl":  200000000000
+                                         },
+    "dragonminez:saga_goku_daima_ssj3":  {
+                                             "pl":  800000000000
+                                         },
+    "dragonminez:saga_goku_daima_ssj4":  {
+                                             "pl":  40000000000000
+                                         },
+    "dragonminez:saga_goku_early":  {
+                                        "pl":  8000
+                                    },
+    "dragonminez:saga_goku_early_noweights":  {
+                                                  "pl":  8000
+                                              },
+    "dragonminez:saga_goku_end_base":  {
+                                           "pl":  70000000
+                                       },
+    "dragonminez:saga_goku_end_ssj":  {
+                                          "pl":  3000000000
+                                      },
+    "dragonminez:saga_goku_end_ssj2":  {
+                                           "pl":  12000000000
+                                       },
+    "dragonminez:saga_goku_end_ssj3":  {
+                                           "pl":  48000000000
+                                       },
+    "dragonminez:saga_goku_gt":  {
+                                     "pl":  2000000000
+                                 },
+    "dragonminez:saga_goku_gt_ssj":  {
+                                         "pl":  100000000000
+                                     },
+    "dragonminez:saga_goku_gt_ssj3":  {
+                                          "pl":  800000000000
+                                      },
+    "dragonminez:saga_goku_gt_ssj4":  {
+                                          "pl":  40000000000000
+                                      },
+    "dragonminez:saga_goku_mid_base":  {
+                                           "pl":  3000000
+                                       },
+    "dragonminez:saga_goku_mid_ssj":  {
+                                          "pl":  150000000
+                                      },
+    "dragonminez:saga_goku_mini":  {
+                                       "pl":  90000000
+                                   },
+    "dragonminez:saga_goku_mini_ssj":  {
+                                           "pl":  4500000000
+                                       },
+    "dragonminez:saga_goku_mini_ssj2":  {
+                                            "pl":  9000000000
+                                        },
+    "dragonminez:saga_goku_mini_ssj3":  {
+                                            "pl":  180000000000
+                                        },
+    "dragonminez:saga_goku_mini_ssj4":  {
+                                            "pl":  9000000000000
+                                        },
+    "dragonminez:saga_goku_t23":  {
+                                      "pl":  416
+                                  },
+    "dragonminez:saga_gokua":  {
+                                   "pl":  1295000000
+                               },
+    "dragonminez:saga_gomah_mini":  {
+                                        "pl":  2000000000
+                                    },
+    "dragonminez:saga_gomah_soldier_1":  {
+                                             "pl":  1001250000
+                                         },
+    "dragonminez:saga_gomah_soldier_2":  {
+                                             "pl":  1001250000
+                                         },
+    "dragonminez:saga_gomah_third_eye":  {
+                                             "pl":  150000000000
+                                         },
+    "dragonminez:saga_goten":  {
+                                   "pl":  9500000
+                               },
+    "dragonminez:saga_goten_gt":  {
+                                      "pl":  1750000000
+                                  },
+    "dragonminez:saga_goten_gt_baby":  {
+                                           "pl":  250000000000
+                                       },
+    "dragonminez:saga_goten_gt_ssj":  {
+                                          "pl":  87500000000
+                                      },
+    "dragonminez:saga_goten_ssj":  {
+                                       "pl":  475000000
+                                   },
+    "dragonminez:saga_gotenks":  {
+                                     "pl":  8000000000
+                                 },
+    "dragonminez:saga_gotenks_ssj":  {
+                                         "pl":  20000000000
+                                     },
+    "dragonminez:saga_gotenks_ssj3":  {
+                                          "pl":  70000000000
+                                      },
+    "dragonminez:saga_guldo":  {
+                                   "pl":  10000
+                               },
+    "dragonminez:saga_hirudegarn":  {
+                                        "pl":  30000000000
+                                    },
+    "dragonminez:saga_hirudegarn_incomplete1":  {
+                                                    "pl":  15000000000
+                                                },
+    "dragonminez:saga_hirudegarn_incomplete2":  {
+                                                    "pl":  15000000000
+                                                },
+    "dragonminez:saga_hyper_rilldo":  {
+                                          "pl":  100000000000
+                                      },
+    "dragonminez:saga_invisible_man":  {
+                                           "pl":  100
+                                       },
+    "dragonminez:saga_jackie_chun":  {
+                                         "pl":  139
+                                     },
+    "dragonminez:saga_jackie_chun_fp":  {
+                                            "pl":  139
+                                        },
+    "dragonminez:saga_janemba_fat":  {
+                                         "pl":  15000000000
+                                     },
+    "dragonminez:saga_jeice":  {
+                                   "pl":  45000
+                               },
+    "dragonminez:saga_kibito":  {
+                                    "pl":  2000000
+                                },
+    "dragonminez:saga_kid_gohan":  {
+                                       "pl":  981
+                                   },
+    "dragonminez:saga_kid_goku":  {
+                                      "pl":  180
+                                  },
+    "dragonminez:saga_kid_krillin":  {
+                                         "pl":  36
+                                     },
+    "dragonminez:saga_kid_trunks":  {
+                                        "pl":  10000000
+                                    },
+    "dragonminez:saga_kid_trunks_ssj":  {
+                                            "pl":  500000000
+                                        },
+    "dragonminez:saga_kidbuu":  {
+                                    "pl":  50000000000
+                                },
+    "dragonminez:saga_king_cold":  {
+                                       "pl":  120000000
+                                   },
+    "dragonminez:saga_krillin":  {
+                                     "pl":  1770
+                                 },
+    "dragonminez:saga_ledgic":  {
+                                    "pl":  6000000000
+                                },
+    "dragonminez:saga_liang_xing_long":  {
+                                             "pl":  20000000
+                                         },
+    "dragonminez:saga_liu_xing_long":  {
+                                           "pl":  60000000000
+                                       },
+    "dragonminez:saga_liu_xing_long_transformed":  {
+                                                       "pl":  60000000000
+                                                   },
+    "dragonminez:saga_luud":  {
+                                  "pl":  6000000000
+                              },
+    "dragonminez:saga_mai_robot":  {
+                                       "pl":  210
+                                   },
+    "dragonminez:saga_majin_duu":  {
+                                       "pl":  15000000000
+                                   },
+    "dragonminez:saga_majin_kuu":  {
+                                       "pl":  1500000000
+                                   },
+    "dragonminez:saga_majunia":  {
+                                     "pl":  322
+                                 },
+    "dragonminez:saga_majunia_giant":  {
+                                           "pl":  322
+                                       },
+    "dragonminez:saga_majuub":  {
+                                    "pl":  2000000000000
+                                },
+    "dragonminez:saga_masked_warrior":  {
+                                            "pl":  139
+                                        },
+    "dragonminez:saga_mecha_frieza":  {
+                                          "pl":  140000000
+                                      },
+    "dragonminez:saga_metal_cooler":  {
+                                          "pl":  1000000000
+                                      },
+    "dragonminez:saga_metal_cooler_core":  {
+                                               "pl":  13000000
+                                           },
+    "dragonminez:saga_metal_rilldo":  {
+                                          "pl":  120000000000
+                                      },
+    "dragonminez:saga_morosoldier":  {
+                                         "pl":  1500
+                                     },
+    "dragonminez:saga_mr_satan":  {
+                                      "pl":  12
+                                  },
+    "dragonminez:saga_mummy":  {
+                                   "pl":  100
+                               },
+    "dragonminez:saga_nail":  {
+                                  "pl":  42000
+                              },
+    "dragonminez:saga_nam":  {
+                                 "pl":  100
+                             },
+    "dragonminez:saga_nappa":  {
+                                   "pl":  4000
+                               },
+    "dragonminez:saga_neiz":  {
+                                  "pl":  163000
+                              },
+    "dragonminez:saga_neo_shenron":  {
+                                         "pl":  60000000000
+                                     },
+    "dragonminez:saga_neo_shenron_transformed":  {
+                                                     "pl":  60000000000000
+                                                 },
+    "dragonminez:saga_ninja_murasaki":  {
+                                            "pl":  80
+                                        },
+    "dragonminez:saga_ogre_blue":  {
+                                       "pl":  300
+                                   },
+    "dragonminez:saga_ogre_red":  {
+                                      "pl":  300
+                                  },
+    "dragonminez:saga_omega_shenron":  {
+                                           "pl":  1E+15
+                                       },
+    "dragonminez:saga_oolong":  {
+                                    "pl":  10
+                                },
+    "dragonminez:saga_oolong_transformed":  {
+                                                "pl":  10
+                                            },
+    "dragonminez:saga_ozaru":  {
+                                   "pl":  9810
+                               },
+    "dragonminez:saga_ozaruvegeta":  {
+                                         "pl":  180000
+                                     },
+    "dragonminez:saga_paikuhan":  {
+                                      "pl":  3500000000
+                                  },
+    "dragonminez:saga_pan":  {
+                                 "pl":  1500000000
+                             },
+    "dragonminez:saga_paragus":  {
+                                     "keep":  [
+                                                  300,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "DBSagasEntity (namespace stance)"
+                                 },
+    "dragonminez:saga_piccolo":  {
+                                     "pl":  3500
+                                 },
+    "dragonminez:saga_piccolo_daimao_old":  {
+                                                "pl":  201
+                                            },
+    "dragonminez:saga_piccolo_daimao_young":  {
+                                                  "pl":  260
+                                              },
+    "dragonminez:saga_piccolo_kami":  {
+                                          "pl":  300000000
+                                      },
+    "dragonminez:saga_pilaf_robot":  {
+                                         "pl":  210
+                                     },
+    "dragonminez:saga_pilaf_robot_fused":  {
+                                               "pl":  210
+                                           },
+    "dragonminez:saga_puipui":  {
+                                    "pl":  2000000
+                                },
+    "dragonminez:saga_qi_xing_long":  {
+                                          "pl":  7000000
+                                      },
+    "dragonminez:saga_qi_xing_long_transformed":  {
+                                                      "pl":  70000000000000
+                                                  },
+    "dragonminez:saga_raditz":  {
+                                    "pl":  1500
+                                },
+    "dragonminez:saga_recoome":  {
+                                     "pl":  40000
+                                 },
+    "dragonminez:saga_rilldo":  {
+                                    "pl":  60000000000
+                                },
+    "dragonminez:saga_saibaman1":  {
+                                       "pl":  1200
+                                   },
+    "dragonminez:saga_saibaman2":  {
+                                       "pl":  1200
+                                   },
+    "dragonminez:saga_saibaman3":  {
+                                       "pl":  1200
+                                   },
+    "dragonminez:saga_saibaman4":  {
+                                       "pl":  1200
+                                   },
+    "dragonminez:saga_saibaman5":  {
+                                       "pl":  1200
+                                   },
+    "dragonminez:saga_saibaman6":  {
+                                       "pl":  1200
+                                   },
+    "dragonminez:saga_saiyan_elite":  {
+                                          "pl":  1500
+                                      },
+    "dragonminez:saga_saiyan_oozaru":  {
+                                           "pl":  12000
+                                       },
+    "dragonminez:saga_saiyan_soldier":  {
+                                            "pl":  1200
+                                        },
+    "dragonminez:saga_salza":  {
+                                   "pl":  170000
+                               },
+    "dragonminez:saga_sergeant_metallic":  {
+                                               "pl":  80
+                                           },
+    "dragonminez:saga_shin":  {
+                                  "pl":  2500000000
+                              },
+    "dragonminez:saga_shu_robot":  {
+                                       "pl":  210
+                                   },
+    "dragonminez:saga_slug":  {
+                                  "pl":  2600000
+                              },
+    "dragonminez:saga_slug_giant":  {
+                                        "pl":  5200000
+                                    },
+    "dragonminez:saga_slug_soldier":  {
+                                          "pl":  1000
+                                      },
+    "dragonminez:saga_son_para":  {
+                                      "pl":  2000
+                                  },
+    "dragonminez:saga_spopovitch":  {
+                                        "pl":  2000000
+                                    },
+    "dragonminez:saga_super_17":  {
+                                      "pl":  40000000000000
+                                  },
+    "dragonminez:saga_super_a13":  {
+                                       "pl":  400000000
+                                   },
+    "dragonminez:saga_super_baby_vegeta":  {
+                                               "pl":  1000000000000
+                                           },
+    "dragonminez:saga_super_baby_vegeta2":  {
+                                                "pl":  4000000000000
+                                            },
+    "dragonminez:saga_super_hirudegarn":  {
+                                              "pl":  60000000000
+                                          },
+    "dragonminez:saga_super_janemba":  {
+                                           "pl":  75000000000
+                                       },
+    "dragonminez:saga_superbuu":  {
+                                      "pl":  60000000000
+                                  },
+    "dragonminez:saga_superbuu_gohan":  {
+                                            "pl":  150000000000
+                                        },
+    "dragonminez:saga_superbuu_gotenks":  {
+                                              "pl":  130000000000
+                                          },
+    "dragonminez:saga_superbuu_piccolo":  {
+                                              "pl":  95000000000
+                                          },
+    "dragonminez:saga_syn_shenron":  {
+                                         "pl":  100000000000000
+                                     },
+    "dragonminez:saga_tamagami_1":  {
+                                        "pl":  40000000000
+                                    },
+    "dragonminez:saga_tamagami_1_powered":  {
+                                                "pl":  40000000000
+                                            },
+    "dragonminez:saga_tamagami_2":  {
+                                        "pl":  8200000000
+                                    },
+    "dragonminez:saga_tamagami_2_powered":  {
+                                                "pl":  135000000000
+                                            },
+    "dragonminez:saga_tamagami_3":  {
+                                        "pl":  90000000
+                                    },
+    "dragonminez:saga_tamagami_3_powered":  {
+                                                "pl":  562500000
+                                            },
+    "dragonminez:saga_tambourine":  {
+                                        "pl":  150
+                                    },
+    "dragonminez:saga_tao_pai_pai":  {
+                                         "pl":  110
+                                     },
+    "dragonminez:saga_tao_pai_pai_cyborg":  {
+                                                "pl":  210
+                                            },
+    "dragonminez:saga_teen_yamcha":  {
+                                         "pl":  20
+                                     },
+    "dragonminez:saga_tien_early":  {
+                                        "pl":  1830
+                                    },
+    "dragonminez:saga_tien_t23":  {
+                                      "pl":  1830
+                                  },
+    "dragonminez:saga_trunks_gt":  {
+                                       "pl":  1750000000
+                                   },
+    "dragonminez:saga_trunks_gt_baby":  {
+                                            "pl":  250000000000
+                                        },
+    "dragonminez:saga_trunks_gt_ssj":  {
+                                           "pl":  87500000000
+                                       },
+    "dragonminez:saga_turles":  {
+                                    "pl":  19000
+                                },
+    "dragonminez:saga_uub":  {
+                                 "pl":  50000000000
+                             },
+    "dragonminez:saga_vegeta":  {
+                                    "pl":  18000
+                                },
+    "dragonminez:saga_vegeta_daima":  {
+                                          "pl":  1600000000
+                                      },
+    "dragonminez:saga_vegeta_daima_ssj":  {
+                                              "pl":  80000000000
+                                          },
+    "dragonminez:saga_vegeta_daima_ssj2":  {
+                                               "pl":  160000000000
+                                           },
+    "dragonminez:saga_vegeta_daima_ssj3":  {
+                                               "pl":  640000000000
+                                           },
+    "dragonminez:saga_vegeta_end_base":  {
+                                             "pl":  110000000
+                                         },
+    "dragonminez:saga_vegeta_end_ssj":  {
+                                            "pl":  800000000
+                                        },
+    "dragonminez:saga_vegeta_end_ssj2":  {
+                                             "pl":  12000000000
+                                         },
+    "dragonminez:saga_vegeta_gt":  {
+                                       "pl":  1600000000
+                                   },
+    "dragonminez:saga_vegeta_gt_ssj":  {
+                                           "pl":  80000000000
+                                       },
+    "dragonminez:saga_vegeta_gt_ssj2":  {
+                                            "pl":  160000000000
+                                        },
+    "dragonminez:saga_vegeta_gt_ssj4":  {
+                                            "pl":  120000000000000
+                                        },
+    "dragonminez:saga_vegeta_majin":  {
+                                          "pl":  12000000000
+                                      },
+    "dragonminez:saga_vegeta_mid_base":  {
+                                             "pl":  16000000
+                                         },
+    "dragonminez:saga_vegeta_mid_ssg2":  {
+                                             "pl":  1200000000
+                                         },
+    "dragonminez:saga_vegeta_mid_ssj":  {
+                                            "pl":  800000000
+                                        },
+    "dragonminez:saga_vegeta_mini":  {
+                                         "pl":  84000000
+                                     },
+    "dragonminez:saga_vegeta_mini_ssj":  {
+                                             "pl":  4200000000
+                                         },
+    "dragonminez:saga_vegeta_mini_ssj2":  {
+                                              "pl":  8400000000
+                                          },
+    "dragonminez:saga_vegeta_mini_ssj3":  {
+                                              "pl":  86000000000
+                                          },
+    "dragonminez:saga_vegeta_namek":  {
+                                          "pl":  24000
+                                      },
+    "dragonminez:saga_vegetto_base":  {
+                                          "pl":  200000000000
+                                      },
+    "dragonminez:saga_vegetto_ssj":  {
+                                         "pl":  500000000000
+                                     },
+    "dragonminez:saga_videl":  {
+                                   "keep":  [
+                                                300,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "DBSagasEntity (namespace stance)"
+                               },
+    "dragonminez:saga_world_tournament_announcer":  {
+                                                        "keep":  [
+                                                                     300,
+                                                                     0,
+                                                                     0
+                                                                 ],
+                                                        "src":  "DBSagasEntity (namespace stance)"
+                                                    },
+    "dragonminez:saga_wu_xing_long":  {
+                                          "pl":  5000000
+                                      },
+    "dragonminez:saga_wu_xing_long_transformed":  {
+                                                      "pl":  50000000000000
+                                                  },
+    "dragonminez:saga_yajirobe":  {
+                                      "pl":  970
+                                  },
+    "dragonminez:saga_yakon":  {
+                                   "pl":  800000000
+                               },
+    "dragonminez:saga_yamcha":  {
+                                    "pl":  1480
+                                },
+    "dragonminez:saga_yamcha_t23":  {
+                                        "pl":  1480
+                                    },
+    "dragonminez:saga_young_tien":  {
+                                        "pl":  180
+                                    },
+    "dragonminez:saga_young_yamcha":  {
+                                          "pl":  135
+                                      },
+    "dragonminez:saga_zangya":  {
+                                    "pl":  1295000000
+                                },
+    "dragonminez:saga_zarbon":  {
+                                    "pl":  23000
+                                },
+    "dragonminez:saga_zarbont1":  {
+                                      "pl":  30000
+                                  },
+    "dragonminez:shadow_dummy":  {
+                                     "keep":  [
+                                                  300,
+                                                  15,
+                                                  20
+                                              ],
+                                     "src":  "ShadowDummy/MajinSkillEntity"
+                                 },
+    "dragonminez:shenron":  {
+                                "keep":  [
+                                             1000,
+                                             0,
+                                             0
+                                         ],
+                                "src":  "DragonWishEntity (summon)"
+                            },
+    "dragonminez:sp_blue_hurricane":  {
+                                          "keep":  [
+                                                       300,
+                                                       0,
+                                                       0
+                                                   ],
+                                          "src":  "DBSagasEntity (namespace stance)"
+                                      },
+    "dragonminez:sp_dragon_fist":  {
+                                       "keep":  [
+                                                    300,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "DBSagasEntity (namespace stance)"
+                                   },
+    "dragonminez:sp_majin_candy":  {
+                                       "keep":  [
+                                                    300,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "DBSagasEntity (namespace stance)"
+                                   },
+    "dragonminez:sp_ozaru_fist":  {
+                                      "keep":  [
+                                                   300,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "DBSagasEntity (namespace stance)"
+                                  },
+    "dragonminez:spacepod":  {
+                                 "keep":  [
+                                              50,
+                                              50,
+                                              0
+                                          ],
+                                 "src":  "VehicleEntity"
+                             },
+    "dragonminez:tamagami_pillar":  {
+                                        "keep":  [
+                                                     300,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "DBSagasEntity (namespace stance)"
+                                    },
+    "dragonminez:thrown_tamagami_hammer":  {
+                                               "keep":  [
+                                                            300,
+                                                            0,
+                                                            0
+                                                        ],
+                                               "src":  "DBSagasEntity (namespace stance)"
+                                           },
+    "dragonminez:time_patroller":  {
+                                       "keep":  [
+                                                    300,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "DBSagasEntity (namespace stance)"
+                                   },
+    "dragonminez:worldboss_gomah":  {
+                                        "pl":  18000000000000
+                                    },
+    "dragonminez:worldboss_janemba_fat":  {
+                                              "pl":  15000000000
+                                          },
+    "dragonminez:worldboss_metal_cooler":  {
+                                               "pl":  1000000000
+                                           },
+    "dragonminez:worldboss_metal_cooler_copy":  {
+                                                    "pl":  1000000000
+                                                },
+    "dragonminez:worldboss_metal_cooler_core":  {
+                                                    "pl":  13000000
+                                                },
+    "dragonminez:worldboss_mini_janemba":  {
+                                               "pl":  15000000000
+                                           },
+    "dragonminez:worldboss_super_janemba":  {
+                                                "pl":  75000000000
+                                            },
+    "dragonminez:worldboss_tamagami_1":  {
+                                             "pl":  40000000000
+                                         },
+    "dragonminez:worldboss_tamagami_1_powered":  {
+                                                     "pl":  40000000000
+                                                 },
+    "dragonminez:worldboss_tamagami_2":  {
+                                             "pl":  8200000000
+                                         },
+    "dragonminez:worldboss_tamagami_2_powered":  {
+                                                     "pl":  135000000000
+                                                 },
+    "dragonminez:worldboss_tamagami_3":  {
+                                             "pl":  90000000
+                                         },
+    "dragonminez:worldboss_tamagami_3_powered":  {
+                                                     "pl":  562500000
+                                                 },
+    "dragonminez:worldboss_turles":  {
+                                         "pl":  380000
+                                     },
+    "dmzsparking:bardock_ship":  {
+                                     "keep":  [
+                                                  200,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "SparkingSagaEntity (namespace stance)"
+                                 },
+    "dmzsparking:cc_ship":  {
+                                "keep":  [
+                                             200,
+                                             0,
+                                             0
+                                         ],
+                                "src":  "SparkingSagaEntity (namespace stance)"
+                            },
+    "dmzsparking:companion":  {
+                                  "keep":  [
+                                               60,
+                                               6,
+                                               0
+                                           ],
+                                  "src":  "SparkingSaga companion/fighter"
+                              },
+    "dmzsparking:cruise_seat":  {
+                                    "keep":  [
+                                                 200,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "SparkingSagaEntity (namespace stance)"
+                                },
+    "dmzsparking:fernwelt_beerus":  {
+                                        "keep":  [
+                                                     200,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "FarFigure"
+                                    },
+    "dmzsparking:fernwelt_beerus_feast":  {
+                                              "keep":  [
+                                                           200,
+                                                           0,
+                                                           0
+                                                       ],
+                                              "src":  "FarFigure"
+                                          },
+    "dmzsparking:fernwelt_cube":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "FarFigure"
+                                  },
+    "dmzsparking:fernwelt_kami":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "FarFigure"
+                                  },
+    "dmzsparking:fernwelt_moori":  {
+                                       "keep":  [
+                                                    200,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "FarFigure"
+                                   },
+    "dmzsparking:fernwelt_oracle_fish":  {
+                                             "keep":  [
+                                                          200,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "src":  "FarFigure"
+                                         },
+    "dmzsparking:fernwelt_pybara":  {
+                                        "keep":  [
+                                                     200,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "FarFigure"
+                                    },
+    "dmzsparking:fernwelt_whis":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "FarFigure"
+                                  },
+    "dmzsparking:fernwelt_yardrati":  {
+                                          "keep":  [
+                                                       200,
+                                                       0,
+                                                       0
+                                                   ],
+                                          "src":  "FarFigure"
+                                      },
+    "dmzsparking:fernwelt_yardrati_gruen":  {
+                                                "keep":  [
+                                                             200,
+                                                             0,
+                                                             0
+                                                         ],
+                                                "src":  "FarFigure"
+                                            },
+    "dmzsparking:fighter":  {
+                                "keep":  [
+                                             60,
+                                             6,
+                                             0
+                                         ],
+                                "src":  "SparkingSaga companion/fighter"
+                            },
+    "dmzsparking:frost_spar_partner":  {
+                                           "keep":  [
+                                                        200,
+                                                        20,
+                                                        0
+                                                    ],
+                                           "src":  "SparkingSagaEntity (fights)"
+                                       },
+    "dmzsparking:glind_spar_partner":  {
+                                           "keep":  [
+                                                        200,
+                                                        20,
+                                                        0
+                                                    ],
+                                           "src":  "SparkingSagaEntity (fights)"
+                                       },
+    "dmzsparking:hoelle_goz":  {
+                                   "pl":  300
+                               },
+    "dmzsparking:hoelle_mez":  {
+                                   "pl":  300
+                               },
+    "dmzsparking:master_broly":  {
+                                     "keep":  [
+                                                  100,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "MastersEntity"
+                                 },
+    "dmzsparking:master_buu":  {
+                                   "keep":  [
+                                                100,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "MastersEntity"
+                               },
+    "dmzsparking:master_tien":  {
+                                    "keep":  [
+                                                 100,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "MastersEntity"
+                                },
+    "dmzsparking:master_zamasu":  {
+                                      "keep":  [
+                                                   100,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "MastersEntity"
+                                  },
+    "dmzsparking:namek_resident":  {
+                                       "keep":  [
+                                                    100,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "NamekVillagerEntity"
+                                   },
+    "dmzsparking:namek_spar_partner":  {
+                                           "keep":  [
+                                                        200,
+                                                        20,
+                                                        0
+                                                    ],
+                                           "src":  "SparkingSagaEntity (fights)"
+                                       },
+    "dmzsparking:own_ship_body":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "SparkingSagaEntity (namespace stance)"
+                                  },
+    "dmzsparking:saga_beerus":  {
+                                    "pl":  1E+22
+                                },
+    "dmzsparking:saga_bubbles":  {
+                                     "keep":  [
+                                                  200,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "SparkingSagaEntity (namespace stance)"
+                                 },
+    "dmzsparking:saga_bulma_android":  {
+                                           "keep":  [
+                                                        200,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "src":  "SparkingSagaEntity (namespace stance)"
+                                       },
+    "dmzsparking:saga_bulma_buu":  {
+                                       "keep":  [
+                                                    200,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "SparkingSagaEntity (namespace stance)"
+                                   },
+    "dmzsparking:saga_bulma_classic":  {
+                                           "keep":  [
+                                                        200,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "src":  "SparkingSagaEntity (namespace stance)"
+                                       },
+    "dmzsparking:saga_bulma_gt":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "SparkingSagaEntity (namespace stance)"
+                                  },
+    "dmzsparking:saga_bulma_namek":  {
+                                         "keep":  [
+                                                      200,
+                                                      0,
+                                                      0
+                                                  ],
+                                         "src":  "SparkingSagaEntity (namespace stance)"
+                                     },
+    "dmzsparking:saga_cl_android8":  {
+                                         "pl":  80
+                                     },
+    "dmzsparking:saga_cl_bacterian":  {
+                                          "pl":  139
+                                      },
+    "dmzsparking:saga_cl_buyon":  {
+                                      "pl":  80
+                                  },
+    "dmzsparking:saga_cl_chiaotzu":  {
+                                         "pl":  100
+                                     },
+    "dmzsparking:saga_cl_chiaotzu2":  {
+                                          "pl":  610
+                                      },
+    "dmzsparking:saga_cl_colonel_violet":  {
+                                               "pl":  80
+                                           },
+    "dmzsparking:saga_cl_commander_red":  {
+                                              "pl":  80
+                                          },
+    "dmzsparking:saga_cl_cymbal":  {
+                                       "pl":  150
+                                   },
+    "dmzsparking:saga_cl_devil":  {
+                                      "pl":  100
+                                  },
+    "dmzsparking:saga_cl_fortuneteller_baba":  {
+                                                   "keep":  [
+                                                                200,
+                                                                0,
+                                                                0
+                                                            ],
+                                                   "src":  "SparkingSagaEntity (namespace stance)"
+                                               },
+    "dmzsparking:saga_cl_general_blue":  {
+                                             "pl":  80
+                                         },
+    "dmzsparking:saga_cl_general_white":  {
+                                              "pl":  80
+                                          },
+    "dmzsparking:saga_cl_giant_piccolo":  {
+                                              "pl":  322
+                                          },
+    "dmzsparking:saga_cl_grandpa_gohan":  {
+                                              "keep":  [
+                                                           200,
+                                                           0,
+                                                           0
+                                                       ],
+                                              "src":  "SparkingSagaEntity (namespace stance)"
+                                          },
+    "dmzsparking:saga_cl_jackie_chun2":  {
+                                             "pl":  139
+                                         },
+    "dmzsparking:saga_cl_jackie_chun3":  {
+                                             "pl":  139
+                                         },
+    "dmzsparking:saga_cl_kami":  {
+                                     "pl":  420
+                                 },
+    "dmzsparking:saga_cl_king_chappa":  {
+                                            "pl":  139
+                                        },
+    "dmzsparking:saga_cl_king_piccolo":  {
+                                             "pl":  201
+                                         },
+    "dmzsparking:saga_cl_king_piccolo2":  {
+                                              "pl":  260
+                                          },
+    "dmzsparking:saga_cl_launch":  {
+                                       "keep":  [
+                                                    200,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "SparkingSagaEntity (namespace stance)"
+                                   },
+    "dmzsparking:saga_cl_mai":  {
+                                    "keep":  [
+                                                 200,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "SparkingSagaEntity (namespace stance)"
+                                },
+    "dmzsparking:saga_cl_mai_mecha":  {
+                                          "pl":  210
+                                      },
+    "dmzsparking:saga_cl_major_metallitron":  {
+                                                  "pl":  80
+                                              },
+    "dmzsparking:saga_cl_man_wolf":  {
+                                         "pl":  100
+                                     },
+    "dmzsparking:saga_cl_master_shen":  {
+                                            "pl":  120
+                                        },
+    "dmzsparking:saga_cl_mercenary_tao":  {
+                                              "pl":  110
+                                          },
+    "dmzsparking:saga_cl_mercenary_tao2":  {
+                                               "pl":  210
+                                           },
+    "dmzsparking:saga_cl_mummy":  {
+                                      "pl":  100
+                                  },
+    "dmzsparking:saga_cl_ninja_murasaki":  {
+                                               "pl":  80
+                                           },
+    "dmzsparking:saga_cl_officer_black":  {
+                                              "pl":  80
+                                          },
+    "dmzsparking:saga_cl_officer_black2":  {
+                                               "pl":  80
+                                           },
+    "dmzsparking:saga_cl_pamput":  {
+                                       "pl":  139
+                                   },
+    "dmzsparking:saga_cl_piano":  {
+                                      "pl":  201
+                                  },
+    "dmzsparking:saga_cl_pilaf":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "SparkingSagaEntity (namespace stance)"
+                                  },
+    "dmzsparking:saga_cl_pilaf_mecha":  {
+                                            "pl":  210
+                                        },
+    "dmzsparking:saga_cl_pilaf_mecha_combined":  {
+                                                     "pl":  210
+                                                 },
+    "dmzsparking:saga_cl_puar":  {
+                                     "keep":  [
+                                                  200,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "SparkingSagaEntity (namespace stance)"
+                                 },
+    "dmzsparking:saga_cl_red_ribbon_soldier_bazooka":  {
+                                                           "pl":  20
+                                                       },
+    "dmzsparking:saga_cl_red_ribbon_soldier_gunner":  {
+                                                          "pl":  20
+                                                      },
+    "dmzsparking:saga_cl_saiyan1":  {
+                                        "pl":  1200
+                                    },
+    "dmzsparking:saga_cl_saiyan2":  {
+                                        "pl":  1200
+                                    },
+    "dmzsparking:saga_cl_shu":  {
+                                    "keep":  [
+                                                 200,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "SparkingSagaEntity (namespace stance)"
+                                },
+    "dmzsparking:saga_cl_shu_mecha":  {
+                                          "pl":  210
+                                      },
+    "dmzsparking:saga_cl_tournament_announcer":  {
+                                                     "keep":  [
+                                                                  200,
+                                                                  0,
+                                                                  0
+                                                              ],
+                                                     "src":  "SparkingSagaEntity (namespace stance)"
+                                                 },
+    "dmzsparking:saga_cl_vampire":  {
+                                        "pl":  100
+                                    },
+    "dmzsparking:saga_gine":  {
+                                  "keep":  [
+                                               200,
+                                               0,
+                                               0
+                                           ],
+                                  "src":  "SparkingSagaEntity (namespace stance)"
+                              },
+    "dmzsparking:saga_gogeta_base":  {
+                                         "pl":  10800000000000
+                                     },
+    "dmzsparking:saga_gogeta_blue":  {
+                                         "pl":  1.08E+15
+                                     },
+    "dmzsparking:saga_gogeta_ssj":  {
+                                        "pl":  2500000000
+                                    },
+    "dmzsparking:saga_goku_black":  {
+                                        "pl":  90000000
+                                    },
+    "dmzsparking:saga_goku_black_rose":  {
+                                             "pl":  9500000000000
+                                         },
+    "dmzsparking:saga_gregory":  {
+                                     "keep":  [
+                                                  200,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "SparkingSagaEntity (namespace stance)"
+                                 },
+    "dmzsparking:saga_gt_baby2":  {
+                                      "pl":  4000000000000
+                                  },
+    "dmzsparking:saga_gt_baby_oozaru":  {
+                                            "pl":  40000000000000
+                                        },
+    "dmzsparking:saga_gt_baby_ssj":  {
+                                         "pl":  500000000000
+                                     },
+    "dmzsparking:saga_gt_baby_ssj2":  {
+                                          "pl":  1000000000000
+                                      },
+    "dmzsparking:saga_gt_dragon2":  {
+                                        "pl":  20000000
+                                    },
+    "dmzsparking:saga_gt_dragon3":  {
+                                        "pl":  30000000000000
+                                    },
+    "dmzsparking:saga_gt_dragon4":  {
+                                        "pl":  60000000000
+                                    },
+    "dmzsparking:saga_gt_dragon4fp":  {
+                                          "pl":  60000000000000
+                                      },
+    "dmzsparking:saga_gt_dragon5":  {
+                                        "pl":  5000000
+                                    },
+    "dmzsparking:saga_gt_dragon5fp":  {
+                                          "pl":  50000000000000
+                                      },
+    "dmzsparking:saga_gt_dragon6":  {
+                                        "pl":  60000000000
+                                    },
+    "dmzsparking:saga_gt_dragon6t":  {
+                                         "pl":  60000000000
+                                     },
+    "dmzsparking:saga_gt_dragon7":  {
+                                        "pl":  7000000
+                                    },
+    "dmzsparking:saga_gt_dragon7pan":  {
+                                           "pl":  70000000000000
+                                       },
+    "dmzsparking:saga_gt_dragon7t":  {
+                                         "pl":  35000000000
+                                     },
+    "dmzsparking:saga_gt_luud_fp":  {
+                                        "pl":  12000000000
+                                    },
+    "dmzsparking:saga_gt_omega":  {
+                                      "pl":  1E+15
+                                  },
+    "dmzsparking:saga_gt_rilldo_meta":  {
+                                            "pl":  120000000000
+                                        },
+    "dmzsparking:saga_gt_syn":  {
+                                    "pl":  100000000000000
+                                },
+    "dmzsparking:saga_hit":  {
+                                 "pl":  10000000000000
+                             },
+    "dmzsparking:saga_hit_top":  {
+                                     "pl":  10000000000000
+                                 },
+    "dmzsparking:saga_jiren":  {
+                                   "pl":  12000000000000
+                               },
+    "dmzsparking:saga_jiren_fp":  {
+                                      "pl":  14000000000000
+                                  },
+    "dmzsparking:saga_king_vegeta":  {
+                                         "pl":  18000
+                                     },
+    "dmzsparking:saga_mv_broly_base":  {
+                                           "pl":  70000000000000
+                                       },
+    "dmzsparking:saga_mv_broly_lssj":  {
+                                           "pl":  1.12E+25
+                                       },
+    "dmzsparking:saga_mv_broly_ssj":  {
+                                          "pl":  7E+21
+                                      },
+    "dmzsparking:saga_mv_broly_wrath":  {
+                                            "pl":  1.12E+20
+                                        },
+    "dmzsparking:saga_mv_cell_max":  {
+                                         "pl":  1.2E+25
+                                     },
+    "dmzsparking:saga_mv_gamma1":  {
+                                       "pl":  9.5E+22
+                                   },
+    "dmzsparking:saga_mv_gamma2":  {
+                                       "pl":  9.5E+22
+                                   },
+    "dmzsparking:saga_mv_paragus":  {
+                                        "keep":  [
+                                                     200,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "SparkingSagaEntity (namespace stance)"
+                                    },
+    "dmzsparking:saga_rof_golden_frieza":  {
+                                               "pl":  11000000000000
+                                           },
+    "dmzsparking:saga_rof_shisami":  {
+                                         "pl":  40000
+                                     },
+    "dmzsparking:saga_rof_sorbet":  {
+                                        "pl":  1500
+                                    },
+    "dmzsparking:saga_rof_tagoma":  {
+                                        "pl":  120000
+                                    },
+    "dmzsparking:saga_super_a17_ranger":  {
+                                              "pl":  320000000
+                                          },
+    "dmzsparking:saga_super_a18_party":  {
+                                             "pl":  280000000
+                                         },
+    "dmzsparking:saga_super_a18_top":  {
+                                           "pl":  280000000
+                                       },
+    "dmzsparking:saga_super_broly":  {
+                                         "pl":  70000000000000
+                                     },
+    "dmzsparking:saga_super_broly_giant":  {
+                                               "pl":  1.12E+20
+                                           },
+    "dmzsparking:saga_super_broly_ikari":  {
+                                               "pl":  1.12E+20
+                                           },
+    "dmzsparking:saga_super_broly_lssj":  {
+                                              "pl":  1.12E+25
+                                          },
+    "dmzsparking:saga_super_broly_ssj":  {
+                                             "pl":  7E+21
+                                         },
+    "dmzsparking:saga_super_bulma_ski":  {
+                                             "keep":  [
+                                                          200,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "src":  "SparkingSagaEntity (namespace stance)"
+                                         },
+    "dmzsparking:saga_super_cell_max":  {
+                                            "pl":  1.2E+25
+                                        },
+    "dmzsparking:saga_super_champa":  {
+                                          "pl":  9.6E+18
+                                      },
+    "dmzsparking:saga_super_future_mai":  {
+                                              "keep":  [
+                                                           200,
+                                                           0,
+                                                           0
+                                                       ],
+                                              "src":  "SparkingSagaEntity (namespace stance)"
+                                          },
+    "dmzsparking:saga_super_future_zeno":  {
+                                               "keep":  [
+                                                            200,
+                                                            0,
+                                                            0
+                                                        ],
+                                               "src":  "SparkingSagaEntity (namespace stance)"
+                                           },
+    "dmzsparking:saga_super_gamma1":  {
+                                          "pl":  9.5E+22
+                                      },
+    "dmzsparking:saga_super_gamma2":  {
+                                          "pl":  9.5E+22
+                                      },
+    "dmzsparking:saga_super_gogeta":  {
+                                          "pl":  10800000000000
+                                      },
+    "dmzsparking:saga_super_gogeta_ssb":  {
+                                              "pl":  1.08E+15
+                                          },
+    "dmzsparking:saga_super_gohan":  {
+                                         "pl":  80000000
+                                     },
+    "dmzsparking:saga_super_gohan_beast":  {
+                                               "pl":  2.1528E+25
+                                           },
+    "dmzsparking:saga_super_gohan_ssj":  {
+                                             "pl":  4000000000
+                                         },
+    "dmzsparking:saga_super_gohan_top":  {
+                                             "pl":  4000000000
+                                         },
+    "dmzsparking:saga_super_goku":  {
+                                        "pl":  70000000
+                                    },
+    "dmzsparking:saga_super_goku_farmer":  {
+                                               "pl":  70000000
+                                           },
+    "dmzsparking:saga_super_goku_sab":  {
+                                            "pl":  70000000
+                                        },
+    "dmzsparking:saga_super_goku_ssb":  {
+                                            "pl":  7650000000000
+                                        },
+    "dmzsparking:saga_super_goku_ssg":  {
+                                            "pl":  1400000000000
+                                        },
+    "dmzsparking:saga_super_goku_whis":  {
+                                             "pl":  70000000
+                                         },
+    "dmzsparking:saga_super_goten":  {
+                                         "pl":  9500000
+                                     },
+    "dmzsparking:saga_super_gowasu":  {
+                                          "pl":  2500000000
+                                      },
+    "dmzsparking:saga_super_grand_priest":  {
+                                                "pl":  1E+23
+                                            },
+    "dmzsparking:saga_super_jaco":  {
+                                        "pl":  120000
+                                    },
+    "dmzsparking:saga_super_mai":  {
+                                       "keep":  [
+                                                    200,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "SparkingSagaEntity (namespace stance)"
+                                   },
+    "dmzsparking:saga_super_monaka":  {
+                                          "pl":  42000
+                                      },
+    "dmzsparking:saga_super_pan":  {
+                                       "pl":  15
+                                   },
+    "dmzsparking:saga_super_piccolo_giant":  {
+                                                 "pl":  1.205E+25
+                                             },
+    "dmzsparking:saga_super_piccolo_orange":  {
+                                                  "pl":  1.205E+25
+                                              },
+    "dmzsparking:saga_super_pilaf":  {
+                                         "keep":  [
+                                                      200,
+                                                      0,
+                                                      0
+                                                  ],
+                                         "src":  "SparkingSagaEntity (namespace stance)"
+                                     },
+    "dmzsparking:saga_super_roshi":  {
+                                         "pl":  139
+                                     },
+    "dmzsparking:saga_super_shu":  {
+                                       "keep":  [
+                                                    200,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "SparkingSagaEntity (namespace stance)"
+                                   },
+    "dmzsparking:saga_super_tien":  {
+                                        "pl":  1830
+                                    },
+    "dmzsparking:saga_super_trunks":  {
+                                          "pl":  10000000
+                                      },
+    "dmzsparking:saga_super_vados":  {
+                                         "pl":  1.54E+19
+                                     },
+    "dmzsparking:saga_super_vegeta":  {
+                                          "pl":  800000000
+                                      },
+    "dmzsparking:saga_super_vegeta_jacke":  {
+                                                "pl":  800000000
+                                            },
+    "dmzsparking:saga_super_vegeta_ssb":  {
+                                              "pl":  11000000000000
+                                          },
+    "dmzsparking:saga_super_vegeta_whis":  {
+                                               "pl":  800000000
+                                           },
+    "dmzsparking:saga_super_vegito_ssb":  {
+                                              "pl":  1.08E+15
+                                          },
+    "dmzsparking:saga_super_zeno":  {
+                                        "keep":  [
+                                                     200,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "SparkingSagaEntity (namespace stance)"
+                                    },
+    "dmzsparking:saga_super_zeno_guard":  {
+                                              "keep":  [
+                                                           200,
+                                                           0,
+                                                           0
+                                                       ],
+                                              "src":  "SparkingSagaEntity (namespace stance)"
+                                          },
+    "dmzsparking:saga_super_zuno":  {
+                                        "keep":  [
+                                                     200,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "SparkingSagaEntity (namespace stance)"
+                                    },
+    "dmzsparking:saga_tk_caulifla":  {
+                                         "pl":  93000000
+                                     },
+    "dmzsparking:saga_tk_dyspo":  {
+                                      "pl":  4000000000000
+                                  },
+    "dmzsparking:saga_tk_kale":  {
+                                     "pl":  30000000
+                                 },
+    "dmzsparking:saga_tk_kale_berserk":  {
+                                             "pl":  15000000000
+                                         },
+    "dmzsparking:saga_tk_kefla":  {
+                                      "pl":  12000000000
+                                  },
+    "dmzsparking:saga_tk_toppo":  {
+                                      "pl":  5500000000000
+                                  },
+    "dmzsparking:saga_tk_toppo_god":  {
+                                          "pl":  10500000000000
+                                      },
+    "dmzsparking:saga_top_assassin":  {
+                                          "pl":  86400000
+                                      },
+    "dmzsparking:saga_top_student":  {
+                                         "pl":  42000
+                                     },
+    "dmzsparking:saga_u10_dium":  {
+                                      "pl":  1200000000
+                                  },
+    "dmzsparking:saga_u11_kahseral":  {
+                                          "pl":  120000
+                                      },
+    "dmzsparking:saga_u2_harmira":  {
+                                        "pl":  42000
+                                    },
+    "dmzsparking:saga_u2_prum":  {
+                                     "pl":  42000
+                                 },
+    "dmzsparking:saga_u2_rabanra":  {
+                                        "pl":  42000
+                                    },
+    "dmzsparking:saga_u2_ribrianne":  {
+                                          "pl":  1200000000
+                                      },
+    "dmzsparking:saga_u2_roasie":  {
+                                       "pl":  42000
+                                   },
+    "dmzsparking:saga_u2_zarbuto":  {
+                                        "pl":  42000
+                                    },
+    "dmzsparking:saga_u2_zirloin":  {
+                                        "pl":  42000
+                                    },
+    "dmzsparking:saga_u3_agnilasa":  {
+                                         "pl":  1200000000
+                                     },
+    "dmzsparking:saga_u4_dercori":  {
+                                        "pl":  42000
+                                    },
+    "dmzsparking:saga_u4_ganos":  {
+                                      "pl":  86400000
+                                  },
+    "dmzsparking:saga_u4_ganos_true":  {
+                                           "pl":  86400000
+                                       },
+    "dmzsparking:saga_u4_majora":  {
+                                       "pl":  86400000
+                                   },
+    "dmzsparking:saga_u4_monna":  {
+                                      "pl":  86400000
+                                  },
+    "dmzsparking:saga_u4_shosa":  {
+                                      "pl":  86400000
+                                  },
+    "dmzsparking:saga_u6_botamo":  {
+                                       "pl":  25000000
+                                   },
+    "dmzsparking:saga_u6_cabba":  {
+                                      "pl":  90000000
+                                  },
+    "dmzsparking:saga_u6_cabba_ssj":  {
+                                          "pl":  4500000000
+                                      },
+    "dmzsparking:saga_u6_cabba_top":  {
+                                          "pl":  90000000
+                                      },
+    "dmzsparking:saga_u6_frost":  {
+                                      "pl":  3000000000
+                                  },
+    "dmzsparking:saga_u6_frost_final":  {
+                                            "pl":  3000000000
+                                        },
+    "dmzsparking:saga_u6_frost_top":  {
+                                          "pl":  3000000000
+                                      },
+    "dmzsparking:saga_u6_geppuman":  {
+                                         "pl":  42000
+                                     },
+    "dmzsparking:saga_u6_magetta":  {
+                                        "pl":  3400000000
+                                    },
+    "dmzsparking:saga_u6_magetta_top":  {
+                                            "pl":  3400000000
+                                        },
+    "dmzsparking:saga_u6_pilina":  {
+                                       "pl":  3500000000
+                                   },
+    "dmzsparking:saga_u6_saonel":  {
+                                       "pl":  2500000000
+                                   },
+    "dmzsparking:saga_u9_basil":  {
+                                      "pl":  86400000
+                                  },
+    "dmzsparking:saga_u9_bergamo":  {
+                                        "pl":  1200000000
+                                    },
+    "dmzsparking:saga_u9_bergamo_giant":  {
+                                              "pl":  1200000000
+                                          },
+    "dmzsparking:saga_u9_lavender":  {
+                                         "pl":  86400000
+                                     },
+    "dmzsparking:saga_whis":  {
+                                  "pl":  1.5E+22
+                              },
+    "dmzsparking:saga_zamasu":  {
+                                    "pl":  7700000000
+                                },
+    "dmzsparking:saga_zamasu_fused":  {
+                                          "pl":  95000000000000
+                                      },
+    "dmzsparking:saga_zamasu_mutated":  {
+                                            "pl":  130000000000000
+                                        },
+    "dmzsparking:saiyan_resident":  {
+                                        "keep":  [
+                                                     20,
+                                                     0,
+                                                     0
+                                                 ],
+                                        "src":  "SaiyanResident"
+                                    },
+    "dmzsparking:scene_civilian":  {
+                                       "keep":  [
+                                                    200,
+                                                    0,
+                                                    0
+                                                ],
+                                       "src":  "SparkingSagaEntity (namespace stance)"
+                                   },
+    "dmzsparking:scene_shenron":  {
+                                      "keep":  [
+                                                   1000,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "DragonWishEntity (summon)"
+                                  },
+    "dmzsparking:scene_shenron_ultimate":  {
+                                               "keep":  [
+                                                            1000,
+                                                            0,
+                                                            0
+                                                        ],
+                                               "src":  "DragonWishEntity (summon)"
+                                           },
+    "dmzsparking:scene_super_shenron":  {
+                                            "keep":  [
+                                                         1000,
+                                                         0,
+                                                         0
+                                                     ],
+                                            "src":  "DragonWishEntity (summon)"
+                                        },
+    "dmzsparking:scenery_ship":  {
+                                     "keep":  [
+                                                  200,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "SparkingSagaEntity (namespace stance)"
+                                 },
+    "dmzsparking:school_figure":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "SparkingSagaEntity (namespace stance)"
+                                  },
+    "dmzsparking:seal_keeper":  {
+                                    "keep":  [
+                                                 200,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "SparkingSagaEntity (namespace stance)"
+                                },
+    "dmzsparking:ship_guest":  {
+                                   "keep":  [
+                                                200,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "SparkingSagaEntity (namespace stance)"
+                               },
+    "dmzsparking:ship_hull":  {
+                                  "keep":  [
+                                               200,
+                                               0,
+                                               0
+                                           ],
+                                  "src":  "SparkingSagaEntity (namespace stance)"
+                              },
+    "dmzsparking:sparking_wave":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "SparkingSagaEntity (namespace stance)"
+                                  },
+    "dmzsparking:stool_seat":  {
+                                   "keep":  [
+                                                200,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "SparkingSagaEntity (namespace stance)"
+                               },
+    "dmzsparking:test_hull":  {
+                                  "keep":  [
+                                               200,
+                                               0,
+                                               0
+                                           ],
+                                  "src":  "SparkingSagaEntity (namespace stance)"
+                              },
+    "dmzsparking:test_hull_pod":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "SparkingSagaEntity (namespace stance)"
+                                  },
+    "dmzsparking:throne_seat":  {
+                                    "keep":  [
+                                                 200,
+                                                 0,
+                                                 0
+                                             ],
+                                    "src":  "SparkingSagaEntity (namespace stance)"
+                                },
+    "dmzsparking:training_post":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "SparkingSagaEntity (namespace stance)"
+                                  },
+    "dmzsparking:travel_pod":  {
+                                   "keep":  [
+                                                50,
+                                                50,
+                                                0
+                                            ],
+                                   "src":  "VehicleEntity"
+                               },
+    "dmzsparking:vampa_ba":  {
+                                 "pl":  100
+                             },
+    "dmzsparking:vampa_beast":  {
+                                    "pl":  100
+                                },
+    "dmzsparking:vampa_broly":  {
+                                    "pl":  70000000000000
+                                },
+    "dmzsparking:vampa_broly_rampage":  {
+                                            "pl":  1.12E+20
+                                        },
+    "dmzsparking:vampa_cheelai":  {
+                                      "keep":  [
+                                                   200,
+                                                   0,
+                                                   0
+                                               ],
+                                      "src":  "VampaFigure"
+                                  },
+    "dmzsparking:vampa_goliamite":  {
+                                        "pl":  100
+                                    },
+    "dmzsparking:vampa_lemo":  {
+                                   "keep":  [
+                                                200,
+                                                0,
+                                                0
+                                            ],
+                                   "src":  "VampaFigure"
+                               },
+    "dmzsparking:vehicle_seat":  {
+                                     "keep":  [
+                                                  200,
+                                                  0,
+                                                  0
+                                              ],
+                                     "src":  "SparkingSagaEntity (namespace stance)"
+                                 }
+}

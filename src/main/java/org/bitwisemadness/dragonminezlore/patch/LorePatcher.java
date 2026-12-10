@@ -40,7 +40,8 @@ public final class LorePatcher {
             new LimitBreakerDonorsPatch(), new Ssj4QuestUnlockPatch(),
             new Ssj4FpMergePatch(), new FormEconomyPatch(),
             new DaimaLimitBreakerPatch(), new LimitBreakerVisualsPatch(),
-            new Ssj5ScrubPatch(), new FormMultiplierPatch());
+            new Ssj5ScrubPatch(), new FormMultiplierPatch(),
+            new PatchMobStats());
 
     private LorePatcher() {
     }

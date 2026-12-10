@@ -1,10 +1,15 @@
 package org.bitwisemadness.dragonminezlore.api;
 
+//? if forge {
+
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.electronwill.nightconfig.core.CommentedConfig;
+import org.bitwisemadness.dragonminezlore.config.ServerConfig;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -12,9 +17,22 @@ import org.junit.jupiter.api.Test;
  * id in apotheosis's {@code bossStats.*} table is served (23 classic +
  * 32 Sparking = 55), the triple follows the ruled mapping
  * (health = 0.5 x PL, melee = ki = 0.05 x PL), and unknown ids return
- * null so the caller falls back to DEFAULT.
+ * null so the caller falls back to DEFAULT. W1 (issue #8): the knobs
+ * and the shared compression ride along - at their shipped defaults
+ * (compression 1.0, knobs 1.0) the triple is the exact ruled mapping.
  */
 class BossStatLookupTest {
+
+    /** Loads the W1 knobs at their shipped defaults, as a boot would. */
+    @BeforeAll
+    static void loadKnobs() {
+        CommentedConfig config =
+                com.electronwill.nightconfig.toml.TomlFormat.newConfig();
+        config.set(ServerConfig.FORM_COMPRESSION_KEY, 1.0D);
+        config.set(ServerConfig.ENEMY_TANKY_MULTIPLIER_KEY, 1.0D);
+        config.set(ServerConfig.ENEMY_DAMAGE_MULTIPLIER_KEY, 1.0D);
+        ServerConfig.SPEC.setConfig(config);
+    }
 
     @Test
     void everyApotheosisBossIdIsServed() {
@@ -71,3 +89,4 @@ class BossStatLookupTest {
                 "a null id is not this table's business");
     }
 }
+//?}
