@@ -1,5 +1,13 @@
 package org.bitwisemadness.dragonminezlore.api;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 //? if forge {
 import org.bitwisemadness.dragonminezlore.config.ServerConfig;
@@ -12,85 +20,81 @@ import org.bitwisemadness.dragonminezlore.patch.EnemyStatDerivation;
  * this repo owns, exposed for the soft reflective call that mod makes
  * ({@code statFor(String)} - the exact signature it probes for).
  *
+ * <p>W3.1 (apotheosis#3, owner rulings): the table is the <b>signed
+ * disposition itself</b> - a rule, not a hard-coded id list, so a
+ * future roster addition can never silently miss the table. Every id
+ * with a signed {@code pl} row is served (all 81 boss ids are, plus
+ * any future addition); ids with no row return {@code null} and the
+ * caller falls back to DEFAULT. The one owner-ruled boss-surface
+ * override ({@link #BOSS_OVERRIDES}) ships alongside its mob row as
+ * <b>both boss variants</b> - {@link #variantsFor(String)} returns
+ * them, primary first, and {@link #statFor(String)} serves the
+ * primary.</p>
+ *
  * <p>Values derive from the owner-ruled mapping over the canonical
  * power levels - {@code health = 0.5 x PL}, {@code melee = ki = 0.05 x
- * PL} ({@code docs/derived_stats.md} sec. 1) - so the power level stays
- * the single source: the table stores PL and the triple is computed.
- * The classic {@code dragonminez:} rows are the canonical PLs from
- * {@code docs/power_levels.md} (issue #3's delta table), the
- * {@code dmzsparking:} rows are the approved roster PLs (issue #9) -
- * together they serve every id in apotheosis's {@code bossStats.*}
- * table. Ids this repo has no power level for return {@code null},
- * which the caller treats as "use DEFAULT" (the ruled fallback; day-one
- * LORE == DEFAULT for the Sparking roster, differs for the absorbed
- * 23).</p>
+ * PL} with half-up rounding ({@code docs/derived_stats.md} sec. 1) - so
+ * the power level stays the single source: the table stores PL and the
+ * triple is computed.</p>
  */
 public final class BossStatLookup {
 
     /**
-     * Canonical power level per boss entity id
-     * ({@code docs/power_levels.md}; see the class javadoc).
+     * Owner-ruled boss-surface PL overrides (apotheosis#3 ruling:
+     * "add both as boss variants"): ids whose canonical boss PL differs
+     * from the mob row. The primary serves {@link #statFor}; the mob
+     * row ships alongside via {@link #variantsFor}.
      */
-    static final Map<String, Double> POWER_LEVELS = Map.ofEntries(
-            // --- dragonminez: the classic ladder (issue #3 delta). ---
-            Map.entry("dragonminez:saga_raditz", 1500.0D),
-            Map.entry("dragonminez:saga_nappa", 4000.0D),
-            Map.entry("dragonminez:saga_vegeta", 18000.0D),
-            Map.entry("dragonminez:saga_ozaruvegeta", 180000.0D),
-            Map.entry("dragonminez:saga_ginyu", 120000.0D),
-            Map.entry("dragonminez:saga_frieza_first", 530000.0D),
-            Map.entry("dragonminez:saga_frieza_second", 1000000.0D),
-            Map.entry("dragonminez:saga_frieza_third", 2000000.0D),
-            Map.entry("dragonminez:saga_frieza_base", 3000000.0D),
-            Map.entry("dragonminez:saga_frieza_fp", 120000000.0D),
-            Map.entry("dragonminez:saga_a17", 320000000.0D),
-            Map.entry("dragonminez:saga_a18", 280000000.0D),
-            Map.entry("dragonminez:saga_cell_imperfect", 250000000.0D),
-            Map.entry("dragonminez:saga_cell_semiperfect", 800000000.0D),
-            Map.entry("dragonminez:saga_cell_perfect", 3500000000.0D),
-            Map.entry("dragonminez:saga_cell_superperfect", 8000000000.0D),
-            Map.entry("dragonminez:saga_vegeta_majin", 12000000000.0D),
-            Map.entry("dragonminez:saga_buufat", 16000000000.0D),
-            Map.entry("dragonminez:saga_superbuu", 60000000000.0D),
-            Map.entry("dragonminez:saga_superbuu_gohan", 150000000000.0D),
-            Map.entry("dragonminez:saga_kidbuu", 50000000000.0D),
-            Map.entry("dragonminez:saga_broly_lssj", 5000000000.0D),
-            Map.entry("dragonminez:saga_super_janemba", 75000000000.0D),
-            // --- dmzsparking: the approved #9 roster (issue #9). ---
-            Map.entry("dmzsparking:saga_beerus", 1.0e22),
-            Map.entry("dmzsparking:saga_goku_black", 9.0e7),
-            Map.entry("dmzsparking:saga_goku_black_rose", 9.5e12),
-            Map.entry("dmzsparking:saga_zamasu", 7.7e9),
-            Map.entry("dmzsparking:saga_zamasu_fused", 9.5e13),
-            Map.entry("dmzsparking:saga_zamasu_mutated", 1.3e14),
-            Map.entry("dmzsparking:saga_rof_golden_frieza", 1.1e13),
-            Map.entry("dmzsparking:saga_hit", 1.0e13),
-            Map.entry("dmzsparking:saga_tk_toppo", 5.5e12),
-            Map.entry("dmzsparking:saga_tk_toppo_god", 1.05e13),
-            Map.entry("dmzsparking:saga_tk_dyspo", 4.0e12),
-            Map.entry("dmzsparking:saga_jiren", 1.2e13),
-            Map.entry("dmzsparking:saga_jiren_fp", 1.4e13),
-            Map.entry("dmzsparking:saga_tk_kefla", 1.2e10),
-            Map.entry("dmzsparking:saga_u6_frost", 3.0e9),
-            Map.entry("dmzsparking:saga_u9_bergamo", 1.2e9),
-            Map.entry("dmzsparking:saga_super_broly", 7.0e13),
-            Map.entry("dmzsparking:saga_super_broly_ikari", 1.12e20),
-            Map.entry("dmzsparking:saga_super_broly_giant", 1.12e20),
-            Map.entry("dmzsparking:saga_super_broly_ssj", 7.0e21),
-            Map.entry("dmzsparking:saga_super_broly_lssj", 1.12e25),
-            Map.entry("dmzsparking:saga_super_gamma1", 9.5e22),
-            Map.entry("dmzsparking:saga_super_gamma2", 9.5e22),
-            Map.entry("dmzsparking:saga_super_cell_max", 1.2e25),
-            Map.entry("dmzsparking:saga_u6_cabba", 9.0e7),
-            Map.entry("dmzsparking:saga_u6_magetta", 3.4e9),
-            Map.entry("dmzsparking:saga_u6_botamo", 2.5e7),
-            Map.entry("dmzsparking:saga_u9_basil", 8.64e7),
-            Map.entry("dmzsparking:saga_u9_lavender", 8.64e7),
-            Map.entry("dmzsparking:saga_tk_caulifla", 9.3e7),
-            Map.entry("dmzsparking:saga_tk_kale", 3.0e7),
-            Map.entry("dmzsparking:saga_u11_kahseral", 1.2e5));
+    static final Map<String, Double> BOSS_OVERRIDES = Map.of(
+            "dragonminez:saga_broly_lssj", 5.0e9);
+
+    /** The signed disposition resource, relative to the classpath. */
+    private static final String DISPOSITION =
+            "/data/dragonminez_lore/mob_disposition.json";
+
+    /** The signed PL per id, loaded once (the resource is immutable). */
+    private static volatile Map<String, Double> powerLevels;
 
     private BossStatLookup() {
+    }
+
+    /**
+     * The canonical power level for a boss id - the owner override
+     * first, else the signed disposition's {@code pl} row.
+     *
+     * @param id the boss entity id, or null
+     * @return the canonical PL, or null when this repo has no value
+     */
+    public static Double powerLevelFor(String id) {
+        if (id == null) {
+            return null;
+        }
+        Double override = BOSS_OVERRIDES.get(id);
+        return override != null ? override : powerLevels().get(id);
+    }
+
+    /**
+     * Every canonical power level for a boss id - primary first. Ids
+     * with an override and a differing mob row return both (the
+     * owner's "both as boss variants" ruling); everything else returns
+     * its single signed PL.
+     *
+     * @param id the boss entity id, or null
+     * @return the variant PLs, empty when this repo has no value
+     */
+    public static List<Double> variantsFor(String id) {
+        if (id == null) {
+            return List.of();
+        }
+        Double override = BOSS_OVERRIDES.get(id);
+        Double row = powerLevels().get(id);
+        if (override == null) {
+            return row == null ? List.of() : List.of(row);
+        }
+        if (row == null || row.doubleValue() == override.doubleValue()) {
+            return List.of(override);
+        }
+        return List.of(override, row);
     }
 
     /**
@@ -110,10 +114,7 @@ public final class BossStatLookup {
      *         for the id (the caller falls back to its DEFAULT table)
      */
     public static double[] statFor(String id) {
-        if (id == null) {
-            return null;
-        }
-        Double powerLevel = POWER_LEVELS.get(id);
+        Double powerLevel = powerLevelFor(id);
         if (powerLevel == null) {
             return null;
         }
@@ -127,5 +128,42 @@ public final class BossStatLookup {
             powerLevel * 0.5D, powerLevel * 0.05D, powerLevel * 0.05D,
         };
         *///?}
+    }
+
+    /**
+     * The signed PL per id from {@code mob_disposition.json} (loaded
+     * once; rows without a {@code pl} - keep-stance rows - are not
+     * power levels and are skipped).
+     *
+     * @return {@code "ns:id" -> PL}, empty when unreadable
+     */
+    private static Map<String, Double> powerLevels() {
+        Map<String, Double> cached = powerLevels;
+        if (cached != null) {
+            return cached;
+        }
+        Map<String, Double> loaded = new HashMap<>();
+        try (InputStream stream = BossStatLookup.class
+                .getResourceAsStream(DISPOSITION)) {
+            if (stream != null) {
+                String text = new String(stream.readAllBytes(),
+                        StandardCharsets.UTF_8);
+                JsonObject root = JsonParser.parseString(text)
+                        .getAsJsonObject();
+                for (Map.Entry<String, JsonElement> entry
+                        : root.entrySet()) {
+                    JsonElement row = entry.getValue();
+                    if (row.isJsonObject() && row.getAsJsonObject()
+                            .has("pl")) {
+                        loaded.put(entry.getKey(), row.getAsJsonObject()
+                                .get("pl").getAsDouble());
+                    }
+                }
+            }
+        } catch (IOException | RuntimeException failure) {
+            // An empty table makes every id fall back to DEFAULT.
+        }
+        powerLevels = loaded;
+        return loaded;
     }
 }
