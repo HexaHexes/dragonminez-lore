@@ -4,6 +4,7 @@ package org.bitwisemadness.dragonminezlore.patch;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.electronwill.nightconfig.core.CommentedConfig;
@@ -22,7 +23,8 @@ import org.junit.jupiter.api.Test;
  * transform-ratio preservation, {@code #} placeholders untouched, the
  * typo fix, excluded ids never rewritten, statless KILL objectives
  * gain stats), the knob composition, the signed 618-row resource, the
- * gate, and idempotence.
+ * vanilla Option A pass (raw harvested triples through the knobs
+ * only, the 35-row resource), the gate, and idempotence.
  */
 class PatchMobStatsTest {
 
@@ -226,6 +228,62 @@ class PatchMobStatsTest {
                 .count();
         assertEquals(476, pl, "476 signed power levels");
         assertEquals(142, keep, "142 keep-stance rows");
+    }
+
+    @Test
+    void vanillaRowsWriteRawTriplesThroughTheKnobs() {
+        JsonObject root = JsonParser.parseString(entitiesFixture())
+                .getAsJsonObject();
+        Map<String, JsonObject> rows = new HashMap<>();
+        rows.put("minecraft:zombie", JsonParser.parseString(
+                "{\"vanilla\":[20,3,0]}").getAsJsonObject());
+
+        assertTrue(PatchMobStats.correctEntities(root, rows,
+                context(1.0D, 2.0D, 3.0D)),
+                "the fixture has no vanilla row yet");
+        JsonObject stats = root.getAsJsonObject("defaultEntityStats");
+        JsonObject zombie = stats.getAsJsonObject("minecraft:zombie");
+        assertEquals(40.0D, zombie.get("health").getAsDouble(), 0.0D,
+                "raw HP through the tanky knob - no pl derivation "
+                        + "(owner ruling: Option A, values unchanged)");
+        assertEquals(9.0D, zombie.get("meleeDamage").getAsDouble(), 0.0D,
+                "raw melee through the damage knob");
+        assertEquals(0.0D, zombie.get("kiDamage").getAsDouble(), 0.0D,
+                "vanilla registers no ki attribute - ki stays 0");
+        assertFalse(PatchMobStats.correctEntities(root, rows,
+                context(1.0D, 2.0D, 3.0D)), "idempotent");
+    }
+
+    @Test
+    void theVanillaResourceShipsTheHarvestedRoster() {
+        Map<String, JsonObject> rows = PatchMobStats.loadVanilla();
+        assertEquals(35, rows.size(),
+                "the naturally-spawnable roster minus the five "
+                        + "flagged exclusions (giant, wither, dragon, "
+                        + "slime, magma cube)");
+        JsonObject zombie = rows.get("minecraft:zombie");
+        assertNotNull(zombie, "the worked example ships");
+        JsonArray triple = zombie.getAsJsonArray("vanilla");
+        assertEquals(3, triple.size());
+        assertEquals(20.0D, triple.get(0).getAsDouble(), 0.0D,
+                "harvested MAX_HEALTH, written raw");
+        assertEquals(3.0D, triple.get(1).getAsDouble(), 0.0D,
+                "harvested ATTACK_DAMAGE");
+        assertEquals(0.0D, triple.get(2).getAsDouble(), 0.0D,
+                "vanilla registers no ki attribute");
+        for (Map.Entry<String, JsonObject> row : rows.entrySet()) {
+            assertTrue(row.getKey().startsWith("minecraft:"),
+                    "vanilla rows live in the vanilla namespace");
+            assertTrue(row.getValue().has("vanilla"),
+                    "every row carries its raw triple");
+            assertFalse(row.getValue().has("pl"),
+                    "no pl derivation - values stay unchanged");
+            assertFalse(row.getValue().has("keep"));
+        }
+        assertNull(rows.get("minecraft:slime"),
+                "size-overridden mobs stay out (setSlimeSize)");
+        assertNull(rows.get("minecraft:giant"),
+                "not naturally spawnable");
     }
 
     @Test

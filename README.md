@@ -318,6 +318,15 @@ covered by the signed resource `data/dragonminez_lore/mob_disposition.json`
 (618 rows: 476 with a signed PL, 142 keep-stance), so nothing falls
 through to a registry default.
 
+Vanilla mobs join through `data/dragonminez_lore/vanilla_defaults.json`
+(35 rows, owner ruling: Option A): their harvested 1.20.1 attribute
+defaults as `[health, melee, ki]` (ki = 0 everywhere), written **raw**
+through the two knobs only — no PL derivation, no compression, values
+unchanged. The five flagged exclusions stay out: `giant` (not naturally
+spawnable), `wither` / `ender_dragon` (boss-tier, summoned/event), and
+`slime` / `magma_cube` (HP and melee are size-overridden at runtime by
+`setSlimeSize`, which a static entry cannot represent).
+
 | Knob | Default | Meaning |
 | --- | --- | --- |
 | `patchMobStats` | `true` | Write the derived mob stats. Off = stock `entities.json` and quest values. |
