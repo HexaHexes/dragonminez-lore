@@ -51,10 +51,16 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  *
  * <p>Two phases keep the ordering honest. {@code FinalizeSpawn} runs while
  * the spawn machinery still knows the {@link MobSpawnType}: only
- * {@code NATURAL} spawns (never eggs, spawners, commands or events) of the
- * configured namespaces (vanilla, DMZ and Sparking by default - the
- * absorbed {@code dmz_apothic_vanilla_scaling} coverage), never blacklisted,
- * never a monster already scaled, get a pending marker.
+ * {@code NATURAL} and {@code STRUCTURE} spawns (never eggs, spawners,
+ * commands or events - STRUCTURE carries the raid/structure crews the
+ * owner reported unscaled, issue #8) of the configured namespaces
+ * (vanilla, DMZ and Sparking by default - the absorbed
+ * {@code dmz_apothic_vanilla_scaling} coverage), never blacklisted,
+ * never a monster already scaled, get a pending marker. The marker is
+ * consumed only when the pass completes: a spawn that joins before any
+ * player is within scan range keeps it and retries on the next join
+ * (chunk reload), so chunk-generation spawns scale as a player
+ * approaches instead of never.
  * {@code EntityJoinLevelEvent} then applies at {@link EventPriority#LOWEST}
  * - after DragonMine Z's own stat applier (default priority) and
  * apothicdmz's HIGHEST boss pass have laid down their base stats - so the
@@ -138,15 +144,19 @@ public final class NaturalSpawnScaler {
     }
 
     /**
-     * Phase 1: remember that this mob spawned naturally, before any other
-     * mod's join-time stat work can blur the spawn context away.
+     * Phase 1: remember that this mob spawned as world content, before
+     * any other mod's join-time stat work can blur the spawn context
+     * away. NATURAL covers biome spawns; STRUCTURE covers raid and
+     * structure crews (owner report, issue #8: bandits, RR soldiers and
+     * robots spawn as {@code MobSpawnType.STRUCTURE} through
+     * {@code RaidSiteManager} and were never marked).
      *
      * @param event the finalize-spawn event with its spawn type
      */
     @SubscribeEvent
     public static void onFinalizeSpawn(MobSpawnEvent.FinalizeSpawn event) {
         if (!ServerConfig.scaleNaturalSpawns()
-                || event.getSpawnType() != MobSpawnType.NATURAL) {
+                || !carriesTheNaturalTicket(event.getSpawnType())) {
             return;
         }
         Mob mob = event.getEntity();
@@ -156,6 +166,19 @@ public final class NaturalSpawnScaler {
         if (inScope(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()))) {
             mob.getPersistentData().putBoolean(PENDING_KEY, true);
         }
+    }
+
+    /**
+     * The spawn types that carry the world-content ticket: the world
+     * spawned this mob, never the player - eggs, spawners, commands and
+     * events stay out (owner ruling, issue #15).
+     *
+     * @param spawnType the finalize-spawn type
+     * @return whether phase 1 may mark the mob
+     */
+    static boolean carriesTheNaturalTicket(MobSpawnType spawnType) {
+        return spawnType == MobSpawnType.NATURAL
+                || spawnType == MobSpawnType.STRUCTURE;
     }
 
     /**
@@ -254,16 +277,19 @@ public final class NaturalSpawnScaler {
                 data.getBoolean(APOTH_BOSS_KEY), questFighter)) {
             return;
         }
-        data.remove(PENDING_KEY);
         // The boss path never ran phase 1, so the namespace and blacklist
         // gates are re-checked here for both tickets.
         if (!inScope(id)) {
+            data.remove(PENDING_KEY);
             return;
         }
         Anchor anchor = anchor(level, mob);
         if (anchor == null || anchor.value() <= 0.0D) {
+            // Keep the marker: a chunk-gen spawn can join before any
+            // player is in range (issue #8) - the next join retries.
             return;
         }
+        data.remove(PENDING_KEY);
         double multiplier = ScaleCurve.multiplier(anchor.value(),
                 ServerConfig.scaleBaseline(), ServerConfig.scaleStep(),
                 ServerConfig.scaleFloor(), ServerConfig.scaleCeiling());

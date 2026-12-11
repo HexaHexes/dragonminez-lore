@@ -132,7 +132,7 @@ Natural-spawn scaling rides the same file:
 
 | Knob | Default | Meaning |
 | --- | --- | --- |
-| `scaleNaturalSpawns` | `true` | Scale naturally spawned mobs with the nearest player's stats. Off = stock stats. |
+| `scaleNaturalSpawns` | `true` | Scale world-spawned mobs (biome `NATURAL` + raid/structure `STRUCTURE` spawns) with the nearest player's stats; a spawn that joins before any player is in range keeps its marker and retries on the next join (chunk reload), so chunk-generation spawns scale as a player approaches. Off = stock stats. |
 | `scaleNamespaces` | `["minecraft", "dragonminez", "dmzsparking"]` | Whose natural spawns scale - vanilla joins the DMZ/Sparking mobs (absorbed from `dmz_apothic_vanilla_scaling`). Empty = nothing scales. |
 | `scaleAnchor` | `BATTLE_POWER` | Player stat the curve reads: `BATTLE_POWER` or `DMZ_LEVEL`. |
 | `scaleBaseline` | `100` | The anchor value that maps to x1.0 (peak-human battle power). |
