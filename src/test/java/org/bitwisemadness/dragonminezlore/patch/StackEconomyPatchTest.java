@@ -116,8 +116,9 @@ class StackEconomyPatchTest {
         assertTrue(inBand(x2Hold),
                 "x2 unstacked must hold in the 100-160 s band, got "
                         + x2Hold);
-        assertEquals(0.761001D, x2.get("healthDrain").getAsDouble(), EPS,
-                "the classic-anchor HP solve at the shipped floor");
+        assertEquals(0.037317D, x2.get("healthDrain").getAsDouble(), EPS,
+                "the classic-anchor HP solve under the runtime "
+                        + "max(1, 40 x E) law (issue #8)");
 
         assertEquals(1.0D, unknown.get("stackDrainMultiplier").getAsDouble(),
                 EPS, "levels outside the ruling are never touched");
@@ -199,8 +200,9 @@ class StackEconomyPatchTest {
                 300.0D, 50.0D);
         assertTrue(inBand(staminaHold),
                 "mimicry unstacked must hold in the band, got " + staminaHold);
-        assertTrue(mimicry.get("staminaDrain").getAsDouble() > 0.08D,
-                "the solve raises the stock burn to reach the target");
+        assertTrue(mimicry.get("staminaDrain").getAsDouble() < 0.08D,
+                "the runtime-scaled law lowers the stock burn - stock "
+                        + "0.08 holds only ~36 s at the classic anchor");
 
         double healthPool = FormEconomyCalibration.healthPool(classic.vit());
         double healthHold = FormEconomyCalibration.achievedSecondaryHold(

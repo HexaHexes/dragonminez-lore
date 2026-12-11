@@ -275,9 +275,13 @@ public final class FormEconomyCalibration {
 
     /**
      * The secondary drain law ({@code StatsData.getEffectiveStaminaDrain}
-     * / {@code getEffectiveHealthDrain}, mastery 0): {@code E x ratio +
-     * pool x 0.005} - unlike the ki law there is no {@code max(1, ...)}
-     * floor, but a constant pool-percent term instead.
+     * / {@code getEffectiveHealthDrain}, mastery 0, release 50):
+     * {@code max(1, 40 x E) x ratio + pool x 0.005}. The runtime scales
+     * the config field by {@code baselineFormDrain 80 x release 0.5}
+     * (the ki law's {@code 40 x E}) and floors the product at 1 before
+     * the ratio and the pool-percent term apply - the law used to omit
+     * that scale, shipping drains ~40x too harsh (owner report, issue
+     * #8: kaioken x2 gave 8 s holds instead of 120).
      *
      * @param energy the form's stamina/health drain field
      * @param pool   the resource pool
@@ -286,7 +290,11 @@ public final class FormEconomyCalibration {
      */
     public static int secondaryDrain(double energy, double pool,
             double ratio) {
-        return (int) Math.round(Math.max(0.0D, energy) * ratio
+        if (energy <= 0.0D) {
+            return (int) Math.round(Math.max(0.0D, energy) * ratio
+                    + pool * 0.005D);
+        }
+        return (int) Math.round(Math.max(1.0D, energy * 40.0D) * ratio
                 + pool * 0.005D);
     }
 
@@ -308,11 +316,12 @@ public final class FormEconomyCalibration {
      *
      * <p>Two couplings make this harder than the ki solve: DMZ's regen
      * for health/stamina is scaled down by the active drain
-     * ({@code x max(0, 1 - E / 10)} for health, {@code / 50} for
-     * stamina) before the ceil, and the result is an integer - so the
-     * solve evaluates a candidate set (the plain fixed point, plateau
-     * boundaries where the ceil steps) against the exact runtime law and
-     * keeps the hold closest to the target.</p>
+     * ({@code x max(0, 1 - adjusted / 10)} for health, {@code / 50} for
+     * stamina, where {@code adjusted = max(1, 40 x E)} is the scaled
+     * drain the runtime reads back) before the ceil, and the result is
+     * an integer - so the solve evaluates a candidate set (the plain
+     * fixed point, plateau boundaries where the ceil steps) against the
+     * exact runtime law and keeps the hold closest to the target.</p>
      *
      * @param pool            the resource pool
      * @param regenRaw        the anchor's raw regen (supplements 1)
@@ -357,22 +366,25 @@ public final class FormEconomyCalibration {
             double regenRaw, double cap) {
         for (double regen : new double[] {
                 Math.ceil(Math.min(regenRaw, cap)), 1.0D}) {
-            double energy = (netTarget + regen - floorRate) / ratio;
+            // The fixed point solves for the scaled drain; the config
+            // field is 1/40 of it (release 50 x baseline 80).
+            double energy = (netTarget + regen - floorRate) / ratio
+                    / 40.0D;
             if (energy > 0.0D) {
                 out.add(round6(energy));
             }
         }
     }
 
-    // Plateau boundaries where the coupled regen crosses an integer,
-    // sampled on the 6-decimal grid the shipped value lives on - one
-    // step either side, because rounding can land on the ceil itself.
+    // Plateau boundaries where the coupled regen crosses an integer -
+    // solved in scaled space (the coupling reads max(1, 40 x E)), one
+    // 6-decimal step either side because rounding can hit the ceil.
     private static void addBoundaryCandidates(java.util.Set<Double> out,
             double regenRaw, double couplingDivisor) {
         int maxStep = (int) Math.ceil(regenRaw);
         for (int step = 1; step < maxStep; step++) {
             double boundary = round6(couplingDivisor
-                    * (1.0D - step / regenRaw));
+                    * (1.0D - step / regenRaw) / 40.0D);
             if (boundary <= 0.0D) {
                 continue;
             }
@@ -384,19 +396,20 @@ public final class FormEconomyCalibration {
         }
     }
 
-    // The drain's own rounding steps - round(E x ratio + floor) crossing
-    // a half-integer - sampled one 6-decimal step either side, never on
-    // the boundary (float noise flips it); range reaches pool / 100.
+    // The drain's own rounding steps - round(scaled x ratio + floor)
+    // crossing a half-integer, one 6-decimal step either side; steps
+    // below the runtime floor are skipped (the drain is constant).
     private static void addDrainBoundaries(java.util.Set<Double> out,
             double floorRate, double ratio, double pool, double regenRaw) {
         int minStep = Math.max(0, (int) Math.floor(floorRate));
         int maxStep = (int) Math.ceil(floorRate + pool / 100.0D
                 + Math.ceil(regenRaw)) + 1;
         for (int step = minStep; step <= maxStep; step++) {
-            double boundary = round6((step + 0.5D - floorRate) / ratio);
-            if (boundary <= 0.0D) {
+            double adjusted = (step + 0.5D - floorRate) / ratio;
+            if (adjusted < 1.0D) {
                 continue;
             }
+            double boundary = round6(adjusted / 40.0D);
             out.add(round6(boundary - 1.0E-6D));
             out.add(round6(boundary + 1.0E-6D));
         }
@@ -409,7 +422,9 @@ public final class FormEconomyCalibration {
     /**
      * The hold a secondary drain value actually achieves - the exact
      * runtime law: rounded drain, drain-coupled and floor-capped ceiled
-     * regen, integer net (exposed for the suite's band assertions).
+     * regen, integer net (exposed for the suite's band assertions). The
+     * coupling runs on the scaled drain ({@code max(1, 40 x E)}), the
+     * value {@code StatsData} reads back - not the raw field.
      *
      * @param energy           the drain field value
      * @param pool             the resource pool
@@ -423,8 +438,10 @@ public final class FormEconomyCalibration {
             double regenRaw, double ratio, double fillSeconds,
             double couplingDivisor) {
         int drain = secondaryDrain(energy, pool, ratio);
+        double adjusted = energy <= 0.0D ? 0.0D
+                : Math.max(1.0D, energy * 40.0D);
         double coupled = regenRaw
-                * Math.max(0.0D, 1.0D - energy / couplingDivisor);
+                * Math.max(0.0D, 1.0D - adjusted / couplingDivisor);
         double cap = fillSeconds > 0.0D ? pool / fillSeconds
                 : Double.POSITIVE_INFINITY;
         int regen = (int) Math.ceil(Math.min(coupled, cap));
