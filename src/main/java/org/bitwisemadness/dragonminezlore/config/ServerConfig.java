@@ -70,6 +70,16 @@ public final class ServerConfig {
     /** Server key: the Lv label on scaled enemies (issue #36). */
     public static final String SCALE_MOB_LABEL_KEY = "scaleMobLabel";
 
+    /** Server key: how a party's anchors combine for the spawn anchor (issue #8). */
+    public static final String SCALE_PARTY_MODE_KEY = "scalePartyMode";
+
+    /** Server key: full-stat bonus per extra co-op party member (issue #8). */
+    public static final String PARTY_BONUS_STAT_KEY =
+            "partyBonusStatPerExtraPlayer";
+
+    /** Server key: cap on the combined party bonus multiplier (issue #8). */
+    public static final String MAX_PARTY_BONUS_KEY = "maxPartyBonusMultiplier";
+
     /** Server key: the weapon/enchant share replaces the flat addend (issue #23). */
     public static final String SCALE_WEAPON_DAMAGE_KEY = "scaleWeaponDamage";
 
@@ -331,6 +341,38 @@ public final class ServerConfig {
                     .define(SCALE_MOB_LABEL_KEY, "OPENWORLD",
                             value -> "ALWAYS".equals(value) || "NEVER".equals(value)
                                     || "OPENWORLD".equals(value));
+
+    /** How a party's anchors combine for the spawn anchor (default NEAREST, issue #8). */
+    public static final ForgeConfigSpec.ConfigValue<String> SCALE_PARTY_MODE =
+            SERVER.comment("How the scaler combines a party's anchors: NEAREST "
+                            + "keeps today's behavior (the closest player alone), "
+                            + "AVERAGE reads the online party's mean, STRONGEST "
+                            + "its best, and the hybrids blend 50/50 with the "
+                            + "closest player. Party = PartyManager's online "
+                            + "members of the closest player inside "
+                            + "scaleScanRange; solo degrades to NEAREST.")
+                    .define(SCALE_PARTY_MODE_KEY, "NEAREST",
+                            value -> "NEAREST".equals(value)
+                                    || "AVERAGE".equals(value)
+                                    || "STRONGEST".equals(value)
+                                    || "NEAREST_AVERAGE".equals(value)
+                                    || "NEAREST_STRONGEST".equals(value));
+
+    /** The per-extra-member full-stat co-op bonus (default 0.10, issue #8). */
+    public static final ForgeConfigSpec.DoubleValue PARTY_BONUS_STAT =
+            SERVER.comment("Full-stat multiplier bonus per extra co-op party "
+                            + "member beyond the first, composed on top of the "
+                            + "curve (0.10 = +10% per extra member - the "
+                            + "absorbed mod's HP-only 0.35 widened to all stats "
+                            + "by owner ruling). 0 = off.")
+                    .defineInRange(PARTY_BONUS_STAT_KEY, 0.10D, 0.0D, 5.0D);
+
+    /** The ceiling on the combined party bonus (default 2.5, issue #8). */
+    public static final ForgeConfigSpec.DoubleValue MAX_PARTY_BONUS =
+            SERVER.comment("The ceiling on the combined party bonus multiplier "
+                            + "(2.5 = at most x2.5 from co-op numbers - the "
+                            + "absorbed mod's cap).")
+                    .defineInRange(MAX_PARTY_BONUS_KEY, 2.5D, 1.0D, 20.0D);
 
     /** The weapon share of DMZ melee per item, percent points (issue #23). */
     public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>>
@@ -717,6 +759,21 @@ public final class ServerConfig {
     /** The scaling anchor name right now (live read, default BATTLE_POWER). */
     public static String scaleAnchor() {
         return SCALE_ANCHOR.get();
+    }
+
+    /** The party anchor mode right now (live read, default NEAREST). */
+    public static String scalePartyMode() {
+        return SCALE_PARTY_MODE.get();
+    }
+
+    /** The per-extra-member full-stat bonus right now (live read, default 0.10). */
+    public static double partyBonusStatPerExtraPlayer() {
+        return PARTY_BONUS_STAT.get();
+    }
+
+    /** The party bonus ceiling right now (live read, default 2.5). */
+    public static double maxPartyBonusMultiplier() {
+        return MAX_PARTY_BONUS.get();
     }
 
     /** The namespaces the scaler covers right now (live read). */

@@ -140,6 +140,9 @@ Natural-spawn scaling rides the same file:
 | `scaleCeiling` | `100.0` | The highest multiplier, however strong the player is. |
 | `scaleFloor` | `1.0` | The lowest multiplier - 1.0 means weak players never make mobs weaker than stock. |
 | `scaleScanRange` | `96.0` | Blocks around a spawn to look for the anchoring player; none in range means stock. |
+| `scalePartyMode` | `NEAREST` | How a party's anchors combine for the spawn anchor: `NEAREST` (closest player alone - today's behavior), `AVERAGE` (online party mean), `STRONGEST` (online party best), or the 50/50 blends `NEAREST_AVERAGE` / `NEAREST_STRONGEST`. Party = `PartyManager` online members of the closest player inside `scaleScanRange`; solo degrades to `NEAREST` (owner ruling, issue #8). |
+| `partyBonusStatPerExtraPlayer` | `0.10` | Full-stat multiplier bonus per extra co-op party member beyond the first, composed on top of the curve (+10% per extra member - the absorbed `partyBonusHpPerExtraPlayer` widened to all stats by owner ruling). `0` = off; solo play is always x1. |
+| `maxPartyBonusMultiplier` | `2.5` | Ceiling on the combined party bonus multiplier (the absorbed `maxPartyHpBonusMultiplier`). |
 | `scaleBlacklist` | `["minecraft:silverfish", "minecraft:endermite"]` | Entity ids that always spawn at stock stats (the vanilla blacklist `dmz_apothic_vanilla_scaling` shipped). |
 | `scaleStatCap` | `1000` | Hard ceiling: a scaled mob's stats never exceed this multiple of its own original stats, whatever the curve says - the guarantee holds even when another mod's stat pass has already moved the value (issue #36). |
 | `scaleMobLabel` | `OPENWORLD` | The `Lv` label on scaled enemies: `ALWAYS` labels every mob the scaler adopts, `NEVER` strips the openworld foes' labels, `OPENWORLD` leaves DMZ Sparking's zone labels as they are (issue #36). |
@@ -155,7 +158,7 @@ Natural-spawn scaling rides the same file:
 | Hits-to-kill model (`targetBasePowerHits`, `maxHitPercentOfPlayerHp`) | **Discarded** - the pack's tuned hit counts are not absorbed (owner ruling). |
 | Boss roster filter, boss mixins, boss JSONs | **Moved** to `dragonminez-apotheosis` (the split ruling) - that repo owns the boss admission gate and stat variants. |
 | Bonus armor (`maxBonusArmor 30` vanilla / `8` miniboss) | **Not absorbed - recorded for the owner**: the exact armor formula was never captured, and this scaler touches health/melee/ki only. |
-| Party scaling (`partyScalingMode AVERAGE`) | **Not absorbed - recorded for the owner**: the DMZ party API is researched and mixin-free (`PartyManager.getAllPartyMembers` - self-only when solo, so `PARTY_AVERAGE` degrades to `NEAREST`), candidate knob `scalePartyMode = NEAREST \| PARTY_AVERAGE`, pending a ruling. |
+| Party scaling (`partyScalingMode AVERAGE`) | **Absorbed** (owner ruling, issue #8): `scalePartyMode = NEAREST \| AVERAGE \| STRONGEST \| NEAREST_AVERAGE \| NEAREST_STRONGEST` (default `NEAREST`) plus `partyBonusStatPerExtraPlayer = 0.10` — a full-stat buff, not HP-only — capped by `maxPartyBonusMultiplier = 2.5`, on full scope. Mixin-free through `PartyManager.getAllPartyMembers` (self-only when solo, so every mode degrades to `NEAREST`). |
 | `UltraDifficultyBridge` / difficulty scaling | **Not absorbed** - DMZ's own difficulty multipliers already compose for DMZ-managed mobs through DMZ's applier; the bridge existed only to feed the retired curve. |
 
 The melee line and attack speed ride the same file (issues #23 and #20):

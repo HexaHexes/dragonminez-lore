@@ -69,6 +69,47 @@ class NaturalSpawnScalerTest {
                 MobSpawnType.EVENT), "events stay out");
     }
 
+    @Test
+    void partyModesResolveTheAnchor() {
+        java.util.List<Double> party = java.util.List.of(100.0D, 300.0D,
+                200.0D);
+        assertEquals(100.0D, NaturalSpawnScaler.modeValue("NEAREST", 100.0D,
+                party), 1.0E-9D, "NEAREST keeps the closest player");
+        assertEquals(200.0D, NaturalSpawnScaler.modeValue("AVERAGE", 100.0D,
+                party), 1.0E-9D, "AVERAGE reads the party mean");
+        assertEquals(300.0D, NaturalSpawnScaler.modeValue("STRONGEST",
+                100.0D, party), 1.0E-9D, "STRONGEST reads the party best");
+        assertEquals(150.0D, NaturalSpawnScaler.modeValue("NEAREST_AVERAGE",
+                100.0D, party), 1.0E-9D,
+                "the hybrid blends 50/50 with the closest player");
+        assertEquals(200.0D, NaturalSpawnScaler.modeValue(
+                "NEAREST_STRONGEST", 100.0D, party), 1.0E-9D);
+        assertEquals(100.0D, NaturalSpawnScaler.modeValue("anything-else",
+                100.0D, party), 1.0E-9D, "an unknown mode falls back");
+
+        java.util.List<Double> solo = java.util.List.of(100.0D);
+        assertEquals(100.0D, NaturalSpawnScaler.modeValue("AVERAGE", 100.0D,
+                solo), 1.0E-9D, "solo degrades to the nearest player");
+        assertEquals(100.0D, NaturalSpawnScaler.modeValue("STRONGEST",
+                100.0D, solo), 1.0E-9D);
+        assertEquals(100.0D, NaturalSpawnScaler.modeValue(
+                "NEAREST_STRONGEST", 100.0D, solo), 1.0E-9D);
+    }
+
+    @Test
+    void partyBonusComposesAndCaps() {
+        assertEquals(1.0D, NaturalSpawnScaler.partyBonus(1, 0.10D, 2.5D),
+                1.0E-9D, "solo play is exactly x1");
+        assertEquals(1.0D, NaturalSpawnScaler.partyBonus(4, 0.0D, 2.5D),
+                1.0E-9D, "0 = off");
+        assertEquals(1.2D, NaturalSpawnScaler.partyBonus(3, 0.10D, 2.5D),
+                1.0E-9D, "+10% per extra member beyond the first");
+        assertEquals(2.5D, NaturalSpawnScaler.partyBonus(30, 0.10D, 2.5D),
+                1.0E-9D, "the absorbed cap holds");
+        assertEquals(1.0D, NaturalSpawnScaler.partyBonus(0, 0.10D, 2.5D),
+                1.0E-9D, "an empty party never drops below x1");
+    }
+
     // --- issue #36: the zone ticket, the law, the label ------------------
 
     @Test

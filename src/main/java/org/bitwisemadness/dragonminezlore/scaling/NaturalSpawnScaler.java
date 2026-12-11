@@ -2,6 +2,7 @@ package org.bitwisemadness.dragonminezlore.scaling;
 
 //? if forge {
 import com.dragonminez.common.init.EntityAttributes;
+import com.dragonminez.common.quest.PartyManager;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
@@ -134,13 +135,16 @@ public final class NaturalSpawnScaler {
     }
 
     /**
-     * The anchor: the raw stat value the curve reads and the DMZ level the
-     * Lv label shows (issue #36).
+     * The anchor: the raw stat value the curve reads, the DMZ level the
+     * Lv label shows (issue #36), and the in-range party size the co-op
+     * bonus counts (issue #8 - the label always follows the closest
+     * player, whatever the mode resolves the value to).
      *
-     * @param value the anchor value (battle power or DMZ level)
-     * @param level the anchoring player's DMZ level
+     * @param value      the anchor value (battle power or DMZ level)
+     * @param level      the closest player's DMZ level
+     * @param partySize  the in-range party members feeding the anchor
      */
-    private record Anchor(double value, int level) {
+    private record Anchor(double value, int level, int partySize) {
     }
 
     /**
@@ -292,7 +296,10 @@ public final class NaturalSpawnScaler {
         data.remove(PENDING_KEY);
         double multiplier = ScaleCurve.multiplier(anchor.value(),
                 ServerConfig.scaleBaseline(), ServerConfig.scaleStep(),
-                ServerConfig.scaleFloor(), ServerConfig.scaleCeiling());
+                ServerConfig.scaleFloor(), ServerConfig.scaleCeiling())
+                * partyBonus(anchor.partySize(),
+                        ServerConfig.partyBonusStatPerExtraPlayer(),
+                        ServerConfig.maxPartyBonusMultiplier());
         if (multiplier == 1.0D) {
             data.putBoolean(SCALED_KEY, true);
             label(mob, anchor);
@@ -332,7 +339,10 @@ public final class NaturalSpawnScaler {
                 ? 1.0D
                 : ScaleCurve.multiplier(anchor.value(),
                         ServerConfig.scaleBaseline(), ServerConfig.scaleStep(),
-                        ServerConfig.scaleFloor(), ServerConfig.scaleCeiling());
+                        ServerConfig.scaleFloor(), ServerConfig.scaleCeiling())
+                        * partyBonus(anchor.partySize(),
+                                ServerConfig.partyBonusStatPerExtraPlayer(),
+                                ServerConfig.maxPartyBonusMultiplier());
         double cap = ServerConfig.scaleStatCap();
         boolean health = applyStashed(mob, data, ORIGINAL_HEALTH_KEY,
                 Attributes.MAX_HEALTH, multiplier, cap);
@@ -418,14 +428,117 @@ public final class NaturalSpawnScaler {
         if (nearest == null) {
             return null;
         }
-        StatsData stats = StatsProvider
-                .get(StatsCapability.INSTANCE, nearest).resolve().orElse(null);
-        if (stats == null || !stats.isDataLoaded()) {
+        StatsData nearestStats = loadedStats(nearest);
+        if (nearestStats == null) {
             return null;
         }
-        double value = "DMZ_LEVEL".equals(ServerConfig.scaleAnchor())
+        double nearestValue = anchorValue(nearestStats);
+        java.util.List<Double> party = partyValues(mob, nearest, nearestValue,
+                range);
+        double value = modeValue(ServerConfig.scalePartyMode(), nearestValue,
+                party);
+        return new Anchor(value, (int) nearestStats.getLevel(), party.size());
+    }
+
+    /**
+     * The closest player's loaded stats, or null when DMZ has none yet.
+     *
+     * @param player the player to read
+     * @return their loaded stats, or null
+     */
+    private static StatsData loadedStats(ServerPlayer player) {
+        StatsData stats = StatsProvider
+                .get(StatsCapability.INSTANCE, player).resolve().orElse(null);
+        return stats != null && stats.isDataLoaded() ? stats : null;
+    }
+
+    /**
+     * The anchor value off one player's stats - the configured stat
+     * (battle power by default, or DMZ level).
+     *
+     * @param stats the player's loaded stats
+     * @return the raw anchor value
+     */
+    private static double anchorValue(StatsData stats) {
+        return "DMZ_LEVEL".equals(ServerConfig.scaleAnchor())
                 ? stats.getLevel() : stats.getBattlePower();
-        return new Anchor(value, (int) stats.getLevel());
+    }
+
+    /**
+     * The nearest player's online party inside the scan range (issue #8):
+     * {@code PartyManager.getAllPartyMembers} - self-only when solo - with
+     * offline or out-of-range members dropped. The nearest player goes in
+     * first, so the set is never empty.
+     *
+     * @param mob          the mob being scaled
+     * @param nearest      the closest in-range player
+     * @param nearestValue their anchor value
+     * @param range        the scan range in blocks
+     * @return the party's anchor values, nearest first
+     */
+    private static java.util.List<Double> partyValues(Mob mob,
+            ServerPlayer nearest, double nearestValue, double range) {
+        java.util.List<Double> values = new java.util.ArrayList<>();
+        values.add(nearestValue);
+        double rangeSq = range * range;
+        for (ServerPlayer member : PartyManager
+                .getAllPartyMembers(nearest)) {
+            if (member == nearest || member.distanceToSqr(mob) > rangeSq) {
+                continue;
+            }
+            StatsData memberStats = loadedStats(member);
+            if (memberStats != null) {
+                values.add(anchorValue(memberStats));
+            }
+        }
+        return values;
+    }
+
+    /**
+     * The mode-resolved anchor (owner ruling, issue #8): NEAREST keeps
+     * the closest player, AVERAGE/STRONGEST read the party set, and the
+     * hybrids blend 50/50 with the closest player. Every mode degrades
+     * to the nearest player when the party is just that player.
+     *
+     * @param mode    the scalePartyMode value
+     * @param nearest the closest in-range player's anchor
+     * @param party   the party set's anchors (never empty)
+     * @return the anchor the curve reads
+     */
+    static double modeValue(String mode, double nearest,
+            java.util.List<Double> party) {
+        double mean = 0.0D;
+        double max = Double.NEGATIVE_INFINITY;
+        for (double value : party) {
+            mean += value;
+            max = Math.max(max, value);
+        }
+        mean = party.isEmpty() ? nearest : mean / party.size();
+        max = party.isEmpty() ? nearest : max;
+        return switch (mode) {
+            case "AVERAGE" -> mean;
+            case "STRONGEST" -> max;
+            case "NEAREST_AVERAGE" -> (nearest + mean) / 2.0D;
+            case "NEAREST_STRONGEST" -> (nearest + max) / 2.0D;
+            default -> nearest;
+        };
+    }
+
+    /**
+     * The co-op bonus multiplier (owner ruling, issue #8): +10% full
+     * stats per extra party member beyond the first, composed on top of
+     * the curve and capped - solo play is exactly x1.
+     *
+     * @param partySize the in-range party size
+     * @param perExtra  the per-member bonus (0 = off)
+     * @param cap       the combined ceiling
+     * @return the multiplier to compose with the curve
+     */
+    static double partyBonus(int partySize, double perExtra, double cap) {
+        if (perExtra <= 0.0D || partySize <= 1) {
+            return 1.0D;
+        }
+        return Math.min(1.0D + perExtra * (partySize - 1), cap);
     }
 
     /**
