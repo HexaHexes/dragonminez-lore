@@ -1,0 +1,107 @@
+{
+    "minecraft:zombie":  {
+                            "vanilla":  [20, 3, 0]
+                        },
+    "minecraft:husk":  {
+                           "vanilla":  [20, 3, 0]
+                       },
+    "minecraft:drowned":  {
+                              "vanilla":  [20, 3, 0]
+                          },
+    "minecraft:skeleton":  {
+                               "vanilla":  [20, 2, 0]
+                           },
+    "minecraft:stray":  {
+                            "vanilla":  [20, 2, 0]
+                        },
+    "minecraft:spider":  {
+                             "vanilla":  [16, 2, 0]
+                         },
+    "minecraft:cave_spider":  {
+                                  "vanilla":  [12, 2, 0]
+                              },
+    "minecraft:creeper":  {
+                              "vanilla":  [20, 2, 0]
+                          },
+    "minecraft:witch":  {
+                            "vanilla":  [26, 2, 0]
+                        },
+    "minecraft:guardian":  {
+                               "vanilla":  [30, 6, 0]
+                           },
+    "minecraft:elder_guardian":  {
+                                     "vanilla":  [80, 8, 0]
+                                 },
+    "minecraft:pillager":  {
+                               "vanilla":  [24, 5, 0]
+                           },
+    "minecraft:vindicator":  {
+                                 "vanilla":  [24, 5, 0]
+                             },
+    "minecraft:evoker":  {
+                             "vanilla":  [24, 2, 0]
+                         },
+    "minecraft:ravager":  {
+                              "vanilla":  [100, 12, 0]
+                          },
+    "minecraft:vex":  {
+                          "vanilla":  [14, 4, 0]
+                      },
+    "minecraft:phantom":  {
+                              "vanilla":  [20, 2, 0]
+                          },
+    "minecraft:silverfish":  {
+                                 "vanilla":  [8, 2, 0]
+                             },
+    "minecraft:endermite":  {
+                                "vanilla":  [8, 2, 0]
+                            },
+    "minecraft:enderman":  {
+                               "vanilla":  [40, 7, 0]
+                           },
+    "minecraft:piglin":  {
+                             "vanilla":  [16, 5, 0]
+                         },
+    "minecraft:piglin_brute":  {
+                                   "vanilla":  [50, 7, 0]
+                               },
+    "minecraft:zoglin":  {
+                             "vanilla":  [40, 6, 0]
+                         },
+    "minecraft:hoglin":  {
+                             "vanilla":  [40, 6, 0]
+                         },
+    "minecraft:zombified_piglin":  {
+                                       "vanilla":  [20, 5, 0]
+                                   },
+    "minecraft:blaze":  {
+                            "vanilla":  [20, 6, 0]
+                        },
+    "minecraft:ghast":  {
+                            "vanilla":  [10, 0, 0]
+                        },
+    "minecraft:wither_skeleton":  {
+                                      "vanilla":  [20, 2, 0]
+                                  },
+    "minecraft:warden":  {
+                             "vanilla":  [500, 30, 0]
+                         },
+    "minecraft:wolf":  {
+                           "vanilla":  [8, 2, 0]
+                       },
+    "minecraft:fox":  {
+                          "vanilla":  [10, 2, 0]
+                      },
+    "minecraft:polar_bear":  {
+                                 "vanilla":  [30, 6, 0]
+                             },
+    "minecraft:bee":  {
+                          "vanilla":  [10, 2, 0]
+                      },
+    "minecraft:iron_golem":  {
+                                 "vanilla":  [100, 15, 0]
+                             },
+    "minecraft:snow_golem":  {
+                                 "vanilla":  [4, 0, 0]
+                             }
+}

@@ -56,6 +56,10 @@ public final class PatchMobStats implements PatchModule {
     /** The signed disposition resource (618 ids), relative to the classpath. */
     static final String RESOURCE = "/data/dragonminez_lore/mob_disposition.json";
 
+    /** The vanilla defaults resource (owner ruling: Option A), relative to the classpath. */
+    static final String VANILLA_RESOURCE =
+            "/data/dragonminez_lore/vanilla_defaults.json";
+
     /** The layer-2 surface, relative to the game dir. */
     static final String ENTITIES_PATH = "config/dragonminez/entities.json";
 
@@ -100,6 +104,9 @@ public final class PatchMobStats implements PatchModule {
                     + "disposition resource is missing or unreadable");
             return;
         }
+        // vanilla defaults (owner ruling: Option A) ride the same
+        // lookup; they carry no "pl", so the quest pass ignores them.
+        disposition.putAll(loadVanilla());
         Context context = new Context(ServerConfig.formCompression(),
                 ServerConfig.enemyTankyMultiplier(),
                 ServerConfig.enemyDamageMultiplier(),
@@ -127,12 +134,25 @@ public final class PatchMobStats implements PatchModule {
     /**
      * Loads the signed disposition resource once per pass.
      *
-     * @return {@code group-free "ns:id" -> row} (empty when unreadable)
+     * @return {@code "ns:id" -> row} (empty when unreadable)
      */
     static Map<String, JsonObject> loadDisposition() {
+        return loadResource(RESOURCE);
+    }
+
+    /**
+     * Loads the vanilla defaults (owner ruling: Option A) once per pass.
+     *
+     * @return {@code "minecraft:id" -> row} (empty when unreadable)
+     */
+    static Map<String, JsonObject> loadVanilla() {
+        return loadResource(VANILLA_RESOURCE);
+    }
+
+    private static Map<String, JsonObject> loadResource(String path) {
         Map<String, JsonObject> rows = new HashMap<>();
         try (InputStream stream = PatchMobStats.class
-                .getResourceAsStream(RESOURCE)) {
+                .getResourceAsStream(path)) {
             if (stream == null) {
                 return rows;
             }
@@ -148,8 +168,8 @@ public final class PatchMobStats implements PatchModule {
                 }
             }
         } catch (IOException | RuntimeException failure) {
-            DragonMineZLore.LOGGER.warn("Mob disposition resource is "
-                    + "not readable: {}", failure.toString());
+            DragonMineZLore.LOGGER.warn("Mob stat resource {} is not "
+                    + "readable: {}", path, failure.toString());
         }
         return rows;
     }
@@ -206,6 +226,13 @@ public final class PatchMobStats implements PatchModule {
                         context.ratio(), context.tanky(),
                         context.damage());
                 changed |= putTriple(stats, key, triple, true);
+            } else if (spec.has("vanilla")) {
+                // owner ruling (Option A): vanilla keeps its own values
+                // (PL := battle power) and joins through the knobs only.
+                double[] vanilla = readArray(spec, "vanilla");
+                changed |= putTriple(stats, key, EnemyStatDerivation
+                        .knobs(vanilla, context.tanky(),
+                                context.damage()), true);
             } else if (!present && spec.has("keep")) {
                 changed |= putTriple(stats, key, readKeep(spec), true);
             }
@@ -214,7 +241,11 @@ public final class PatchMobStats implements PatchModule {
     }
 
     private static double[] readKeep(JsonObject spec) {
-        JsonElement array = spec.get("keep");
+        return readArray(spec, "keep");
+    }
+
+    private static double[] readArray(JsonObject spec, String field) {
+        JsonElement array = spec.get(field);
         double[] values = new double[] {300.0D, 0.0D, 0.0D};
         if (array != null && array.isJsonArray()
                 && array.getAsJsonArray().size() == 3) {

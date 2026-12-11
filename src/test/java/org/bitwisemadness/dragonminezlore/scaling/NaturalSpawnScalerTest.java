@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.electronwill.nightconfig.toml.TomlFormat;
+import net.minecraft.world.entity.MobSpawnType;
 import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 import org.junit.jupiter.api.Test;
 
@@ -48,6 +49,24 @@ class NaturalSpawnScalerTest {
     void unmarkedNonBossIsRefused() {
         assertFalse(NaturalSpawnScaler.admits(false, false, false, false),
                 "eggs, spawners and commands carry no ticket");
+    }
+
+    @Test
+    void naturalAndStructureSpawnsCarryTheTicket() {
+        assertTrue(NaturalSpawnScaler.carriesTheNaturalTicket(
+                MobSpawnType.NATURAL), "biome spawns are world content");
+        assertTrue(NaturalSpawnScaler.carriesTheNaturalTicket(
+                MobSpawnType.STRUCTURE),
+                "raid/structure crews (bandits, RR soldiers, robots) - "
+                        + "the owner's unscaled-mobs report, issue #8");
+        assertFalse(NaturalSpawnScaler.carriesTheNaturalTicket(
+                MobSpawnType.SPAWN_EGG), "player-caused spawns stay out");
+        assertFalse(NaturalSpawnScaler.carriesTheNaturalTicket(
+                MobSpawnType.SPAWNER), "spawner blocks stay out");
+        assertFalse(NaturalSpawnScaler.carriesTheNaturalTicket(
+                MobSpawnType.COMMAND), "commands stay out");
+        assertFalse(NaturalSpawnScaler.carriesTheNaturalTicket(
+                MobSpawnType.EVENT), "events stay out");
     }
 
     // --- issue #36: the zone ticket, the law, the label ------------------

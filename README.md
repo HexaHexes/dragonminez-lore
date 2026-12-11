@@ -132,7 +132,7 @@ Natural-spawn scaling rides the same file:
 
 | Knob | Default | Meaning |
 | --- | --- | --- |
-| `scaleNaturalSpawns` | `true` | Scale naturally spawned mobs with the nearest player's stats. Off = stock stats. |
+| `scaleNaturalSpawns` | `true` | Scale world-spawned mobs (biome `NATURAL` + raid/structure `STRUCTURE` spawns) with the nearest player's stats; a spawn that joins before any player is in range keeps its marker and retries on the next join (chunk reload), so chunk-generation spawns scale as a player approaches. Off = stock stats. |
 | `scaleNamespaces` | `["minecraft", "dragonminez", "dmzsparking"]` | Whose natural spawns scale - vanilla joins the DMZ/Sparking mobs (absorbed from `dmz_apothic_vanilla_scaling`). Empty = nothing scales. |
 | `scaleAnchor` | `BATTLE_POWER` | Player stat the curve reads: `BATTLE_POWER` or `DMZ_LEVEL`. |
 | `scaleBaseline` | `100` | The anchor value that maps to x1.0 (peak-human battle power). |
@@ -317,6 +317,15 @@ the exact full canon push) **→ the two knobs below**. Every live id is
 covered by the signed resource `data/dragonminez_lore/mob_disposition.json`
 (618 rows: 476 with a signed PL, 142 keep-stance), so nothing falls
 through to a registry default.
+
+Vanilla mobs join through `data/dragonminez_lore/vanilla_defaults.json`
+(35 rows, owner ruling: Option A): their harvested 1.20.1 attribute
+defaults as `[health, melee, ki]` (ki = 0 everywhere), written **raw**
+through the two knobs only — no PL derivation, no compression, values
+unchanged. The five flagged exclusions stay out: `giant` (not naturally
+spawnable), `wither` / `ender_dragon` (boss-tier, summoned/event), and
+`slime` / `magma_cube` (HP and melee are size-overridden at runtime by
+`setSlimeSize`, which a static entry cannot represent).
 
 | Knob | Default | Meaning |
 | --- | --- | --- |
