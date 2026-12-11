@@ -61,8 +61,10 @@ x2). Every value is a knob, off = stock DMZ composition and speeds.
 
 ## Status
 
-In development - the config patcher, the datapack migration and the
-tuning passes are tracked in this repository's issues. The roadmap
+In development - the config patcher and the tuning passes are tracked
+in this repository's issues; the datapack migration is **complete**
+(the lorepack ships the drop curve, the adjusted Lightman's tier loot
+tables and Sparking's arena/tournament rosters). The roadmap
 includes stat-formula tuning, a first-class dynamic growth system with a
 TP-to-AP reward switch, and cross-race equivalent-form viability.
 

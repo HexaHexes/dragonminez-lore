@@ -1,0 +1,1487 @@
+{
+  "_doku": "Doku/59-Tenkaichi-Roster.md - kuratierte Allowlist des Tenkaichi-Ansagers. Kein Default-Allow: was hier nicht steht, wird nicht angeboten und serverseitig abgelehnt.",
+  "eras": [
+    {
+      "name": "Dragon Ball",
+      "families": [
+        {
+          "id": "bacterian",
+          "name": "Bacterian",
+          "branches": [
+            {
+              "id": "saga_cl_bacterian",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "giran",
+          "name": "Giran",
+          "branches": [
+            {
+              "id": "saga_giran",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "nam",
+          "name": "Nam",
+          "branches": [
+            {
+              "id": "saga_nam",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "jackie_chun",
+          "name": "Jackie Chun",
+          "branches": [
+            {
+              "id": "saga_jackie_chun",
+              "label": "Base"
+            },
+            {
+              "id": "saga_cl_jackie_chun2",
+              "label": "Max Power"
+            }
+          ]
+        },
+        {
+          "id": "colonel_silver",
+          "name": "Colonel Silver",
+          "branches": [
+            {
+              "id": "saga_colonel_silver",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "major_metallitron",
+          "name": "Major Metallitron",
+          "branches": [
+            {
+              "id": "saga_cl_major_metallitron",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "ninja_murasaki",
+          "name": "Ninja Murasaki",
+          "branches": [
+            {
+              "id": "saga_cl_ninja_murasaki",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "general_blue",
+          "name": "General Blue",
+          "branches": [
+            {
+              "id": "saga_cl_general_blue",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "mercenary_tao",
+          "name": "Mercenary Tao",
+          "branches": [
+            {
+              "id": "saga_cl_mercenary_tao",
+              "label": "Base"
+            },
+            {
+              "id": "saga_cl_mercenary_tao2",
+              "label": "Cyborg"
+            }
+          ]
+        },
+        {
+          "id": "fangs_the_vampire",
+          "name": "Fangs the Vampire",
+          "branches": [
+            {
+              "id": "saga_cl_vampire",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "bandages_the_mummy",
+          "name": "Bandages the Mummy",
+          "branches": [
+            {
+              "id": "saga_cl_mummy",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "spike_the_devil_man",
+          "name": "Spike the Devil Man",
+          "branches": [
+            {
+              "id": "saga_cl_devil",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "grandpa_gohan",
+          "name": "Grandpa Gohan",
+          "branches": [
+            {
+              "id": "saga_cl_grandpa_gohan",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "king_chappa",
+          "name": "King Chappa",
+          "branches": [
+            {
+              "id": "saga_cl_king_chappa",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "pamput",
+          "name": "Pamput",
+          "branches": [
+            {
+              "id": "saga_cl_pamput",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "man_wolf",
+          "name": "Man-Wolf",
+          "branches": [
+            {
+              "id": "saga_cl_man_wolf",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "chiaotzu",
+          "name": "Chiaotzu",
+          "branches": [
+            {
+              "id": "saga_cl_chiaotzu",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "tambourine",
+          "name": "Tambourine",
+          "branches": [
+            {
+              "id": "saga_tambourine",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "drum",
+          "name": "Drum",
+          "branches": [
+            {
+              "id": "saga_drum",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "king_piccolo",
+          "name": "King Piccolo",
+          "branches": [
+            {
+              "id": "saga_cl_king_piccolo",
+              "label": "Base"
+            },
+            {
+              "id": "saga_cl_king_piccolo2",
+              "label": "Rejuvenated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Saiyan",
+      "families": [
+        {
+          "id": "goku",
+          "name": "Goku",
+          "branches": [
+            {
+              "id": "saga_goku_early",
+              "label": "Base"
+            },
+            {
+              "id": "saga_goku_early_noweights",
+              "label": "No weights"
+            }
+          ]
+        },
+        {
+          "id": "yamcha",
+          "name": "Yamcha",
+          "branches": [
+            {
+              "id": "saga_yamcha",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "tien_shinhan",
+          "name": "Tien Shinhan",
+          "branches": [
+            {
+              "id": "saga_tien_early",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "chiaotzu",
+          "name": "Chiaotzu",
+          "branches": [
+            {
+              "id": "saga_chaoz",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "raditz",
+          "name": "Raditz",
+          "branches": [
+            {
+              "id": "saga_raditz",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "nappa",
+          "name": "Nappa",
+          "branches": [
+            {
+              "id": "saga_nappa",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "vegeta",
+          "name": "Vegeta",
+          "branches": [
+            {
+              "id": "saga_vegeta",
+              "label": "Base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Frieza",
+      "families": [
+        {
+          "id": "kid_gohan",
+          "name": "Kid Gohan",
+          "branches": [
+            {
+              "id": "saga_kid_gohan",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "krillin",
+          "name": "Krillin",
+          "branches": [
+            {
+              "id": "saga_krillin",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "piccolo",
+          "name": "Piccolo",
+          "branches": [
+            {
+              "id": "saga_piccolo",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "vegeta",
+          "name": "Vegeta",
+          "branches": [
+            {
+              "id": "saga_vegeta_namek",
+              "label": "Namek"
+            }
+          ]
+        },
+        {
+          "id": "cui",
+          "name": "Cui",
+          "branches": [
+            {
+              "id": "saga_cui",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "dodoria",
+          "name": "Dodoria",
+          "branches": [
+            {
+              "id": "saga_dodoria",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "zarbon",
+          "name": "Zarbon",
+          "branches": [
+            {
+              "id": "saga_zarbon",
+              "label": "Base"
+            },
+            {
+              "id": "saga_zarbont1",
+              "label": "Transformed"
+            }
+          ]
+        },
+        {
+          "id": "nail",
+          "name": "Nail",
+          "branches": [
+            {
+              "id": "saga_nail",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "guldo",
+          "name": "Guldo",
+          "branches": [
+            {
+              "id": "saga_guldo",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "recoome",
+          "name": "Recoome",
+          "branches": [
+            {
+              "id": "saga_recoome",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "burter",
+          "name": "Burter",
+          "branches": [
+            {
+              "id": "saga_burter",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "jeice",
+          "name": "Jeice",
+          "branches": [
+            {
+              "id": "saga_jeice",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "ginyu",
+          "name": "Ginyu",
+          "branches": [
+            {
+              "id": "saga_ginyu",
+              "label": "Base"
+            },
+            {
+              "id": "saga_ginyu_goku",
+              "label": "Goku's body"
+            }
+          ]
+        },
+        {
+          "id": "frieza",
+          "name": "Frieza",
+          "branches": [
+            {
+              "id": "saga_frieza_first",
+              "label": "1st Form"
+            },
+            {
+              "id": "saga_frieza_second",
+              "label": "2nd Form"
+            },
+            {
+              "id": "saga_frieza_third",
+              "label": "3rd Form"
+            },
+            {
+              "id": "saga_frieza_base",
+              "label": "Final Form"
+            },
+            {
+              "id": "saga_frieza_fp",
+              "label": "Full Power"
+            },
+            {
+              "id": "saga_mecha_frieza",
+              "label": "Mecha"
+            }
+          ]
+        },
+        {
+          "id": "king_cold",
+          "name": "King Cold",
+          "branches": [
+            {
+              "id": "saga_king_cold",
+              "label": "Base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Androids & Cell",
+      "families": [
+        {
+          "id": "goku",
+          "name": "Goku",
+          "branches": [
+            {
+              "id": "saga_goku_mid_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_goku_mid_ssj",
+              "label": "SSJ"
+            }
+          ]
+        },
+        {
+          "id": "vegeta",
+          "name": "Vegeta",
+          "branches": [
+            {
+              "id": "saga_vegeta_mid_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_vegeta_mid_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_vegeta_mid_ssg2",
+              "label": "Super Vegeta (Grade 2)"
+            }
+          ]
+        },
+        {
+          "id": "piccolo",
+          "name": "Piccolo",
+          "branches": [
+            {
+              "id": "saga_piccolo_kami",
+              "label": "Kami fused"
+            }
+          ]
+        },
+        {
+          "id": "teen_gohan",
+          "name": "Teen Gohan",
+          "branches": [
+            {
+              "id": "saga_gohan_mid_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gohan_mid_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_gohan_mid_ssj2",
+              "label": "SSJ2"
+            }
+          ]
+        },
+        {
+          "id": "future_trunks",
+          "name": "Future Trunks",
+          "branches": [
+            {
+              "id": "saga_ftrunks_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_ftrunks_kid_base",
+              "label": "Kid"
+            },
+            {
+              "id": "saga_ftrunks_kid_ssj",
+              "label": "Kid SSJ"
+            },
+            {
+              "id": "saga_ftrunks_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_ftrunks_ssg3",
+              "label": "SSJ Grade 3"
+            }
+          ]
+        },
+        {
+          "id": "future_gohan",
+          "name": "Future Gohan",
+          "branches": [
+            {
+              "id": "saga_fgohan_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_fgohan_ssj",
+              "label": "SSJ"
+            }
+          ]
+        },
+        {
+          "id": "dr_gero",
+          "name": "Dr.Gero",
+          "branches": [
+            {
+              "id": "saga_drgero",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "android_19",
+          "name": "Android 19",
+          "branches": [
+            {
+              "id": "saga_a19",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "android_18",
+          "name": "Android 18",
+          "branches": [
+            {
+              "id": "saga_a18",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "android_17",
+          "name": "Android 17",
+          "branches": [
+            {
+              "id": "saga_a17",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "android_16",
+          "name": "Android 16",
+          "branches": [
+            {
+              "id": "saga_a16",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "cell",
+          "name": "Cell",
+          "branches": [
+            {
+              "id": "saga_cell_imperfect",
+              "label": "Imperfect"
+            },
+            {
+              "id": "saga_cell_semiperfect",
+              "label": "Semi-Perfect"
+            },
+            {
+              "id": "saga_cell_perfect",
+              "label": "Perfect"
+            },
+            {
+              "id": "saga_cell_superperfect",
+              "label": "Super Perfect"
+            }
+          ]
+        },
+        {
+          "id": "android_14",
+          "name": "Android 14",
+          "branches": [
+            {
+              "id": "saga_a14",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "android_15",
+          "name": "Android 15",
+          "branches": [
+            {
+              "id": "saga_a15",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "android_13",
+          "name": "Android 13",
+          "branches": [
+            {
+              "id": "saga_a13",
+              "label": "Base"
+            },
+            {
+              "id": "saga_super_a13",
+              "label": "Super"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Buu",
+      "families": [
+        {
+          "id": "goku",
+          "name": "Goku",
+          "branches": [
+            {
+              "id": "saga_goku_end_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_goku_end_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_goku_end_ssj2",
+              "label": "SSJ2"
+            },
+            {
+              "id": "saga_goku_end_ssj3",
+              "label": "SSJ3"
+            }
+          ]
+        },
+        {
+          "id": "vegeta",
+          "name": "Vegeta",
+          "branches": [
+            {
+              "id": "saga_vegeta_end_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_vegeta_end_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_vegeta_end_ssj2",
+              "label": "SSJ2"
+            },
+            {
+              "id": "saga_vegeta_majin",
+              "label": "Majin"
+            }
+          ]
+        },
+        {
+          "id": "gohan",
+          "name": "Gohan",
+          "branches": [
+            {
+              "id": "saga_gohan_end_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gohan_end_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_gohan_end_ssj2",
+              "label": "SSJ2"
+            },
+            {
+              "id": "saga_gohan_end_ultimate",
+              "label": "Ultimate"
+            }
+          ]
+        },
+        {
+          "id": "goten",
+          "name": "Goten",
+          "branches": [
+            {
+              "id": "saga_goten",
+              "label": "Base"
+            },
+            {
+              "id": "saga_goten_ssj",
+              "label": "SSJ"
+            }
+          ]
+        },
+        {
+          "id": "trunks",
+          "name": "Trunks",
+          "branches": [
+            {
+              "id": "saga_kid_trunks",
+              "label": "Base"
+            },
+            {
+              "id": "saga_kid_trunks_ssj",
+              "label": "SSJ"
+            }
+          ]
+        },
+        {
+          "id": "videl",
+          "name": "Videl",
+          "branches": [
+            {
+              "id": "saga_videl",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "shin",
+          "name": "Shin",
+          "branches": [
+            {
+              "id": "saga_shin",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "spopovich",
+          "name": "Spopovich",
+          "branches": [
+            {
+              "id": "saga_spopovitch",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "pui_pui",
+          "name": "Pui Pui",
+          "branches": [
+            {
+              "id": "saga_puipui",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "yakon",
+          "name": "Yakon",
+          "branches": [
+            {
+              "id": "saga_yakon",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "dabura",
+          "name": "Dabura",
+          "branches": [
+            {
+              "id": "saga_dabura",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "majin_buu",
+          "name": "Majin Buu",
+          "branches": [
+            {
+              "id": "saga_buufat",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "gotenks",
+          "name": "Gotenks",
+          "branches": [
+            {
+              "id": "saga_gotenks",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gotenks_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_gotenks_ssj3",
+              "label": "SSJ3"
+            }
+          ]
+        },
+        {
+          "id": "evil_buu",
+          "name": "Evil Buu",
+          "branches": [
+            {
+              "id": "saga_evilbuu",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "super_buu",
+          "name": "Super Buu",
+          "branches": [
+            {
+              "id": "saga_superbuu",
+              "label": "Base"
+            },
+            {
+              "id": "saga_superbuu_piccolo",
+              "label": "Piccolo absorbed"
+            },
+            {
+              "id": "saga_superbuu_gotenks",
+              "label": "Gotenks absorbed"
+            },
+            {
+              "id": "saga_superbuu_gohan",
+              "label": "Gohan absorbed"
+            }
+          ]
+        },
+        {
+          "id": "vegetto",
+          "name": "Vegetto",
+          "branches": [
+            {
+              "id": "saga_vegetto_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_vegetto_ssj",
+              "label": "SSJ"
+            }
+          ]
+        },
+        {
+          "id": "kid_buu",
+          "name": "Kid Buu",
+          "branches": [
+            {
+              "id": "saga_kidbuu",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "pikkon",
+          "name": "Pikkon",
+          "branches": [
+            {
+              "id": "saga_paikuhan",
+              "label": "Base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Movies",
+      "families": [
+        {
+          "id": "garlic_jr",
+          "name": "Garlic Jr.",
+          "branches": [
+            {
+              "id": "saga_garlick_jr",
+              "label": "Base"
+            },
+            {
+              "id": "saga_garlick_jr_transformed",
+              "label": "Transformed"
+            }
+          ]
+        },
+        {
+          "id": "turles",
+          "name": "Turles",
+          "branches": [
+            {
+              "id": "saga_turles",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "lord_slug",
+          "name": "Lord Slug",
+          "branches": [
+            {
+              "id": "saga_slug",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "salza",
+          "name": "Salza",
+          "branches": [
+            {
+              "id": "saga_salza",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "neiz",
+          "name": "Neiz",
+          "branches": [
+            {
+              "id": "saga_neiz",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "dore",
+          "name": "Dore",
+          "branches": [
+            {
+              "id": "saga_dore",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "cooler",
+          "name": "Cooler",
+          "branches": [
+            {
+              "id": "saga_cooler",
+              "label": "Base"
+            },
+            {
+              "id": "saga_cooler_5ta",
+              "label": "Final Form"
+            },
+            {
+              "id": "saga_metal_cooler",
+              "label": "Metal"
+            }
+          ]
+        },
+        {
+          "id": "broly_z",
+          "name": "Broly (Z)",
+          "branches": [
+            {
+              "id": "saga_broly_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_broly_ssj_restricted",
+              "label": "Restricted SSJ"
+            },
+            {
+              "id": "saga_broly_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_broly_lssj",
+              "label": "LSSJ"
+            }
+          ]
+        },
+        {
+          "id": "zangya",
+          "name": "Zangya",
+          "branches": [
+            {
+              "id": "saga_zangya",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "kogu",
+          "name": "Kogu",
+          "branches": [
+            {
+              "id": "saga_gokua",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "bido",
+          "name": "Bido",
+          "branches": [
+            {
+              "id": "saga_bido",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "bujin",
+          "name": "Bujin",
+          "branches": [
+            {
+              "id": "saga_bujin",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "bojack",
+          "name": "Bojack",
+          "branches": [
+            {
+              "id": "saga_bojack",
+              "label": "Base"
+            },
+            {
+              "id": "saga_bojack_fp",
+              "label": "Full Power"
+            }
+          ]
+        },
+        {
+          "id": "janemba",
+          "name": "Janemba",
+          "branches": [
+            {
+              "id": "saga_super_janemba",
+              "label": "Super"
+            }
+          ]
+        },
+        {
+          "id": "gogeta",
+          "name": "Gogeta",
+          "branches": [
+            {
+              "id": "saga_gogeta_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gogeta_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_gogeta_blue",
+              "label": "Blue"
+            }
+          ]
+        },
+        {
+          "id": "broly_super",
+          "name": "Broly (Super)",
+          "branches": [
+            {
+              "id": "saga_mv_broly_base",
+              "label": "Base"
+            },
+            {
+              "id": "saga_mv_broly_wrath",
+              "label": "Wrathful"
+            },
+            {
+              "id": "saga_mv_broly_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_mv_broly_lssj",
+              "label": "LSSJ"
+            }
+          ]
+        },
+        {
+          "id": "gamma_1",
+          "name": "Gamma 1",
+          "branches": [
+            {
+              "id": "saga_mv_gamma1",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "gamma_2",
+          "name": "Gamma 2",
+          "branches": [
+            {
+              "id": "saga_mv_gamma2",
+              "label": "Base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GT",
+      "families": [
+        {
+          "id": "ledgic",
+          "name": "Ledgic",
+          "branches": [
+            {
+              "id": "saga_ledgic",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "general_rilldo",
+          "name": "General Rilldo",
+          "branches": [
+            {
+              "id": "saga_rilldo",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gt_rilldo_meta",
+              "label": "Hyper Meta"
+            }
+          ]
+        },
+        {
+          "id": "baby_vegeta",
+          "name": "Baby Vegeta",
+          "branches": [
+            {
+              "id": "saga_baby",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gt_baby2",
+              "label": "Super Baby"
+            },
+            {
+              "id": "saga_gt_baby_ssj",
+              "label": "SSJ"
+            },
+            {
+              "id": "saga_gt_baby_ssj2",
+              "label": "Ascended"
+            }
+          ]
+        },
+        {
+          "id": "android_17",
+          "name": "Android 17",
+          "branches": [
+            {
+              "id": "saga_super_17",
+              "label": "Super 17"
+            }
+          ]
+        },
+        {
+          "id": "haze_shenron",
+          "name": "Haze Shenron",
+          "branches": [
+            {
+              "id": "saga_gt_dragon2",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "rage_shenron",
+          "name": "Rage Shenron",
+          "branches": [
+            {
+              "id": "saga_gt_dragon5",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gt_dragon5fp",
+              "label": "Charged"
+            }
+          ]
+        },
+        {
+          "id": "oceanus_shenron",
+          "name": "Oceanus Shenron",
+          "branches": [
+            {
+              "id": "saga_gt_dragon6",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gt_dragon6t",
+              "label": "True Form"
+            }
+          ]
+        },
+        {
+          "id": "naturon_shenron",
+          "name": "Naturon Shenron",
+          "branches": [
+            {
+              "id": "saga_gt_dragon7",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gt_dragon7pan",
+              "label": "Devourer"
+            },
+            {
+              "id": "saga_gt_dragon7t",
+              "label": "True Form"
+            }
+          ]
+        },
+        {
+          "id": "nuova_shenron",
+          "name": "Nuova Shenron",
+          "branches": [
+            {
+              "id": "saga_gt_dragon4",
+              "label": "Base"
+            },
+            {
+              "id": "saga_gt_dragon4fp",
+              "label": "Full Power"
+            }
+          ]
+        },
+        {
+          "id": "eis_shenron",
+          "name": "Eis Shenron",
+          "branches": [
+            {
+              "id": "saga_gt_dragon3",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "syn_shenron",
+          "name": "Syn Shenron",
+          "branches": [
+            {
+              "id": "saga_gt_syn",
+              "label": "Base"
+            }
+          ]
+        },
+        {
+          "id": "omega_shenron",
+          "name": "Omega Shenron",
+          "branches": [
+            {
+              "id": "saga_gt_omega",
+              "label": "Base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Super",
+      "families": [
+        {
+          "id": "beerus",
+          "name": "Beerus",
+          "branches": []
+        },
+        {
+          "id": "whis",
+          "name": "Whis",
+          "branches": []
+        },
+        {
+          "id": "frieza",
+          "name": "Frieza",
+          "branches": []
+        },
+        {
+          "id": "shisami",
+          "name": "Shisami",
+          "branches": []
+        },
+        {
+          "id": "tagoma",
+          "name": "Tagoma",
+          "branches": []
+        },
+        {
+          "id": "champa",
+          "name": "Champa",
+          "branches": []
+        },
+        {
+          "id": "botamo",
+          "name": "Botamo",
+          "branches": []
+        },
+        {
+          "id": "frost",
+          "name": "Frost",
+          "branches": []
+        },
+        {
+          "id": "cabba",
+          "name": "Cabba",
+          "branches": []
+        },
+        {
+          "id": "hit",
+          "name": "Hit",
+          "branches": []
+        },
+        {
+          "id": "goku_black",
+          "name": "Goku Black",
+          "branches": []
+        },
+        {
+          "id": "zamasu",
+          "name": "Zamasu",
+          "branches": []
+        },
+        {
+          "id": "basil",
+          "name": "Basil",
+          "branches": []
+        },
+        {
+          "id": "lavender",
+          "name": "Lavender",
+          "branches": []
+        },
+        {
+          "id": "bergamo",
+          "name": "Bergamo",
+          "branches": []
+        },
+        {
+          "id": "top",
+          "name": "Top",
+          "branches": []
+        },
+        {
+          "id": "caulifla",
+          "name": "Caulifla",
+          "branches": []
+        },
+        {
+          "id": "kale",
+          "name": "Kale",
+          "branches": []
+        },
+        {
+          "id": "kefla",
+          "name": "Kefla",
+          "branches": []
+        },
+        {
+          "id": "ribrianne",
+          "name": "Ribrianne",
+          "branches": []
+        },
+        {
+          "id": "kakunsa",
+          "name": "Kakunsa",
+          "branches": []
+        },
+        {
+          "id": "rozie",
+          "name": "Rozie",
+          "branches": []
+        },
+        {
+          "id": "ganos",
+          "name": "Ganos",
+          "branches": []
+        },
+        {
+          "id": "katopesla",
+          "name": "Katopesla",
+          "branches": []
+        },
+        {
+          "id": "obni",
+          "name": "Obni",
+          "branches": []
+        },
+        {
+          "id": "kahseral",
+          "name": "Kahseral",
+          "branches": []
+        },
+        {
+          "id": "dyspo",
+          "name": "Dyspo",
+          "branches": []
+        },
+        {
+          "id": "jiren",
+          "name": "Jiren",
+          "branches": []
+        }
+      ]
+    }
+  ]
+}
