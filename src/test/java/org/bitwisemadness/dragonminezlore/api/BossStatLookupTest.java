@@ -8,18 +8,23 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.electronwill.nightconfig.core.CommentedConfig;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
 import org.bitwisemadness.dragonminezlore.config.ServerConfig;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
- * Pins the boss stat lookup contract (issue #48 / apotheosis#8): every
- * id in apotheosis's {@code bossStats.*} table is served (23 classic +
- * 32 Sparking = 55), the triple follows the ruled mapping
- * (health = 0.5 x PL, melee = ki = 0.05 x PL), and unknown ids return
- * null so the caller falls back to DEFAULT. W1 (issue #8): the knobs
- * and the shared compression ride along - at their shipped defaults
- * (compression 1.0, knobs 1.0) the triple is the exact ruled mapping.
+ * Pins the boss stat lookup contract (issue #48 / apotheosis#3 W3.1):
+ * the signed disposition is the single source - every {@code pl} row
+ * is served through the ruled half-up mapping ({@code health = floor
+ * (PL / 2 + 0.5)}, {@code melee = ki = floor(PL / 20 + 0.5)}), the one
+ * owner-ruled boss-surface override ships <b>both</b> boss variants,
+ * and unknown ids return null so the caller falls back to DEFAULT.
  */
 class BossStatLookupTest {
 
@@ -34,33 +39,72 @@ class BossStatLookupTest {
         ServerConfig.SPEC.setConfig(config);
     }
 
-    @Test
-    void everyApotheosisBossIdIsServed() {
-        assertEquals(55, BossStatLookup.POWER_LEVELS.size(),
-                "23 absorbed dragonminez ids + the 32 Sparking roster");
-        assertTrue(BossStatLookup.POWER_LEVELS.keySet().stream()
-                .allMatch(id -> id.startsWith("dragonminez:")
-                        || id.startsWith("dmzsparking:")),
-                "only the two boss namespaces");
-        assertTrue(BossStatLookup.POWER_LEVELS.containsKey(
-                "dragonminez:saga_raditz"), "the classic ladder ships");
-        assertTrue(BossStatLookup.POWER_LEVELS.containsKey(
-                "dmzsparking:saga_u11_kahseral"),
-                "the expansion-capture anchor ships");
+    /** The signed disposition rows off the test classpath. */
+    private static Map<String, JsonObject> disposition() {
+        try (InputStream stream = BossStatLookupTest.class
+                .getResourceAsStream(
+                        "/data/dragonminez_lore/mob_disposition.json")) {
+            String text = new String(stream.readAllBytes(),
+                    StandardCharsets.UTF_8);
+            return JsonParser.parseString(text).getAsJsonObject().entrySet()
+                    .stream().filter(e -> e.getValue().isJsonObject())
+                    .collect(java.util.stream.Collectors.toMap(
+                            Map.Entry::getKey,
+                            e -> e.getValue().getAsJsonObject()));
+        } catch (Exception failure) {
+            throw new AssertionError("the signed disposition must load",
+                    failure);
+        }
     }
 
     @Test
-    void theTripleFollowsTheRuledMapping() {
-        BossStatLookup.POWER_LEVELS.forEach((id, powerLevel) -> {
+    void everySignedPowerLevelIsServed() {
+        int served = 0;
+        for (Map.Entry<String, JsonObject> row : disposition().entrySet()) {
+            if (!row.getValue().has("pl")) {
+                continue;
+            }
+            String id = row.getKey();
+            double rowPl = row.getValue().get("pl").getAsDouble();
+            // The owner override (broly) serves as the primary - the
+            // signed row still ships as a variant below.
+            double pl = BossStatLookup.powerLevelFor(id);
             double[] stats = BossStatLookup.statFor(id);
-            assertEquals(3, stats.length, id + " is a triple");
-            assertEquals(powerLevel * 0.5D, stats[0], 0.0,
-                    id + " health = 0.5 x PL");
-            assertEquals(powerLevel * 0.05D, stats[1], 0.0,
-                    id + " melee = 0.05 x PL");
-            assertEquals(powerLevel * 0.05D, stats[2], 0.0,
-                    id + " ki = 0.05 x PL");
-        });
+            assertTrue(stats != null, id + " must be served (W3.1: the "
+                    + "disposition is the rule, no id may miss the table)");
+            assertTrue(BossStatLookup.variantsFor(id).contains(rowPl),
+                    id + " ships its signed mob row as a variant");
+            assertEquals(Math.floor(pl / 2.0D + 0.5D), stats[0], 0.0,
+                    id + " health = half-up 0.5 x PL");
+            assertEquals(Math.floor(pl / 20.0D + 0.5D), stats[1], 0.0,
+                    id + " melee = half-up 0.05 x PL");
+            assertEquals(stats[1], stats[2], 0.0, id + " ki = melee");
+            served++;
+        }
+        assertTrue(served >= 476,
+                "the signed PL rows all resolve, got " + served);
+        assertTrue(BossStatLookup.statFor("dragonminez:robot1") != null,
+                "the 26 dmz_extra boss ids are served (the old gap)");
+        assertTrue(BossStatLookup.statFor("dragonminez:bandit") != null,
+                "the overworld extra bosses are served");
+    }
+
+    @Test
+    void bothBrolyPlsShipAsBossVariants() {
+        List<Double> variants = BossStatLookup.variantsFor(
+                "dragonminez:saga_broly_lssj");
+        assertEquals(2, variants.size(),
+                "the boss ruling and the mob row both ship");
+        assertEquals(5.0e9, variants.get(0), 0.0,
+                "primary = the boss-surface ruling");
+        assertEquals(1.4e9, variants.get(1), 0.0,
+                "the signed mob row ships alongside");
+        assertArrayEquals(new double[] {2.5e9, 2.5e8, 2.5e8},
+                BossStatLookup.statFor("dragonminez:saga_broly_lssj"),
+                "statFor serves the primary (boss ruling)");
+        assertEquals(1, BossStatLookup.variantsFor(
+                "dragonminez:saga_raditz").size(),
+                "ids without an override carry their single signed PL");
     }
 
     @Test
@@ -87,6 +131,13 @@ class BossStatLookupTest {
                 "unknown Sparking ids fall back to DEFAULT");
         assertNull(BossStatLookup.statFor(null),
                 "a null id is not this table's business");
+        assertNull(BossStatLookup.powerLevelFor("minecraft:zombie"),
+                "no signed row, no power level");
+        assertTrue(BossStatLookup.variantsFor(null).isEmpty(),
+                "a null id has no variants");
+        assertTrue(BossStatLookup.variantsFor(
+                "minecraft:zombie").isEmpty(),
+                "an unknown id has no variants");
     }
 }
 //?}
