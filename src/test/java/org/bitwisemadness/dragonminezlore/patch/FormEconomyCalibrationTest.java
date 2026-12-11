@@ -195,8 +195,9 @@ class FormEconomyCalibrationTest {
 
         double floored = FormEconomyCalibration.solveSecondaryDrain(pool,
                 regenRaw, ratio, 120.0D, 300.0D, 10.0D);
-        assertEquals(0.761001D, floored, EPS,
-                "the shipped-floor HP solve at the classic anchor");
+        assertEquals(0.037317D, floored, EPS,
+                "the runtime-scaled HP solve at the classic anchor "
+                        + "(max(1, 40 x E) law, issue #8)");
         double flooredHold = FormEconomyCalibration
                 .achievedSecondaryHold(floored, pool, regenRaw, ratio,
                         300.0D, 10.0D);
