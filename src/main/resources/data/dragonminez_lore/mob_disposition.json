@@ -1446,46 +1446,46 @@
                                        "src":  "DBSagasEntity (namespace stance)"
                                    },
     "dragonminez:worldboss_gomah":  {
-                                        "pl":  18000000000000
+                                        "pl":  1500000000000
                                     },
     "dragonminez:worldboss_janemba_fat":  {
-                                              "pl":  15000000000
+                                              "pl":  150000000000
                                           },
     "dragonminez:worldboss_metal_cooler":  {
-                                               "pl":  1000000000
+                                               "pl":  10000000000
                                            },
     "dragonminez:worldboss_metal_cooler_copy":  {
-                                                    "pl":  1000000000
+                                                    "pl":  10000000000
                                                 },
     "dragonminez:worldboss_metal_cooler_core":  {
-                                                    "pl":  13000000
+                                                    "pl":  130000000
                                                 },
     "dragonminez:worldboss_mini_janemba":  {
                                                "pl":  15000000000
                                            },
     "dragonminez:worldboss_super_janemba":  {
-                                                "pl":  75000000000
+                                                "pl":  750000000000
                                             },
     "dragonminez:worldboss_tamagami_1":  {
-                                             "pl":  40000000000
+                                             "pl":  400000000000
                                          },
     "dragonminez:worldboss_tamagami_1_powered":  {
-                                                     "pl":  40000000000
+                                                     "pl":  400000000000
                                                  },
     "dragonminez:worldboss_tamagami_2":  {
-                                             "pl":  8200000000
+                                             "pl":  82000000000
                                          },
     "dragonminez:worldboss_tamagami_2_powered":  {
-                                                     "pl":  135000000000
+                                                     "pl":  1350000000000
                                                  },
     "dragonminez:worldboss_tamagami_3":  {
-                                             "pl":  90000000
+                                             "pl":  900000000
                                          },
     "dragonminez:worldboss_tamagami_3_powered":  {
-                                                     "pl":  562500000
+                                                     "pl":  5625000000
                                                  },
     "dragonminez:worldboss_turles":  {
-                                         "pl":  380000
+                                         "pl":  190000
                                      },
     "dmzsparking:bardock_ship":  {
                                      "keep":  [

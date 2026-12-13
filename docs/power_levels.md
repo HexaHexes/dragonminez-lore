@@ -474,10 +474,10 @@ table uses (`form_equivalencies.md`).
 | `saga_paikuhan` | 3500000000 | decided (section 4 G11) | Otherworld fighter untabulated; the group's Pui Pui 2M floor is "weaker than him in story" → **Perfect Cell... |
 | `saga_slug_soldier` | 1000 | decided (section 4 G11) | the group's conditional anchor decided: Slug's minions are his Namekian crew (display "Slug's Soldier") → *... |
 | `saga_super_a13` | 400000000 | decided (section 4 G11) | fused Super 13 shares the Android-16 anchor — the fusion premium has no number anywhere |
-| `worldboss_metal_cooler` | 1000000000 | decided (section 4 G11) | same stopgap (world boss = Meta-Cooler) |
-| `worldboss_metal_cooler_copy` | 1000000000 | decided (section 4 G11) | same stopgap (copies share the row) |
-| `worldboss_metal_cooler_core` | 13000000 | decided (section 4 G11) | same stopgap |
-| `worldboss_mini_janemba` | 15000000000 | decided (section 4 G11) | no "mini Janemba" row → the group's nearer anchor **Janemba (fat) 15,000,000,000 (§7)** (the other offered ... |
+| `worldboss_metal_cooler` | 10000000000 | decided (owner rule 2026-12-12) | **10 x `saga_metal_cooler`** — a world boss is 10x its story counterpart; the 1B stopgap now scales to 10B |
+| `worldboss_metal_cooler_copy` | 10000000000 | decided (owner rule 2026-12-12) | **10 x `saga_metal_cooler`** (copies share the row) |
+| `worldboss_metal_cooler_core` | 130000000 | decided (owner rule 2026-12-12) | **10 x `saga_metal_cooler_core`** — the 13M stopgap now scales to 130M |
+| `worldboss_mini_janemba` | 15000000000 | decided (section 4 G11) | **exempt from the 10x story rule (owner 2026-12-12)**: no `saga_mini_janemba` row exists, so there is no story counterpart to scale. Held at the group's nearer anchor **Janemba (fat) 15,000,000,000 (§7)** (the other offered ... |
 | `saga_gohan_end_base` | 80000000 | decided (section 4 G12) | **owner-fixed**: Cell-era base carried into the Buu era — no dividable Buu-era SSJ row exists (option (b) o... |
 | `saga_gohan_mid_base` | 80000000 | decided (section 4 G12) | **owner-fixed**: Gohan SSJ 4,000,000,000 (§4) ÷50 = 80,000,000; era confirmed: Cell (tournament configs + t... |
 | `saga_vegeta_mid_base` | 16000000 | decided (section 4 G12) | **owner-fixed**: Vegeta SSJ 800,000,000 (§4) ÷50 = 16,000,000; era confirmed: Cell (tournament configs + ta... |
