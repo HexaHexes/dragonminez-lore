@@ -2,6 +2,7 @@ package org.bitwisemadness.dragonminezlore.scaling;
 
 //? if forge {
 import com.dragonminez.common.init.EntityAttributes;
+import com.dragonminez.common.init.entities.worldboss.AllWorldBossesEntity;
 import com.dragonminez.common.init.entities.worldboss.WorldBossEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -47,6 +48,17 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  * fixed-UUID modifier from {@code applyGroupScaling} and is zero for a
  * solo boss, so a solo world boss sits exactly on its row while a full
  * party still gets {@code healthPerExtraMember} on top.</p>
+ *
+ * <p>Gomah is the one exception to "assert the row": his demon-eye
+ * stacks live in the ki <b>base</b> ({@code applyStackPower()} writes
+ * {@code baseKi() * stackMultiplier}), so the ki write is held while
+ * his stacks are live - a chunk load or a wake with eyes open would
+ * otherwise flatten the stacked base {@code GomahStackPowerMixin} just
+ * rescaled onto the row. The hold is narrow and self-healing: at zero
+ * stacks the row is asserted as always, and the next stack change or
+ * wake rewrites the base and the mixin puts row x eye multiplier back.
+ * The only number it can leave standing is a pre-fix NBT base saved
+ * while stacked, which that same next write replaces.</p>
  *
  * <p>Two entry points, because DMZ writes at two kinds of moment. The
  * join subscriber catches spawn and chunk load (the load runs
@@ -110,6 +122,10 @@ public final class WorldBossRebalance {
      * chunk reload, which is what keeps a fight from resetting every
      * time a player crosses a chunk border.</p>
      *
+     * <p>Ki is the one attribute that is not simply overwritten: see
+     * {@link #kiWriteHeld(int)}, which keeps Gomah's live demon-eye
+     * stacks out of this write.</p>
+     *
      * @param entity the entity being written
      */
     public static void apply(Entity entity) {
@@ -138,9 +154,42 @@ public final class WorldBossRebalance {
         }
         AttributeInstance ki = boss.getAttribute(
                 EntityAttributes.KI_BLAST_DAMAGE.get());
-        if (ki != null) {
+        if (ki != null && !kiWriteHeld(eyeStacks(boss))) {
             ki.setBaseValue(row[2]);
         }
+    }
+
+    /**
+     * Whether the ki write has to be held back for this demon-eye
+     * stack count.
+     *
+     * <p>{@code true} means "leave the base alone": with stacks live
+     * the base is {@code row x eye multiplier}, written by
+     * {@code GomahStackPowerMixin} at the tail of DMZ's
+     * {@code applyStackPower()}, and flattening it to the bare row
+     * would delete the eye scaling on every chunk load and wake.
+     * {@code false} - zero stacks, every boss other than Gomah - means
+     * the row is asserted exactly as before, which is also what makes
+     * a fresh spawn land on the row even though the mixin already put
+     * it there.</p>
+     *
+     * @param gomahEyeStacks Gomah's live stack count, {@code 0} for
+     *                       anyone else
+     * @return {@code true} when the ki write must be skipped
+     */
+    static boolean kiWriteHeld(int gomahEyeStacks) {
+        return gomahEyeStacks > 0;
+    }
+
+    /**
+     * Gomah's live demon-eye stack count, zero for every other entity.
+     *
+     * @param entity the entity being written
+     * @return the stack count, or {@code 0}
+     */
+    private static int eyeStacks(Entity entity) {
+        return entity instanceof AllWorldBossesEntity.Gomah gomah
+                ? gomah.getEyeStacks() : 0;
     }
 }
 //?}

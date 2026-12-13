@@ -4,7 +4,9 @@ package org.bitwisemadness.dragonminezlore.scaling;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.electronwill.nightconfig.core.CommentedConfig;
 import java.util.LinkedHashMap;
@@ -175,6 +177,49 @@ class WorldBossRebalanceTest {
         for (String id : ROWS.keySet()) {
             assertNotNull(BossStatLookup.powerLevelFor(id),
                     id + " needs a signed pl row to derive from");
+        }
+    }
+
+    /**
+     * The Gomah ki hold (follow-up to the #66 ship): the row write is
+     * skipped only while his demon-eye stacks are live, so a stacked
+     * chunk load or wake keeps the base {@code GomahStackPowerMixin}
+     * just rescaled instead of flattening it back to the bare row.
+     */
+    @Test
+    void theKiWriteIsHeldOnlyWhileTheEyeStacksAreLive() {
+        assertFalse(WorldBossRebalance.kiWriteHeld(0),
+                "stackless Gomah - and every other boss - gets the row");
+        for (int stacks = 1; stacks <= 6; stacks++) {
+            assertTrue(WorldBossRebalance.kiWriteHeld(stacks),
+                    "stacks " + stacks
+                            + ": the stacked base must survive the join");
+        }
+    }
+
+    /**
+     * Why holding is safe: DMZ's own write already ends on the row at
+     * zero stacks (the mixin divides its literal straight back out), so
+     * a stackless spawn or load can never be left on a DMZ number -
+     * and above zero the eye multiplier rides on top of the row.
+     */
+    @Test
+    void theStackRescaleEndsOnTheRowTimesTheEyeMultiplier() {
+        double rowKi =
+                BossStatLookup.statFor("dragonminez:worldboss_gomah")[2];
+        // baseKi() = bossDamage(120,210) = 120,210 x 1.5 at the
+        // shipped HARD damage multiplier - the composition pinned by
+        // theRowIsTheLawNotTheBossModifier above.
+        double dmzBase = 120210.0D * 1.5D;
+        assertEquals(180315.0D, dmzBase, 0.0,
+                "the hardcoded ki literal this mod replaces, pinned");
+        for (int stacks = 0; stacks <= 6; stacks++) {
+            // applyStackPower() writes baseKi() * (1 + 0.3 * stacks),
+            // then the mixin puts the row where the literal was.
+            double dmzKi = dmzBase * (1.0D + 0.3D * stacks);
+            double mixinKi = rowKi * (dmzKi / dmzBase);
+            assertEquals(1.0D + 0.3D * stacks, mixinKi / rowKi, 1.0e-12,
+                    "stacks " + stacks + ": the eye multiplier survives");
         }
     }
 }

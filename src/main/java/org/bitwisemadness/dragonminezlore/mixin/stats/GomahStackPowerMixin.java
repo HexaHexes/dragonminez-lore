@@ -21,8 +21,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * change, and it also runs from inside {@code applyFixedStats()} and
  * from NBT load. Re-asserting the row after the sibling mixin would
  * therefore be undone on the first stack change - and leaving it alone
- * would pin his ki at the hardcoded {@code 180,315} against a row of
- * {@code 9.0e11}.</p>
+ * would pin his ki at the hardcoded {@code 180,315} (that is
+ * {@code baseKi()} = {@code bossDamage(120,210)}) against a ki row of
+ * {@code 7.5e10}.</p>
  *
  * <p>So this injects at the tail of that method instead and rescales
  * rather than overwrites: by the time it runs the base is exactly
@@ -31,7 +32,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * takes its place. The demon-eye scaling survives intact - it just
  * now multiplies the lore number instead of the hardcoded one. The
  * sibling {@code MULTIPLY_TOTAL} modifier DMZ puts on melee is left
- * untouched, so melee keeps scaling the same way it always did.</p>
+ * untouched, so melee keeps scaling the same way it always did. The
+ * row-side counterpart is {@code WorldBossRebalance.kiWriteHeld(int)},
+ * which keeps {@code apply()} from flattening this base back to the
+ * bare row while the stacks are live.</p>
  */
 //? if forge {
 @Mixin(value = AllWorldBossesEntity.Gomah.class)
