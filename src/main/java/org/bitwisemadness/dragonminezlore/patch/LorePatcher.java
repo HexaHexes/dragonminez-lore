@@ -41,7 +41,7 @@ public final class LorePatcher {
             new Ssj4FpMergePatch(), new FormEconomyPatch(),
             new DaimaLimitBreakerPatch(), new LimitBreakerVisualsPatch(),
             new Ssj5ScrubPatch(), new FormMultiplierPatch(),
-            new PatchMobStats());
+            new PatchMobStats(), new WorldBossPartyPatch());
 
     private LorePatcher() {
     }

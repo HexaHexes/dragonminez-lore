@@ -163,6 +163,11 @@ dependencies {
     // All three are mandatory in mods.toml - the mod cannot run without
     // them - but the jar must still never embed them.
     modCompileOnly "maven.modrinth:dragonminez:${dragonMineZVersionId}"
+    // DragonMine Z's world bosses implement GeckoLib's GeoEntity, so the
+    // world-boss rebalance (issue #66) cannot even resolve their class
+    // hierarchy - let alone call level() on them - without GeckoLib on the
+    // compile classpath. Compile against it, never ship it, like the rest.
+    modCompileOnly "maven.modrinth:geckolib:${geckoLibVersionId}"
     modCompileOnly "curse.maven:dmzsparking-1663613:${dmzSparkingFileId}"
     modCompileOnly "curse.maven:lightmans-currency-472521:${lightmansFileId}"
 

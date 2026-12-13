@@ -348,7 +348,7 @@ written once.
 | id | PL row (title, §section) | source | PL | health | melee | ki | BP check | notes |
 |---|---|---|---|---|---|---|---|---|
 | `saga_turles` | Turles (base) (§7) | official | 19,000 | 9,500 | 950 | 950 | = PL | Movie 3 pamphlet; fruit-amped >300_000 / 380_000 in row note (no id) |
-| `worldboss_turles` | Turles (base) (§7) | community | 380,000 | 190,000 | 19,000 | 19,000 | = PL | note-derived: row note PPL wiki 1st fruit 380_000 — world boss = fruit state |
+| `worldboss_turles` | Turles (base) (§7) | community | 190,000 | 95,000 | 9,500 | 9,500 | = PL | world boss = 10 x `saga_turles` 19,000 (rule: 10x story counterpart, 2026-12-12; fruit-amped 380,000 retired) |
 | `saga_slug` | Lord Slug (youthful) (§7) | community | 2,600,000 | 1,300,000 | 130,000 | 130,000 | = PL | Confidence #7 (375× spread) |
 | `saga_slug_giant` | Lord Slug (giant form) (§7) | community | 5,200,000 | 2,600,000 | 260,000 | 260,000 | = PL | Confidence #7 |
 | `saga_dr_wheelo` | Dr. Wheelo (§7) | official | 39,000 | 19,500 | 1,950 | 1,950 | = PL | - |
@@ -360,9 +360,9 @@ written once.
 | `saga_gokua` | Bojack's crew (Bujin/Bido/Zangya/Kogu) (§7) | community | 1,295,000,000 | 647,500,000 | 64,750,000 | 64,750,000 | = PL | Gokua = Kogu (same crew row; quest `27_gokua`, sidequest `gokua_at_full_power`) |
 | `saga_zangya` | Bojack's crew (Bujin/Bido/Zangya/Kogu) (§7) | community | 1,295,000,000 | 647,500,000 | 64,750,000 | 64,750,000 | = PL | note-derived midpoint (range row) |
 | `saga_janemba_fat` | Janemba (fat) (§7) | community | 15,000,000,000 | 7,500,000,000 | 750,000,000 | 750,000,000 | = PL | - |
-| `worldboss_janemba_fat` | Janemba (fat) (§7) | community | 15,000,000,000 | 7,500,000,000 | 750,000,000 | 750,000,000 | = PL | - |
+| `worldboss_janemba_fat` | Janemba (fat) (§7) | community | 150,000,000,000 | 75,000,000,000 | 7,500,000,000 | 7,500,000,000 | = PL | world boss = 10 x `saga_janemba_fat` (rule: 10x story counterpart, 2026-12-12) |
 | `saga_super_janemba` | Janemba (Super) (§7) | community | 75,000,000,000 | 37,500,000,000 | 3,750,000,000 | 3,750,000,000 | = PL | - |
-| `worldboss_super_janemba` | Janemba (Super) (§7) | community | 75,000,000,000 | 37,500,000,000 | 3,750,000,000 | 3,750,000,000 | = PL | - |
+| `worldboss_super_janemba` | Janemba (Super) (§7) | community | 750,000,000,000 | 375,000,000,000 | 37,500,000,000 | 37,500,000,000 | = PL | world boss = 10 x `saga_super_janemba` (rule: 10x story counterpart, 2026-12-12) |
 | `saga_hirudegarn` | Hirudegarn (complete / 1st form) (§7) | community | 30,000,000,000 | 15,000,000,000 | 1,500,000,000 | 1,500,000,000 | = PL | Confidence #6 (~300× spread) |
 | `saga_hirudegarn_incomplete1` | Hirudegarn (half — upper or lower) (§7) | community | 15,000,000,000 | 7,500,000,000 | 750,000,000 | 750,000,000 | = PL | Confidence #6; row covers upper OR lower half |
 | `saga_hirudegarn_incomplete2` | Hirudegarn (half — upper or lower) (§7) | community | 15,000,000,000 | 7,500,000,000 | 750,000,000 | 750,000,000 | = PL | Confidence #6; the two halves are one row |
@@ -548,13 +548,13 @@ Header note (**identity resolved, W1 finalize**): the two id families are *diffe
 | `saga_gomah_mini` | Gomah (base) (§10) | community | 2,000,000,000 | 1,000,000,000 | 100,000,000 | 100,000,000 | = PL | quest `16_king_gomah` = pre-third-eye state |
 | `saga_gomah_third_eye` | Gomah (Third Eye, suppressed) (§10) | community | 150,000,000,000 | 75,000,000,000 | 7,500,000,000 | 7,500,000,000 | = PL | quest `17_the_demon_eye`; full power 18T reserved for `worldboss_gomah` |
 | `saga_glorio` | Glorio (§10) | community | 37,500,000 | 18,750,000 | 1,875,000 | 1,875,000 | = PL | full magic 7_500_000_000 in row note |
-| `worldboss_gomah` | Gomah (Third Eye, giant / full power) (§10) | community | 18,000,000,000,000 | 9,000,000,000,000 | 900,000,000,000 | 900,000,000,000 | = PL | world boss = full-power state (beats mini SSJ4 9T per row note) |
-| `worldboss_tamagami_1` | Tamagami #1 (§10) | community | 40,000,000,000 | 20,000,000,000 | 2,000,000,000 | 2,000,000,000 | = PL | mirrors `saga_tamagami_1` |
-| `worldboss_tamagami_1_powered` | Tamagami #1 (§10) | community | 40,000,000,000 | 20,000,000,000 | 2,000,000,000 | 2,000,000,000 | = PL | mirrors `saga_tamagami_1_powered` |
-| `worldboss_tamagami_2` | Tamagami #2 (§10) | community | 8,200,000,000 | 4,100,000,000 | 410,000,000 | 410,000,000 | = PL | mirrors `saga_tamagami_2` |
-| `worldboss_tamagami_2_powered` | Tamagami #2 (§10) | community | 135,000,000,000 | 67,500,000,000 | 6,750,000,000 | 6,750,000,000 | = PL | mirrors `saga_tamagami_2_powered` |
-| `worldboss_tamagami_3` | Tamagami #3 (§10) | community | 90,000,000 | 45,000,000 | 4,500,000 | 4,500,000 | = PL | mirrors `saga_tamagami_3` |
-| `worldboss_tamagami_3_powered` | Tamagami #3 (§10) | community | 562,500,000 | 281,250,000 | 28,125,000 | 28,125,000 | = PL | mirrors `saga_tamagami_3_powered` |
+| `worldboss_gomah` | Gomah (Third Eye, giant / full power) (§10) | community | 1,500,000,000,000 | 750,000,000,000 | 75,000,000,000 | 75,000,000,000 | = PL | world boss = 10 x `saga_gomah_third_eye` (rule: 10x story counterpart, 2026-12-12; the 18T full-power premium retired) |
+| `worldboss_tamagami_1` | Tamagami #1 (§10) | community | 400,000,000,000 | 200,000,000,000 | 20,000,000,000 | 20,000,000,000 | = PL | world boss = 10 x `saga_tamagami_1` (rule: 10x story counterpart, 2026-12-12) |
+| `worldboss_tamagami_1_powered` | Tamagami #1 (§10) | community | 400,000,000,000 | 200,000,000,000 | 20,000,000,000 | 20,000,000,000 | = PL | world boss = 10 x `saga_tamagami_1_powered` (rule: 10x story counterpart, 2026-12-12) |
+| `worldboss_tamagami_2` | Tamagami #2 (§10) | community | 82,000,000,000 | 41,000,000,000 | 4,100,000,000 | 4,100,000,000 | = PL | world boss = 10 x `saga_tamagami_2` (rule: 10x story counterpart, 2026-12-12) |
+| `worldboss_tamagami_2_powered` | Tamagami #2 (§10) | community | 1,350,000,000,000 | 675,000,000,000 | 67,500,000,000 | 67,500,000,000 | = PL | world boss = 10 x `saga_tamagami_2_powered` (rule: 10x story counterpart, 2026-12-12) |
+| `worldboss_tamagami_3` | Tamagami #3 (§10) | community | 900,000,000 | 450,000,000 | 45,000,000 | 45,000,000 | = PL | world boss = 10 x `saga_tamagami_3` (rule: 10x story counterpart, 2026-12-12) |
+| `worldboss_tamagami_3_powered` | Tamagami #3 (§10) | community | 5,625,000,000 | 2,812,500,000 | 281,250,000 | 281,250,000 | = PL | world boss = 10 x `saga_tamagami_3_powered` (rule: 10x story counterpart, 2026-12-12) |
 
 ### 3.11 §11 Fusion-multiplier reference — 8 ids
 
@@ -820,10 +820,10 @@ are explicitly **Missing #2** (no finite value anywhere — dbpl marks Zeno "∞
 | `saga_gete_robot` | 80 | 40 / 4 / 4 | = PL | Big Gete Star units untabulated → the group's anchor **Android 8 tier 80 (§1)** (machine-grunt tier) |
 | `saga_metal_cooler` | 1,000,000,000 | 500,000,000 / 50,000,000 / 50,000,000 | = PL | **Missing #6** (only single-fan-list values exist) → the group's own stopgap accepted: dbzeta Meta-Cooler 1,000,000,000, labeled proposal |
 | `saga_metal_cooler_core` | 13,000,000 | 6,500,000 / 650,000 / 650,000 | = PL | **Missing #6** → the group's stopgap: dbzeta Core 13,000,000, labeled proposal |
-| `worldboss_metal_cooler` | 1,000,000,000 | 500,000,000 / 50,000,000 / 50,000,000 | = PL | same stopgap (world boss = Meta-Cooler) |
-| `worldboss_metal_cooler_copy` | 1,000,000,000 | 500,000,000 / 50,000,000 / 50,000,000 | = PL | same stopgap (copies share the row) |
-| `worldboss_metal_cooler_core` | 13,000,000 | 6,500,000 / 650,000 / 650,000 | = PL | same stopgap |
-| `worldboss_mini_janemba` | 15,000,000,000 | 7,500,000,000 / 750,000,000 / 750,000,000 | = PL | no "mini Janemba" row → the group's nearer anchor **Janemba (fat) 15,000,000,000 (§7)** (the other offered anchor, Super Janemba 75B, is a strictly stronger state) |
+| `worldboss_metal_cooler` | 10,000,000,000 | 5,000,000,000 / 500,000,000 / 500,000,000 | = PL | world boss = 10 x `saga_metal_cooler` (rule: 10x story counterpart, 2026-12-12) |
+| `worldboss_metal_cooler_copy` | 10,000,000,000 | 5,000,000,000 / 500,000,000 / 500,000,000 | = PL | world boss = 10 x `saga_metal_cooler` (rule: 10x story counterpart, 2026-12-12; copies share the row) |
+| `worldboss_metal_cooler_core` | 130,000,000 | 65,000,000 / 6,500,000 / 6,500,000 | = PL | world boss = 10 x `saga_metal_cooler_core` (rule: 10x story counterpart, 2026-12-12) |
+| `worldboss_mini_janemba` | 15,000,000,000 | 7,500,000,000 / 750,000,000 / 750,000,000 | = PL | **exempt from the 10x story rule (2026-12-12)**: no `saga_mini_janemba` row exists, so there is no story counterpart to scale. Held at the group's nearer anchor **Janemba (fat) 15,000,000,000 (§7)** (the other offered anchor, Super Janemba 75B, is a strictly stronger state) |
 | `saga_broly_ssj_restricted` | 1,750 | 875 / 88 / 88 | = PL +5 | **ruled PL 1,750** (owner): the §7 row note's controlled-state figure — the only tabulated restricted-state number (Broly Movie 8 base note, "controlled state 1_750"); 87.5 → 88 (half-up) |
 
 #### G12 — base-form gaps (3)

@@ -173,6 +173,22 @@ public final class ServerConfig {
     /** Server key: write the derived mob stats (issue #8 / W1). */
     public static final String PATCH_MOB_STATS_KEY = "patchMobStats";
 
+    /** Server key: world bosses take their derived row (issue #66). */
+    public static final String WORLD_BOSS_LORE_STATS_KEY =
+            "worldBossLoreStats";
+
+    /** Server key: the world-boss party scaling is corrected (#66). */
+    public static final String PATCH_WORLD_BOSS_PARTY_KEY =
+            "patchWorldBossParty";
+
+    /** Server key: world-boss health added per extra party member. */
+    public static final String WORLD_BOSS_HEALTH_PER_EXTRA_MEMBER_KEY =
+            "worldBossHealthPerExtraMember";
+
+    /** Server key: world-boss damage added per extra party member. */
+    public static final String WORLD_BOSS_DAMAGE_PER_EXTRA_MEMBER_KEY =
+            "worldBossDamagePerExtraMember";
+
     /** Server key: the enemy health knob (issue #8 / W1). */
     public static final String ENEMY_TANKY_MULTIPLIER_KEY =
             "enemyTankyMultiplier";
@@ -621,6 +637,90 @@ public final class ServerConfig {
                             + "values. off = stock mob stats.")
                     .define(PATCH_MOB_STATS_KEY, true);
 
+    /**
+     * Whether a world boss is held on its derived row (default on,
+     * issue #66).
+     *
+     * <p>DMZ writes world-boss stats twice: {@code entities.json} at
+     * join (which this mod already patches to the row), then its own
+     * hardcoded literals through {@code applyFixedStats()} on wake,
+     * reset and NBT load - {@code bossHealth(x) = x * HARD.hp * 4}
+     * and {@code bossDamage(x) = x * HARD.damage}. The second write is
+     * the one that reaches a fight, so the row has to be re-asserted
+     * after it. off = stock hardcoded world-boss stats.</p>
+     */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> WORLD_BOSS_LORE_STATS =
+            SERVER.comment("Issue #66: hold every world boss on the "
+                            + "derived lore row (0.5xPL health, "
+                            + "0.05xPL melee and ki) after DragonMine "
+                            + "Z's hardcoded applyFixedStats write. "
+                            + "DMZ's party scaling "
+                            + "(healthPerExtraMember / "
+                            + "damagePerExtraMember) still applies on "
+                            + "top. off = stock hardcoded stats.")
+                    .define(WORLD_BOSS_LORE_STATS_KEY, true);
+
+    /**
+     * Whether the world-boss party scaling is corrected (default on,
+     * issue #66).
+     *
+     * <p>DragonMine Z scales a world boss up for every player beyond
+     * the first - {@code healthPerExtraMember} and
+     * {@code damagePerExtraMember} from its own
+     * {@code general-server.json}, applied as a {@code MULTIPLY_TOTAL}
+     * modifier to health, melee and ki. This mod's patcher writes those
+     * two numbers from the knobs below, so they follow the same
+     * config-first rule as every other lore value. The shipped defaults
+     * are DragonMine Z's own, so an untouched install is a no-op. off =
+     * DragonMine Z's file is left exactly as it is.</p>
+     */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> PATCH_WORLD_BOSS_PARTY =
+            SERVER.comment("Issue #66: write this mod's world-boss "
+                            + "party scaling - the health and damage "
+                            + "each extra party member adds to the "
+                            + "boss - into DragonMine Z's "
+                            + "general-server.json. The shipped "
+                            + "defaults are DragonMine Z's own values, "
+                            + "so an untouched install changes "
+                            + "nothing. off = leave the source file "
+                            + "alone.")
+                    .define(PATCH_WORLD_BOSS_PARTY_KEY, true);
+
+    /**
+     * The world-boss health per extra member (default 0.5, issue #66).
+     *
+     * <p>DragonMine Z's shipped value: each player beyond the first
+     * adds half again to the boss's maximum health, as a
+     * {@code MULTIPLY_TOTAL} modifier - a solo boss gets nothing, a
+     * duo runs 1.5x, a trio 2x. Negative values are not corrected, so
+     * an unset knob leaves the source file's number alone.</p>
+     */
+    public static final ForgeConfigSpec.ConfigValue<Double> WORLD_BOSS_HEALTH_PER_EXTRA_MEMBER =
+            SERVER.comment("Issue #66: world-boss maximum health "
+                            + "added per extra party member "
+                            + "(MULTIPLY_TOTAL; 0.5 = a duo boss at "
+                            + "1.5x, a trio at 2x). DragonMine Z's "
+                            + "shipped value. negative = do not "
+                            + "correct.")
+                    .define(WORLD_BOSS_HEALTH_PER_EXTRA_MEMBER_KEY, 0.5D);
+
+    /**
+     * The world-boss damage per extra member (default 0.25, issue #66).
+     *
+     * <p>DragonMine Z's shipped value: each player beyond the first
+     * adds a quarter to the boss's melee and ki damage, as a
+     * {@code MULTIPLY_TOTAL} modifier. Negative values are not
+     * corrected, so an unset knob leaves the source file's number
+     * alone.</p>
+     */
+    public static final ForgeConfigSpec.ConfigValue<Double> WORLD_BOSS_DAMAGE_PER_EXTRA_MEMBER =
+            SERVER.comment("Issue #66: world-boss melee and ki damage "
+                            + "added per extra party member "
+                            + "(MULTIPLY_TOTAL; 0.25 = a duo boss at "
+                            + "1.25x). DragonMine Z's shipped value. "
+                            + "negative = do not correct.")
+                    .define(WORLD_BOSS_DAMAGE_PER_EXTRA_MEMBER_KEY, 0.25D);
+
     /** The enemy health knob (default 1.0 = as-derived, issue #8 / W1). */
     public static final ForgeConfigSpec.ConfigValue<Double> ENEMY_TANKY_MULTIPLIER =
             SERVER.comment("How tanky enemies are (issue #8 / W1): "
@@ -972,6 +1072,26 @@ public final class ServerConfig {
     /** Whether derived mob stats are written right now (default on, issue #8 / W1). */
     public static boolean patchMobStats() {
         return PATCH_MOB_STATS.get();
+    }
+
+    /** Whether world bosses hold their derived row right now (default on, issue #66). */
+    public static boolean worldBossLoreStats() {
+        return WORLD_BOSS_LORE_STATS.get();
+    }
+
+    /** Whether the world-boss party scaling is corrected right now (default on, issue #66). */
+    public static boolean patchWorldBossParty() {
+        return PATCH_WORLD_BOSS_PARTY.get();
+    }
+
+    /** The world-boss health per extra member right now (default 0.5, issue #66). */
+    public static double worldBossHealthPerExtraMember() {
+        return WORLD_BOSS_HEALTH_PER_EXTRA_MEMBER.get();
+    }
+
+    /** The world-boss damage per extra member right now (default 0.25, issue #66). */
+    public static double worldBossDamagePerExtraMember() {
+        return WORLD_BOSS_DAMAGE_PER_EXTRA_MEMBER.get();
     }
 
     /** The enemy health knob right now (default 1.0 = as-derived, issue #8 / W1). */

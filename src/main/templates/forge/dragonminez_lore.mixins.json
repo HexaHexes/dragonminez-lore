@@ -10,8 +10,10 @@
     "combat.PlayerAttackCooldownMixin",
     "form.Ssj4FpMergeMixin",
     "lang.LanguageBridgeMixin",
+    "stats.GomahStackPowerMixin",
     "stats.PoiseRegenMixin",
-    "stats.StatsDataDefenseMixin"
+    "stats.StatsDataDefenseMixin",
+    "stats.WorldBossStatMixin"
   ],
   "injectors": {
     "defaultRequire": 1
