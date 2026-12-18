@@ -320,7 +320,7 @@ checked here) **→ `formCompression`** (the *same* knob as the forms:
 anchor = SSJ3's BoG row 28,000,000,000, top = Beerus 5×10²¹, r = 1 is
 the exact full canon push) **→ the two knobs below**. Every live id is
 covered by the signed resource `data/dragonminez_lore/mob_disposition.json`
-(618 rows: 476 with a signed PL, 142 keep-stance), so nothing falls
+(635 rows: 493 with a signed PL, 142 keep-stance), so nothing falls
 through to a registry default.
 
 Vanilla mobs join through `data/dragonminez_lore/vanilla_defaults.json`

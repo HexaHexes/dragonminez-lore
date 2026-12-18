@@ -542,6 +542,34 @@ table uses (`form_equivalencies.md`).
 | `saga_rof_sorbet` | 1500 | decided (section 4 G21) | the group's anchor: ≈ Frieza's soldiers 1,500 §3 (commander tier of the rank-and-file; "barely a fighter") |
 | `saga_rof_tagoma` | 120000 | decided (section 4 G21) | "story-strong" per the group → the ladder's top **Captain Ginyu 120,000 (§3)**: the only tabulated strong-s... |
 
+### 12.1 Expandedworlds worldboss roster - 17 ids (issue #67, owner sign-off 2026-12-18)
+
+Companion to expandedworlds#21: the roster's provisional entity ids, each signed at its
+existing canon row - no new numbers, `BOSS_OVERRIDES` unused (the boss surface carries the
+same PL as the mob row). Ids stay provisional until expandedworlds#21 finalizes its list
+(confirm before that merge). The 10x story-counterpart rule (2026-12-12, issue #66) governs
+DMZ's own `worldboss_*` rows; this roster signs at the mapped story values (owner-approved).
+
+| id | PL | decided (source) | reasoning |
+|---|---|---|---|
+| `dragonminez_expandedworlds:perfect_cell` | 3500000000 | decided (owner sign-off 2026-12-18) | `saga_cell_perfect` (§4) → phase: Super Perfect `saga_cell_superperfect` 8000000000 |
+| `dragonminez_expandedworlds:frieza_final` | 3000000 | decided (owner sign-off 2026-12-18) | `saga_frieza_base` (§3) - final form, initial (100% state `saga_frieza_fp` 120000000 is the phase alternative) |
+| `dragonminez_expandedworlds:majin_buu` | 16000000000 | decided (owner sign-off 2026-12-18) | `saga_buufat` (§5) - Majin Buu (fat, initial) |
+| `dragonminez_expandedworlds:nappa` | 4000 | decided (owner sign-off 2026-12-18) | `saga_nappa` (§2) → phase: Great Ape has no signed row (own sign-off only if a separate entity id ships) |
+| `dragonminez_expandedworlds:emperor_pilaf` | 210 | decided (owner sign-off 2026-12-18) | `saga_pilaf_robot` (G8b) - Cyborg Tao 210 mecha anchor; on-foot Pilaf is a G8 story-actor exclusion with no signed combat row |
+| `dragonminez_expandedworlds:tao_pai_pai` | 110 | decided (owner sign-off 2026-12-18) | `saga_tao_pai_pai` (§1) → phase: Cyborg Tao `saga_tao_pai_pai_cyborg` 210 |
+| `dragonminez_expandedworlds:android_13` | 400000000 | decided (owner sign-off 2026-12-18) | `saga_a13` (G11) - movie Androids 13/14/15 untabulated → Android 16 anchor |
+| `dragonminez_expandedworlds:omega_shenron` | 1000000000000000 | decided (owner sign-off 2026-12-18) | `saga_omega_shenron` (§8) |
+| `dragonminez_expandedworlds:cell_max` | 12000000000000000000000000 | decided (owner sign-off 2026-12-18) | `saga_mv_cell_max` (§9) - `saga_super_cell_max` shares the value (two ids, one row) |
+| `dragonminez_expandedworlds:goku_black` | 90000000 | decided (owner sign-off 2026-12-18) | `dmzsparking:saga_goku_black` (§9) - base → phase: fused form has no signed row |
+| `dragonminez_expandedworlds:jiren` | 12000000000000 | decided (owner sign-off 2026-12-18) | `dmzsparking:saga_jiren` (§9) - base / suppressed (full power `dmzsparking:saga_jiren_fp` 14000000000000 is the phase alternative) |
+| `dragonminez_expandedworlds:hirudegarn` | 30000000000 | decided (owner sign-off 2026-12-18) | `saga_hirudegarn` (§7) - complete / 1st form → phase: Super `saga_super_hirudegarn` 60000000000 |
+| `dragonminez_expandedworlds:super_17` | 40000000000000 | decided (owner sign-off 2026-12-18) | `saga_super_17` (§8) |
+| `dragonminez_expandedworlds:dr_wheelo` | 39000 | decided (owner sign-off 2026-12-18) | `saga_dr_wheelo` (§7) |
+| `dragonminez_expandedworlds:garlic_jr` | 1000000 | decided (owner sign-off 2026-12-18) | `saga_garlick_jr` (G11) → phase: transformed `saga_garlick_jr_transformed` 3000000 |
+| `dragonminez_expandedworlds:lord_slug` | 2600000 | decided (owner sign-off 2026-12-18) | `saga_slug` (§7) → phase: giant `saga_slug_giant` 5200000 |
+| `dragonminez_expandedworlds:bojack` | 2700000000 | decided (owner sign-off 2026-12-18) | `saga_bojack` (§7) → phase: transformed `saga_bojack_fp` 4320000000 |
+
 ## (a) Confidence — the 10 shakiest numbers
 
 1. **Beerus 10_000_000_000_000_000_000_000 / Whis 15_000_000_000_000_000_000_000 / Champa 9_600_000_000_000_000_000 / Vados 15_400_000_000_000_000_000** — dbpl contradicts itself (sextillion vs quintillion, ~1000×), PPL wiki differs again, and Champa/Vados sit 10^3–10^4 below their rivals in the source that lists them. Only the *relative* 6/10/15 statement is official.

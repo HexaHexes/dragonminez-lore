@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
  * preservation), the layer-3 quest pass (derived KILL objectives,
  * transform-ratio preservation, {@code #} placeholders untouched, the
  * typo fix, excluded ids never rewritten, statless KILL objectives
- * gain stats), the knob composition, the signed 618-row resource, the
+ * gain stats), the knob composition, the signed 635-row resource, the
  * vanilla Option A pass (raw harvested triples through the knobs
  * only, the 35-row resource), the gate, and idempotence.
  */
@@ -209,9 +209,9 @@ class PatchMobStatsTest {
     }
 
     @Test
-    void theSignedResourceShipsAll618Ids() {
+    void theSignedResourceShipsAll635Ids() {
         Map<String, JsonObject> rows = PatchMobStats.loadDisposition();
-        assertEquals(618, rows.size(),
+        assertEquals(635, rows.size(),
                 "every live id carries a disposition");
         JsonObject zarbon = rows.get("dragonminez:saga_zarbon");
         assertNotNull(zarbon, "the worked example ships");
@@ -226,7 +226,7 @@ class PatchMobStatsTest {
         long pl = rows.values().stream().filter(r -> r.has("pl")).count();
         long keep = rows.values().stream().filter(r -> r.has("keep"))
                 .count();
-        assertEquals(476, pl, "476 signed power levels");
+        assertEquals(493, pl, "493 signed power levels");
         assertEquals(142, keep, "142 keep-stance rows");
     }
 

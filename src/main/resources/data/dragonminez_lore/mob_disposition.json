@@ -1487,6 +1487,57 @@
     "dragonminez:worldboss_turles":  {
                                          "pl":  190000
                                      },
+    "dragonminez_expandedworlds:android_13":  {
+                                                  "pl":  400000000
+                                              },
+    "dragonminez_expandedworlds:bojack":  {
+                                              "pl":  2700000000
+                                          },
+    "dragonminez_expandedworlds:cell_max":  {
+                                                "pl":  12000000000000000000000000
+                                            },
+    "dragonminez_expandedworlds:dr_wheelo":  {
+                                                 "pl":  39000
+                                             },
+    "dragonminez_expandedworlds:emperor_pilaf":  {
+                                                     "pl":  210
+                                                 },
+    "dragonminez_expandedworlds:frieza_final":  {
+                                                    "pl":  3000000
+                                                },
+    "dragonminez_expandedworlds:garlic_jr":  {
+                                                 "pl":  1000000
+                                             },
+    "dragonminez_expandedworlds:goku_black":  {
+                                                  "pl":  90000000
+                                              },
+    "dragonminez_expandedworlds:hirudegarn":  {
+                                                  "pl":  30000000000
+                                              },
+    "dragonminez_expandedworlds:jiren":  {
+                                             "pl":  12000000000000
+                                         },
+    "dragonminez_expandedworlds:lord_slug":  {
+                                                 "pl":  2600000
+                                             },
+    "dragonminez_expandedworlds:majin_buu":  {
+                                                 "pl":  16000000000
+                                             },
+    "dragonminez_expandedworlds:nappa":  {
+                                             "pl":  4000
+                                         },
+    "dragonminez_expandedworlds:omega_shenron":  {
+                                                     "pl":  1000000000000000
+                                                 },
+    "dragonminez_expandedworlds:perfect_cell":  {
+                                                    "pl":  3500000000
+                                                },
+    "dragonminez_expandedworlds:super_17":  {
+                                                "pl":  40000000000000
+                                            },
+    "dragonminez_expandedworlds:tao_pai_pai":  {
+                                                   "pl":  110
+                                               },
     "dmzsparking:bardock_ship":  {
                                      "keep":  [
                                                   200,

@@ -1271,6 +1271,32 @@ the identity is pinned by a quest file name in `inv\`, and the sibling rows agre
 *Method, counts and every number above are reproducible from `power_levels.md` + the
 `inv\` CSVs; proposals are labeled where they appear.*
 
+## 8. Expandedworlds worldboss roster - 17 ids (issue #67, owner sign-off 2026-12-18)
+
+Companion to expandedworlds#21; the sign-off table lives in `power_levels.md` §12.1. Each
+provisional roster id derives from its mapped canon row through the §1 mapping
+(`health = 0.5 x PL`, `melee = ki = 0.05 x PL`, half-up), `BP = PL`, no boss override.
+
+| id | source row (§section) | PL | health / melee / ki | BP check | notes |
+|---|---|---|---|---|---|
+| `dragonminez_expandedworlds:perfect_cell` | `saga_cell_perfect` (§4) | 3,500,000,000 | 1,750,000,000 / 175,000,000 / 175,000,000 | = PL | phase → Super Perfect (8,000,000,000 signed for DMZ's id) |
+| `dragonminez_expandedworlds:frieza_final` | `saga_frieza_base` (§3) | 3,000,000 | 1,500,000 / 150,000 / 150,000 | = PL | final form, initial (100% = 120,000,000) |
+| `dragonminez_expandedworlds:majin_buu` | `saga_buufat` (§5) | 16,000,000,000 | 8,000,000,000 / 800,000,000 / 800,000,000 | = PL | fat, initial |
+| `dragonminez_expandedworlds:nappa` | `saga_nappa` (§2) | 4,000 | 2,000 / 200 / 200 | = PL | phase → Great Ape: no signed row (own sign-off only if a separate id ships) |
+| `dragonminez_expandedworlds:emperor_pilaf` | `saga_pilaf_robot` (G8b) | 210 | 105 / 11 / 11 | = PL +5 | Cyborg Tao 210 mecha anchor; on-foot Pilaf is a G8 story-actor exclusion (no row) |
+| `dragonminez_expandedworlds:tao_pai_pai` | `saga_tao_pai_pai` (§1) | 110 | 55 / 6 / 6 | = PL +5 | phase → Cyborg Tao (210 signed for DMZ's id) |
+| `dragonminez_expandedworlds:android_13` | `saga_a13` (G11) | 400,000,000 | 200,000,000 / 20,000,000 / 20,000,000 | = PL | Android 16 anchor (movie androids untabulated) |
+| `dragonminez_expandedworlds:omega_shenron` | `saga_omega_shenron` (§8) | 1,000,000,000,000,000 | 500,000,000,000,000 / 50,000,000,000,000 / 50,000,000,000,000 | = PL | - |
+| `dragonminez_expandedworlds:cell_max` | `saga_mv_cell_max` (§9) | 12,000,000,000,000,000,000,000,000 | 6,000,000,000,000,000,000,000,000 / 600,000,000,000,000,000,000,000 / 600,000,000,000,000,000,000,000 | = PL | mv/super ids share the value (two ids, one row) |
+| `dragonminez_expandedworlds:goku_black` | `dmzsparking:saga_goku_black` (§9) | 90,000,000 | 45,000,000 / 4,500,000 / 4,500,000 | = PL | base; phase → fused form: no signed row |
+| `dragonminez_expandedworlds:jiren` | `dmzsparking:saga_jiren` (§9) | 12,000,000,000,000 | 6,000,000,000,000 / 600,000,000,000 / 600,000,000,000 | = PL | base / suppressed (full power 14,000,000,000,000) |
+| `dragonminez_expandedworlds:hirudegarn` | `saga_hirudegarn` (§7) | 30,000,000,000 | 15,000,000,000 / 1,500,000,000 / 1,500,000,000 | = PL | complete / 1st form; phase → Super 60,000,000,000 |
+| `dragonminez_expandedworlds:super_17` | `saga_super_17` (§8) | 40,000,000,000,000 | 20,000,000,000,000 / 2,000,000,000,000 / 2,000,000,000,000 | = PL | - |
+| `dragonminez_expandedworlds:dr_wheelo` | `saga_dr_wheelo` (§7) | 39,000 | 19,500 / 1,950 / 1,950 | = PL | - |
+| `dragonminez_expandedworlds:garlic_jr` | `saga_garlick_jr` (G11) | 1,000,000 | 500,000 / 50,000 / 50,000 | = PL | phase → transformed 3,000,000 |
+| `dragonminez_expandedworlds:lord_slug` | `saga_slug` (§7) | 2,600,000 | 1,300,000 / 130,000 / 130,000 | = PL | phase → giant 5,200,000 |
+| `dragonminez_expandedworlds:bojack` | `saga_bojack` (§7) | 2,700,000,000 | 1,350,000,000 / 135,000,000 / 135,000,000 | = PL | phase → transformed 4,320,000,000 |
+
 
 
 

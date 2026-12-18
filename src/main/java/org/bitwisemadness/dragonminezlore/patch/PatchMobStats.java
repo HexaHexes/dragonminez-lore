@@ -27,8 +27,8 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  * default) and the quest/sidequest KILL objectives.
  *
  * <p><b>The disposition resource</b>
- * ({@code data/dragonminez_lore/mob_disposition.json}, 618 entries)
- * carries one row per live id: {@code {pl}} for the 476 ids with a
+ * ({@code data/dragonminez_lore/mob_disposition.json}, 635 entries)
+ * carries one row per live id: {@code {pl}} for the 493 ids with a
  * canon or decided power level (derived at patch time), or
  * {@code {keep, src}} for the 142 decided/classification excludes -
  * those keep a registry-stance value (their natural-spawn number; the
@@ -53,7 +53,7 @@ import org.bitwisemadness.dragonminezlore.config.ServerConfig;
  */
 public final class PatchMobStats implements PatchModule {
 
-    /** The signed disposition resource (618 ids), relative to the classpath. */
+    /** The signed disposition resource (635 ids), relative to the classpath. */
     static final String RESOURCE = "/data/dragonminez_lore/mob_disposition.json";
 
     /** The vanilla defaults resource (owner ruling: Option A), relative to the classpath. */
